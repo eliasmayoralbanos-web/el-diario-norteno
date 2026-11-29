@@ -1,6 +1,39 @@
 [
  {
   "shape": "Front Page",
+  "theme": "manifesto",
+  "axes": "dark/display-condensed/chromatic-red",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs (user 7, duotone)",
+  "photos": [],
+  "entry": "maquetas/manifesto/index.html",
+  "fingerprint": "front-page/stage/slab/mast/split-lead/paper-insert-table",
+  "sections": [
+   "hero",
+   "band",
+   "split",
+   "table",
+   "rows",
+   "band",
+   "footer"
+  ],
+  "signature": "EL COMIENZO DE ALGO BONITO at poster size in three locked lines beside the cover photo bled to the edge, under a red-top masthead",
+  "waived": [
+   "23",
+   "55b",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1 as a hard-hitting tabloid",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "date": "2026-11-30"
+ },
+ {
+  "shape": "Front Page",
   "theme": "newsprint",
   "axes": "light/slab-serif/chromatic-red",
   "hero": "Stage",

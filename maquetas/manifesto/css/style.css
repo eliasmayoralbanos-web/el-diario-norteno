@@ -1,670 +1,356 @@
-/* =========================================================
-   EL DIARIO NORTEÑO — Hoja de estilos principal
-   Estética: periódico deportivo clásico
-   Paleta: rojo editorial, negro, blanco y amarillo de portada
-   ========================================================= */
+/* Hallmark · shape: Front Page (draw 1d6c6b swapped: Feature Stack to a tabloid front page, by request) · genre: editorial · theme: Manifesto (by request) · redesign: full · copy: verbatim · job: listen (read the edition: the lead story and its full text from the first screen)
+ * hero: Stage (the cover photo bled off the right edge, the head at poster size in three locked lines on the left; draw's Poster swapped, the photo cannot take a head over it) · nav: slab (a dark bar under the red masthead, three section links in Anton, a heavy ink bar beneath; draw's floating pill swapped) · footer: mast (the wordmark across the measure over the satire notice and the copyright; draw's colophon block swapped) · imagery: photographs (the user's own seven, duotone) · signature: EL COMIENZO DE ALGO BONITO at poster size in three locked lines beside the cover photo bled to the edge, on a red-top masthead
+ * axes: dark/display-condensed/chromatic-red · posture: committed · contrast: pass · fold: pass · draw: 1d6c6b · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a tabloid front is a known form; the argument is the red-top masthead and the splash head at poster size, with the standings pasted in as a light paper insert on the dark sheet instead of a dark table */
+/* Hallmark · waive 23 · the red field is the masthead with the wordmark EL DIARIO NORTEÑO, the paper's red top · a tabloid prints its name on its red top; past it red is one control, the matchday numeral, podium numerals and the farolillo row */
+/* Hallmark · waive 55b · the splash head is three spans locked with nowrap and sized in cqi, and the wordmark is one nowrap line · the cover head cannot wrap at 320px, so its lines sit at the theme's tight leading */
+/* Hallmark · waive 44c · the measured hero is the red masthead and the menu; the lead story fills the first screen under them, all of it above the fold at 1280 x 800 · a tabloid front opens on its red top and the splash sits on the same screen */
+/* Hallmark · waive 77 · Crónicas holds one verbatim v0.1 sentence and waits for its first chronicle · it is never padded with invented copy, so it stays a short ruled row before the footer */
+/* Hallmark · dismissed kept · every v0.1 sentence is still on the page; the full texts sit inside closed details elements, so the rendered word count drops */
+/* Hallmark · answered F1 · KING B'CHITTO is the team's registered name, apostrophe kept as the league writes it */
+/* Hallmark · brand: El Diario Norteño red #c90016 (deep #a90012) is the Manifesto fighting red; #e01a2b is that red lifted one step for text and rings on the dark sheet; yellow #ffd900 marks only the leader's points; paper #f7f5ef is the light insert that carries the standings (CLAUDE.md, by request) */
+@import url("./tokens.css");
+@import url("./base.css");
 
-/* 1. Variables y ajustes generales */
-:root {
-    --rojo: #c90016;
-    --rojo-oscuro: #a90012;
-    --negro: #111111;
-    --gris: #555555;
-    --gris-claro: #e5e5e5;
-    --papel: #f7f5ef;
-    --blanco: #ffffff;
-    --amarillo: #ffd900;
-    --ancho-maximo: 1180px;
+/* ---------- Página ---------- */
+
+body { color: var(--color-ink-2); }
+
+h1, h2, h3 { font-weight: 400; text-transform: uppercase; line-height: 1.02; color: var(--color-ink); }
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.entradilla { font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink); max-width: 46ch; }
+
+/* Desplegable «LEER NOTICIA COMPLETA» (details/summary, sin JavaScript) */
+
+details.completa > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-ink-2);
+  color: var(--color-ink);
+  font: 400 var(--text-lg)/1.1 var(--font-display);
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+details.completa > summary::-webkit-details-marker { display: none; }
+details.completa > summary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+details.completa > summary:active { transform: translateY(1px); }
+details.completa > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+details.completa[open] > summary { background: var(--color-paper-3); }
+
+details.completa--principal > summary { min-height: 48px; padding: var(--space-sm) var(--space-lg); border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
+details.completa--principal > summary:hover,
+details.completa--principal[open] > summary { border-color: var(--color-accent-deep); background: var(--color-accent-deep); color: var(--color-accent-ink); }
+
+.completa__texto { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.completa__texto p { max-width: 65ch; }
+
+/* Fotografías: duotono del tema, esquinas rectas, sin sombra */
+
+.foto { margin: 0; }
+.foto__marco { aspect-ratio: 4 / 3; }
+.foto__marco > img { object-position: var(--pos, 50% 30%); }
+.foto figcaption { padding-top: var(--space-xs); color: var(--color-muted); font: 500 var(--text-sm)/1.4 var(--font-body); }
+
+/* Rótulo de sección: barra de tinta encima, Anton al tamaño de sección */
+
+#noticias-secundarias h2,
+#actualidad h2 {
+  padding-top: var(--space-md);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  margin-bottom: var(--space-xl);
+  max-width: none;
 }
 
-* {
-    box-sizing: border-box;
-}
+/* ---------- Mancheta: la cabecera roja ---------- */
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: #dedede;
-    color: var(--negro);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.45;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-a:hover {
-    color: var(--rojo);
-}
-
-/* 2. Cabecera del periódico */
-header {
-    max-width: var(--ancho-maximo);
-    margin: 18px auto 0;
-    padding: 12px 24px 16px;
-    background: var(--papel);
-    border-top: 5px solid var(--negro);
-    border-bottom: 3px solid var(--negro);
-}
+.mancheta { background: var(--color-accent); color: var(--color-accent-ink); }
+.mancheta :focus-visible { outline-color: var(--color-focus-on-accent); }
 
 .informacion-edicion {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 0 9px;
-    border-bottom: 1px solid var(--negro);
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) 0;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  list-style: none;
+  border-bottom: var(--rule-hair) solid var(--color-accent-rule);
+  font: 500 var(--text-sm)/1.4 var(--font-body);
 }
+.informacion-edicion li { padding-inline: var(--space-sm); border-left: var(--rule-hair) solid var(--color-accent-rule); }
+.informacion-edicion li:first-child { padding-left: 0; border-left: 0; }
 
 .cabecera {
-    padding: 12px 0 9px;
-    text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-lg);
+  padding: var(--space-sm) 0 var(--space-md);
+  container-type: inline-size;
 }
-
 .cabecera h1 {
-    margin: 0;
-    color: var(--rojo);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.4rem, 7vw, 5.8rem);
-    font-weight: 900;
-    letter-spacing: -0.065em;
-    line-height: 0.98;
-    text-transform: uppercase;
+  max-width: none;
+  font-size: min(13.2cqi, 7.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-accent-ink);
+}
+.cabecera p { font: 400 var(--text-xl)/1.1 var(--font-display); }
+
+/* ---------- Menú: barra de losa ---------- */
+
+.menu { background: var(--color-paper-2); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.menu ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-ink);
+  font: 400 var(--text-lg)/1 var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: var(--rule-bar) solid transparent;
+  margin-bottom: calc(-1 * var(--rule-bar));
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.menu a:hover { color: var(--color-accent-text); }
+.menu a:active { color: var(--color-ink-2); }
+.menu a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.menu a[aria-current="page"] { border-bottom-color: var(--color-accent); }
+
+/* ---------- Portada: la noticia principal ---------- */
+
+.portada { padding-block: var(--space-xl) var(--section-gap-s); }
+
+.portada__rejilla { container-type: inline-size; }
+
+.principal { display: grid; gap: var(--space-lg); }
+
+/* La portada 001 es una portada impresa (vertical, con mancheta y titular dentro).
+   Se recorta solo con CSS al apretón de manos, para no repetir su texto impreso. */
+.foto--portada .foto__marco { aspect-ratio: 788 / 552; outline: 0; }
+.foto--portada .foto__marco > img {
+  inset: auto;
+  left: -27.6%;
+  top: -48.7%;
+  width: 131%;
+  max-width: none;
+  height: auto;
+  object-fit: fill;
 }
 
-.cabecera p {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin: 10px 0 0;
-    font-size: clamp(0.85rem, 2vw, 1.35rem);
-    font-weight: 900;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
+.titular-cartel {
+  display: grid;
+  max-width: none;
+  font-size: 18.4cqi;
+  line-height: 0.92;
+  color: var(--color-ink);
+}
+.titular-cartel > span { display: block; white-space: nowrap; }
+
+.principal__entrada { display: grid; gap: var(--space-md); justify-items: start; }
+
+/* El titular entra de abajo arriba una vez; visible por defecto */
+.titular-cartel > span { animation: barrido var(--dur-long) var(--ease-out) both; }
+.titular-cartel > span:nth-child(2) { animation-delay: 60ms; }
+.titular-cartel > span:nth-child(3) { animation-delay: 120ms; }
+@keyframes barrido { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* Móvil: la foto a sangre de borde a borde, el titular debajo */
+@media (max-width: 59.99rem) {
+  .foto--portada { margin-inline: calc(-1 * var(--gutter)); }
+  .portada { padding-top: 0; }
 }
 
-.cabecera p::before,
-.cabecera p::after {
-    width: min(15vw, 130px);
-    height: 3px;
-    background: var(--negro);
-    content: "";
+/* Escritorio: la foto a la derecha, sangrando por el borde; el titular a la izquierda */
+@media (min-width: 60rem) {
+  .principal {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto;
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-lg);
+  }
+  .foto--portada { grid-column: 7 / -1; grid-row: 1 / 4; margin-right: calc(-1 * var(--gutter)); }
+  .titular-cartel { grid-column: 1 / 7; grid-row: 2; font-size: 9.2cqi; }
+  .principal__entrada { grid-column: 1 / 6; grid-row: 3; }
 }
 
-/* 3. Navegación */
-nav {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto;
-    background: var(--negro);
-    border-bottom: 4px solid var(--rojo);
+/* ---------- Última hora ---------- */
+
+#ultima-hora { padding-block: var(--space-xl); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-accent); }
+.ultima-hora__fila { display: grid; gap: var(--space-md); }
+#ultima-hora h2 { max-width: 22ch; font-size: var(--text-display-s); }
+#ultima-hora p { max-width: 52ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); }
+
+@media (min-width: 60rem) {
+  .ultima-hora__fila { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
+  #ultima-hora h2 { grid-column: 1 / 8; }
+  #ultima-hora p { grid-column: 8 / -1; }
 }
 
-nav ul {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+/* ---------- En el orden del día ---------- */
+
+#noticias-secundarias { padding-block: var(--section-gap) var(--section-gap-s); }
+
+#noticias-secundarias .contenedor-noticias { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+
+.secundaria { display: grid; gap: var(--space-md); align-content: start; }
+.secundaria .foto { margin-bottom: var(--space-xs); }
+.secundaria h3 { font-size: var(--text-2xl); line-height: 1.04; }
+.secundaria--mayor h3 { font-size: var(--text-3xl); }
+
+@media (min-width: 60rem) {
+  #noticias-secundarias .contenedor-noticias { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .secundaria--mayor h3 { font-size: var(--text-section); }
+  .secundaria--mayor .foto__marco { aspect-ratio: 16 / 11; }
+  .secundaria:not(.secundaria--mayor) .foto__marco { aspect-ratio: 4 / 4; }
 }
 
-nav li a {
-    display: block;
-    padding: 12px 22px;
-    color: var(--blanco);
-    font-size: 0.9rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    transition: background 0.2s ease;
-}
-
-nav li a:hover {
-    background: var(--rojo);
-    color: var(--blanco);
-}
-
-/* 4. Área principal y secciones */
-main {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto;
-    padding: 18px 22px 26px;
-    background: var(--papel);
-}
-
-main section {
-    margin: 0 0 24px;
-}
-
-main section > h2 {
-    margin: 0 0 13px;
-    padding: 7px 12px;
-    border-left: 8px solid var(--rojo);
-    border-bottom: 2px solid var(--negro);
-    color: var(--negro);
-    font-size: 1.25rem;
-    font-weight: 900;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
-}
-
-/* 5. Última hora */
-#ultima-hora {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 14px;
-    padding: 10px 14px;
-    border: 2px solid var(--rojo);
-    background: var(--blanco);
-}
-
-#ultima-hora h2 {
-    margin: 0;
-    padding: 6px 10px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-size: 1rem;
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
-#ultima-hora p {
-    margin: 0;
-    font-weight: 700;
-}
-
-/* 6. Noticia principal */
-#noticia-principal {
-    padding-bottom: 18px;
-    border-bottom: 4px solid var(--negro);
-}
-
-#noticia-principal > h2 {
-    display: inline-block;
-    margin-bottom: 0;
-    padding: 7px 14px;
-    background: var(--rojo);
-    border: 0;
-    color: var(--blanco);
-}
-
-#noticia-principal article {
-    position: relative;
-    overflow: hidden;
-    background: var(--negro);
-    color: var(--blanco);
-}
-
-#noticia-principal article img {
-    width: 100%;
-    max-height: 900px;
-    object-fit: contain;
-    background: var(--negro);
-}
-
-#noticia-principal article h3 {
-    margin: 0;
-    padding: 17px 20px 5px;
-    color: var(--rojo);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.7rem, 4vw, 3rem);
-    font-weight: 900;
-    line-height: 1.05;
-    text-transform: uppercase;
-}
-
-#noticia-principal article p {
-    margin: 0;
-    padding: 5px 20px 15px;
-    color: var(--blanco);
-    font-size: 1.05rem;
-}
-
-#noticia-principal article a {
-    display: inline-block;
-    margin: 0 20px 20px;
-    padding: 9px 14px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
-#noticia-principal article a:hover {
-    background: var(--amarillo);
-    color: var(--negro);
-}
-
-/* =========================================================
-   7. NOTICIAS
-   ========================================================= */
-
-/* ESTRUCTURA GENERAL DE LAS CUADRÍCULAS */
-
-#noticias-secundarias .contenedor-noticias,
-#actualidad .contenedor-noticias {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-/* =========================================================
-   7.1 EN EL ORDEN DEL DÍA
-   ========================================================= */
-
-/* Una noticia por fila */
-
-#noticias-secundarias .contenedor-noticias {
-    grid-template-columns: 1fr;
-    gap: 25px;
-}
-
-/* Tarjeta de noticia */
-
-#noticias-secundarias .contenedor-noticias article {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    grid-template-areas:
-        "titular titular"
-        "foto resumen";
-    column-gap: 25px;
-    row-gap: 18px;
-    align-items: center;
-    width: 100%;
-    min-width: 0;
-    padding: 18px;
-    background: var(--blanco);
-    border-bottom: 3px solid var(--negro);
-}
-
-/* Fotografías */
-
-#noticias-secundarias .contenedor-noticias article > img {
-    grid-area: foto;
-    width: 100%;
-    height: 420px;
-    object-fit: contain;
-    object-position: center;
-    margin: 0;
-}
-
-/* Titulares */
-
-#noticias-secundarias .contenedor-noticias article h3 {
-    grid-area: titular;
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.7rem;
-    font-weight: 900;
-    line-height: 1.12;
-    text-transform: uppercase;
-}
-
-/* Resúmenes */
-
-#noticias-secundarias .contenedor-noticias article p {
-    grid-area: resumen;
-    align-self: start;
-    margin: 0;
-    color: var(--gris);
-    font-size: 1.05rem;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   7.2 ACTUALIDAD
-   ========================================================= */
-
-#actualidad .contenedor-noticias article.noticia-horizontal {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
-    padding: 13px;
-    background: var(--blanco);
-    border-top: 3px solid var(--negro);
-    border-bottom: 2px solid var(--negro);
-}
-
-/* Bloque de texto */
-
-#actualidad .noticia-horizontal .noticia-texto {
-    flex: 1;
-    min-width: 0;
-}
-
-#actualidad .noticia-horizontal .noticia-texto h3 {
-    margin: 0 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.25rem;
-    font-weight: 900;
-    line-height: 1.12;
-    text-transform: uppercase;
-}
-
-#actualidad .noticia-horizontal .noticia-texto p {
-    margin: 0;
-    color: var(--gris);
-}
-
-/* Fotografías */
-
-#actualidad .noticia-horizontal .noticia-foto {
-    flex: 0 0 240px;
-    width: 240px;
-}
-
-#actualidad .noticia-horizontal .noticia-foto img {
-    display: block;
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-    object-position: center;
-    background: transparent;
-    border: none;
-}
-
-
-/* =========================================================
-   7.3 ADAPTACIÓN A MÓVILES
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-    #noticias-secundarias .contenedor-noticias,
-    #actualidad .contenedor-noticias {
-        grid-template-columns: 1fr;
-    }
-
-    #actualidad .contenedor-noticias article.noticia-horizontal {
-        gap: 10px;
-    }
-
-    #actualidad .noticia-horizontal .noticia-foto {
-        flex: 0 0 120px;
-        width: 120px;
-    }
-
-    #actualidad .noticia-horizontal .noticia-foto img {
-        height: 120px;
-    }
-}
-
-/* 8. Crónicas y clasificación */
-#cronicas,
-#clasificacion {
-    padding: 4px 0 14px;
-    border-bottom: 2px solid var(--negro);
-}
-
-#cronicas p,
-#clasificacion p {
-    margin: 10px 0;
-}
-
-#clasificacion > a {
-    display: inline-block;
-    padding: 10px 15px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
-#clasificacion > a:hover {
-    background: var(--negro);
-}
-
-/* 9. Pie de página */
-footer {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto 18px;
-    padding: 22px 18px;
-    border-top: 5px solid var(--rojo);
-    background: var(--negro);
-    color: var(--blanco);
-    text-align: center;
-}
-
-footer h2 {
-    margin: 0 0 5px;
-    color: var(--blanco);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.8rem;
-    text-transform: uppercase;
-}
-
-footer p {
-    margin: 5px 0;
-    color: #dddddd;
-    font-size: 0.85rem;
-}
-
-/* 10. Adaptación a móviles */
-@media (max-width: 700px) {
-    header {
-        margin-top: 0;
-        padding: 10px 12px 13px;
-    }
-
-    .informacion-edicion {
-        font-size: 0.65rem;
-    }
-
-    .cabecera h1 {
-        letter-spacing: -0.055em;
-    }
-
-    .cabecera p {
-        gap: 8px;
-        font-size: 0.72rem;
-    }
-
-    nav li {
-        flex: 1 1 50%;
-        text-align: center;
-    }
-
-    nav li a {
-        padding: 11px 6px;
-        font-size: 0.76rem;
-    }
-
-    main {
-        padding: 13px 12px 20px;
-    }
-
-    #ultima-hora {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .contenedor-noticias,
-    #actualidad .contenedor-noticias {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    #noticia-principal article h3 {
-        padding-right: 13px;
-        padding-left: 13px;
-    }
-
-    #noticia-principal article p {
-        padding-right: 13px;
-        padding-left: 13px;
-    }
-}
-
-/* =================================
-   CLASIFICACIÓN DE LA LIGA
-================================= */
+/* ---------- Clasificación: inserto en papel claro ---------- */
 
 .clasificacion-section {
-    margin: 35px 0;
+  padding-block: var(--section-gap-s);
+  background: var(--color-sheet);
+  color: var(--color-sheet-ink);
 }
+.clasificacion-section h2,
+.clasificacion-section h3 { color: var(--color-sheet-ink); }
+.clasificacion-section :focus-visible { outline-color: var(--color-accent); }
 
-.clasificacion-container {
-    background: #ffffff;
-    border: 2px solid #111111;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-}
+.clasificacion-grid { display: grid; gap: var(--space-xl) var(--gap-columns); }
 
-.clasificacion-cabecera {
-    background: #c90016;
-    color: #ffffff;
-    text-align: center;
-    padding: 18px 10px;
-    border-bottom: 4px solid #111111;
-}
-
-.clasificacion-cabecera h3 {
-    font-size: 26px;
-    font-weight: 900;
-    margin: 0;
-    letter-spacing: 1px;
-}
-
-.clasificacion-cabecera p {
-    font-size: 11px;
-    font-weight: bold;
-    margin: 5px 0 0;
-    letter-spacing: 1px;
-}
-
-.tabla-clasificacion {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-.tabla-clasificacion th {
-    background: #111111;
-    color: #ffffff;
-    padding: 13px 10px;
-    text-align: left;
-    font-weight: 900;
-}
-
-.tabla-clasificacion th:first-child,
-.tabla-clasificacion td:first-child {
-    width: 65px;
-    text-align: center;
-}
-
-.tabla-clasificacion th:last-child,
-.tabla-clasificacion td:last-child {
-    width: 85px;
-    text-align: center;
-    font-weight: 900;
-}
-
-.tabla-clasificacion td {
-    padding: 13px 10px;
-    border-bottom: 1px solid #dddddd;
-    font-weight: 700;
-}
-
-.tabla-clasificacion tbody tr:nth-child(even) {
-    background: #f3f3f3;
-}
-
-/* PODIO */
-
-.tabla-clasificacion .puesto-oro {
-    background: #fff3c4 !important;
-    color: #8a6500;
-}
-
-.tabla-clasificacion .puesto-plata {
-    background: #eeeeee !important;
-}
-
-.tabla-clasificacion .puesto-bronce {
-    background: #f8e2d5 !important;
-}
-
-/* FAROLILLO ROJO */
-
-.tabla-clasificacion .ultimo-puesto {
-    background: #ffe1e1 !important;
-    color: #c90016;
-}
-
-/* PIE DE CLASIFICACIÓN */
-
-.clasificacion-pie {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px;
-    background: #111111;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 900;
-}
-
-/* ADAPTACIÓN A MÓVILES */
-
-@media (max-width: 600px) {
-
-    .clasificacion-cabecera h3 {
-        font-size: 21px;
-    }
-
-    .tabla-clasificacion {
-        font-size: 12px;
-    }
-
-    .tabla-clasificacion td,
-    .tabla-clasificacion th {
-        padding: 11px 6px;
-    }
-
-    .clasificacion-pie {
-        flex-direction: column;
-    }
-
-}
-
-/* ETIQUETA DE JORNADA */
+.clasificacion-cabecera { display: grid; gap: var(--space-md); align-content: start; }
+.clasificacion-cabecera h2 { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-sheet-ink); font-size: var(--text-section); }
 
 .jornada-etiqueta {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #111111;
-    color: #ffffff;
-    padding: 7px 13px;
-    border-left: 5px solid #c90016;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    box-shadow: 2px 2px 0 #c90016;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font: 400 var(--text-xl)/1 var(--font-display);
+}
+.jornada-etiqueta strong {
+  font-weight: 400;
+  font-size: clamp(5rem, 9vw, 9rem);
+  line-height: 0.9;
+  color: var(--color-accent);
 }
 
-.jornada-etiqueta strong {
-    background: #c90016;
-    color: #ffffff;
-    padding: 3px 7px;
-    font-size: 17px;
-    line-height: 1;
+.clasificacion-cabecera h3 { font-size: var(--text-2xl); }
+.clasificacion-subtitulo { font: 400 var(--text-lg)/1.15 var(--font-display); color: var(--color-sheet-muted); }
+
+.clasificacion-pie { display: grid; gap: var(--space-xs); margin: 0; padding: var(--space-md) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-sheet-rule); font: 400 var(--text-lg)/1.2 var(--font-display); }
+.pie-farolillo { color: var(--color-accent-deep); }
+
+.tabla-clasificacion { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabla-clasificacion thead th {
+  padding: 0 0 var(--space-xs);
+  border-bottom: var(--rule-bar) solid var(--color-sheet-ink);
+  color: var(--color-sheet-muted);
+  font: 400 var(--text-md)/1.2 var(--font-display);
+  text-align: left;
+}
+.tabla-clasificacion th[scope="row"],
+.tabla-clasificacion td { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-sheet-rule); text-align: left; }
+.tabla-clasificacion td:first-child,
+.tabla-clasificacion thead th:first-child { width: 3.5rem; }
+.tabla-clasificacion td:last-child,
+.tabla-clasificacion thead th:last-child { width: 5.5rem; text-align: right; }
+.tabla-clasificacion td:first-child { font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-sheet-muted); }
+.tabla-clasificacion th[scope="row"] { font: 400 var(--text-xl)/1.1 var(--font-display); color: var(--color-sheet-ink); overflow-wrap: break-word; }
+.tabla-clasificacion td:last-child { font: 600 var(--text-lg)/1 var(--font-body); color: var(--color-sheet-ink); }
+
+/* Podio: el número en rojo; el líder, más grande y con los puntos en amarillo */
+.tabla-clasificacion .puesto-oro td:first-child,
+.tabla-clasificacion .puesto-plata td:first-child,
+.tabla-clasificacion .puesto-bronce td:first-child { color: var(--color-accent); }
+.tabla-clasificacion .puesto-oro th[scope="row"],
+.tabla-clasificacion .puesto-oro td:first-child { font-size: var(--text-3xl); }
+.tabla-clasificacion tr.puesto-bronce > * { border-bottom: var(--rule-bar) solid var(--color-sheet-ink); }
+.puntos-lider { display: inline-block; padding: var(--space-2xs) var(--space-xs); background: var(--color-highlight); color: var(--color-highlight-ink); }
+
+/* Farolillo rojo: la fila en rojo oscuro bajo una raya roja */
+.tabla-clasificacion tr.ultimo-puesto > * { border-top: var(--rule-bar) solid var(--color-accent); border-bottom: 0; color: var(--color-accent-deep); }
+
+@media (min-width: 60rem) {
+  .clasificacion-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .clasificacion-cabecera { grid-column: 1 / 5; }
+  .tabla-clasificacion { grid-column: 6 / -1; }
+  .tabla-clasificacion th[scope="row"],
+  .tabla-clasificacion td { padding-block: var(--space-md); }
+}
+
+@media (max-width: 40rem) {
+  .tabla-clasificacion td:first-child,
+  .tabla-clasificacion thead th:first-child { width: 2.25rem; }
+  .tabla-clasificacion td:last-child,
+  .tabla-clasificacion thead th:last-child { width: 4.25rem; }
+  .tabla-clasificacion th[scope="row"] { font-size: var(--text-lg); }
+  .tabla-clasificacion .puesto-oro th[scope="row"] { font-size: var(--text-2xl); }
+}
+
+/* ---------- Actualidad: filas bajo filetes ---------- */
+
+#actualidad { padding-block: var(--section-gap-l) var(--section-gap-s); }
+
+#actualidad .contenedor-noticias { display: grid; }
+
+.noticia-horizontal {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.noticia-horizontal:first-child { padding-top: 0; }
+.noticia-foto { grid-row: 1 / 3; aspect-ratio: 1; }
+.noticia-horizontal h3 { font-size: var(--text-xl); line-height: 1.04; }
+.noticia-texto { display: grid; gap: var(--space-md); justify-items: start; }
+.noticia-texto .entradilla { font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
+
+@media (max-width: 40rem) {
+  .noticia-texto { grid-column: 1 / -1; }
+}
+
+@media (min-width: 60rem) {
+  .noticia-horizontal {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    align-items: start;
+    padding-block: var(--space-xl);
+  }
+  .noticia-foto { grid-column: 1 / 3; grid-row: 1; }
+  .noticia-horizontal h3 { grid-column: 3 / 8; font-size: var(--text-3xl); }
+  .noticia-texto { grid-column: 8 / -1; }
+}
+
+/* ---------- Crónicas ---------- */
+
+#cronicas { padding-block: var(--space-2xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.cronicas__fila { display: grid; gap: var(--space-md); }
+#cronicas h2 { font-size: var(--text-section); }
+#cronicas p { font-size: var(--text-lead); color: var(--color-ink); max-width: 46ch; }
+
+@media (min-width: 60rem) {
+  .cronicas__fila { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
+  #cronicas h2 { grid-column: 1 / 8; }
+  #cronicas p { grid-column: 8 / -1; }
+}
+
+/* ---------- Pie: el nombre a lo ancho ---------- */
+
+.pie { padding-block: var(--space-2xl) var(--space-xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.pie .container { container-type: inline-size; }
+.pie h2 { max-width: none; font-size: 13.2cqi; line-height: 1; white-space: nowrap; }
+.pie__textos { display: grid; gap: var(--space-xs); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+
+@media (min-width: 60rem) {
+  .pie__textos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+  .pie__textos p:last-child { text-align: right; }
 }
