@@ -1,6 +1,36 @@
 [
  {
   "shape": "Front Page",
+  "theme": "newsprint",
+  "axes": "light/slab-serif/chromatic-red",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "mast",
+  "imagery": "photographs (user 7, mono)",
+  "photos": [],
+  "entry": "maquetas/newsprint/index.html",
+  "fingerprint": "front-page/stage/masthead/mast/rail-lead/agate-table",
+  "sections": [
+   "hero",
+   "table",
+   "grid",
+   "rows",
+   "footer"
+  ],
+  "signature": "the masthead EL DIARIO NORTEÑO across the full measure between double rules",
+  "waived": [
+   "23",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1 as a classic broadsheet",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "date": "2026-11-29"
+ },
+ {
+  "shape": "Front Page",
   "theme": "sport",
   "axes": "light/display-condensed/chromatic-red",
   "hero": "Stage",
