@@ -1,0 +1,670 @@
+/* =========================================================
+   EL DIARIO NORTEÑO — Hoja de estilos principal
+   Estética: periódico deportivo clásico
+   Paleta: rojo editorial, negro, blanco y amarillo de portada
+   ========================================================= */
+
+/* 1. Variables y ajustes generales */
+:root {
+    --rojo: #c90016;
+    --rojo-oscuro: #a90012;
+    --negro: #111111;
+    --gris: #555555;
+    --gris-claro: #e5e5e5;
+    --papel: #f7f5ef;
+    --blanco: #ffffff;
+    --amarillo: #ffd900;
+    --ancho-maximo: 1180px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #dedede;
+    color: var(--negro);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.45;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--rojo);
+}
+
+/* 2. Cabecera del periódico */
+header {
+    max-width: var(--ancho-maximo);
+    margin: 18px auto 0;
+    padding: 12px 24px 16px;
+    background: var(--papel);
+    border-top: 5px solid var(--negro);
+    border-bottom: 3px solid var(--negro);
+}
+
+.informacion-edicion {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--negro);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.cabecera {
+    padding: 12px 0 9px;
+    text-align: center;
+}
+
+.cabecera h1 {
+    margin: 0;
+    color: var(--rojo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 7vw, 5.8rem);
+    font-weight: 900;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+.cabecera p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 10px 0 0;
+    font-size: clamp(0.85rem, 2vw, 1.35rem);
+    font-weight: 900;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.cabecera p::before,
+.cabecera p::after {
+    width: min(15vw, 130px);
+    height: 3px;
+    background: var(--negro);
+    content: "";
+}
+
+/* 3. Navegación */
+nav {
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    background: var(--negro);
+    border-bottom: 4px solid var(--rojo);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li a {
+    display: block;
+    padding: 12px 22px;
+    color: var(--blanco);
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+}
+
+nav li a:hover {
+    background: var(--rojo);
+    color: var(--blanco);
+}
+
+/* 4. Área principal y secciones */
+main {
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 18px 22px 26px;
+    background: var(--papel);
+}
+
+main section {
+    margin: 0 0 24px;
+}
+
+main section > h2 {
+    margin: 0 0 13px;
+    padding: 7px 12px;
+    border-left: 8px solid var(--rojo);
+    border-bottom: 2px solid var(--negro);
+    color: var(--negro);
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+/* 5. Última hora */
+#ultima-hora {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border: 2px solid var(--rojo);
+    background: var(--blanco);
+}
+
+#ultima-hora h2 {
+    margin: 0;
+    padding: 6px 10px;
+    background: var(--rojo);
+    color: var(--blanco);
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+#ultima-hora p {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* 6. Noticia principal */
+#noticia-principal {
+    padding-bottom: 18px;
+    border-bottom: 4px solid var(--negro);
+}
+
+#noticia-principal > h2 {
+    display: inline-block;
+    margin-bottom: 0;
+    padding: 7px 14px;
+    background: var(--rojo);
+    border: 0;
+    color: var(--blanco);
+}
+
+#noticia-principal article {
+    position: relative;
+    overflow: hidden;
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+#noticia-principal article img {
+    width: 100%;
+    max-height: 900px;
+    object-fit: contain;
+    background: var(--negro);
+}
+
+#noticia-principal article h3 {
+    margin: 0;
+    padding: 17px 20px 5px;
+    color: var(--rojo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+#noticia-principal article p {
+    margin: 0;
+    padding: 5px 20px 15px;
+    color: var(--blanco);
+    font-size: 1.05rem;
+}
+
+#noticia-principal article a {
+    display: inline-block;
+    margin: 0 20px 20px;
+    padding: 9px 14px;
+    background: var(--rojo);
+    color: var(--blanco);
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+#noticia-principal article a:hover {
+    background: var(--amarillo);
+    color: var(--negro);
+}
+
+/* =========================================================
+   7. NOTICIAS
+   ========================================================= */
+
+/* ESTRUCTURA GENERAL DE LAS CUADRÍCULAS */
+
+#noticias-secundarias .contenedor-noticias,
+#actualidad .contenedor-noticias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* =========================================================
+   7.1 EN EL ORDEN DEL DÍA
+   ========================================================= */
+
+/* Una noticia por fila */
+
+#noticias-secundarias .contenedor-noticias {
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* Tarjeta de noticia */
+
+#noticias-secundarias .contenedor-noticias article {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-areas:
+        "titular titular"
+        "foto resumen";
+    column-gap: 25px;
+    row-gap: 18px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background: var(--blanco);
+    border-bottom: 3px solid var(--negro);
+}
+
+/* Fotografías */
+
+#noticias-secundarias .contenedor-noticias article > img {
+    grid-area: foto;
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+}
+
+/* Titulares */
+
+#noticias-secundarias .contenedor-noticias article h3 {
+    grid-area: titular;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    line-height: 1.12;
+    text-transform: uppercase;
+}
+
+/* Resúmenes */
+
+#noticias-secundarias .contenedor-noticias article p {
+    grid-area: resumen;
+    align-self: start;
+    margin: 0;
+    color: var(--gris);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   7.2 ACTUALIDAD
+   ========================================================= */
+
+#actualidad .contenedor-noticias article.noticia-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 13px;
+    background: var(--blanco);
+    border-top: 3px solid var(--negro);
+    border-bottom: 2px solid var(--negro);
+}
+
+/* Bloque de texto */
+
+#actualidad .noticia-horizontal .noticia-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+#actualidad .noticia-horizontal .noticia-texto h3 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.12;
+    text-transform: uppercase;
+}
+
+#actualidad .noticia-horizontal .noticia-texto p {
+    margin: 0;
+    color: var(--gris);
+}
+
+/* Fotografías */
+
+#actualidad .noticia-horizontal .noticia-foto {
+    flex: 0 0 240px;
+    width: 240px;
+}
+
+#actualidad .noticia-horizontal .noticia-foto img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    border: none;
+}
+
+
+/* =========================================================
+   7.3 ADAPTACIÓN A MÓVILES
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #noticias-secundarias .contenedor-noticias,
+    #actualidad .contenedor-noticias {
+        grid-template-columns: 1fr;
+    }
+
+    #actualidad .contenedor-noticias article.noticia-horizontal {
+        gap: 10px;
+    }
+
+    #actualidad .noticia-horizontal .noticia-foto {
+        flex: 0 0 120px;
+        width: 120px;
+    }
+
+    #actualidad .noticia-horizontal .noticia-foto img {
+        height: 120px;
+    }
+}
+
+/* 8. Crónicas y clasificación */
+#cronicas,
+#clasificacion {
+    padding: 4px 0 14px;
+    border-bottom: 2px solid var(--negro);
+}
+
+#cronicas p,
+#clasificacion p {
+    margin: 10px 0;
+}
+
+#clasificacion > a {
+    display: inline-block;
+    padding: 10px 15px;
+    background: var(--rojo);
+    color: var(--blanco);
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+#clasificacion > a:hover {
+    background: var(--negro);
+}
+
+/* 9. Pie de página */
+footer {
+    max-width: var(--ancho-maximo);
+    margin: 0 auto 18px;
+    padding: 22px 18px;
+    border-top: 5px solid var(--rojo);
+    background: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+}
+
+footer h2 {
+    margin: 0 0 5px;
+    color: var(--blanco);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #dddddd;
+    font-size: 0.85rem;
+}
+
+/* 10. Adaptación a móviles */
+@media (max-width: 700px) {
+    header {
+        margin-top: 0;
+        padding: 10px 12px 13px;
+    }
+
+    .informacion-edicion {
+        font-size: 0.65rem;
+    }
+
+    .cabecera h1 {
+        letter-spacing: -0.055em;
+    }
+
+    .cabecera p {
+        gap: 8px;
+        font-size: 0.72rem;
+    }
+
+    nav li {
+        flex: 1 1 50%;
+        text-align: center;
+    }
+
+    nav li a {
+        padding: 11px 6px;
+        font-size: 0.76rem;
+    }
+
+    main {
+        padding: 13px 12px 20px;
+    }
+
+    #ultima-hora {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .contenedor-noticias,
+    #actualidad .contenedor-noticias {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    #noticia-principal article h3 {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    #noticia-principal article p {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+}
+
+/* =================================
+   CLASIFICACIÓN DE LA LIGA
+================================= */
+
+.clasificacion-section {
+    margin: 35px 0;
+}
+
+.clasificacion-container {
+    background: #ffffff;
+    border: 2px solid #111111;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.clasificacion-cabecera {
+    background: #c90016;
+    color: #ffffff;
+    text-align: center;
+    padding: 18px 10px;
+    border-bottom: 4px solid #111111;
+}
+
+.clasificacion-cabecera h3 {
+    font-size: 26px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.clasificacion-cabecera p {
+    font-size: 11px;
+    font-weight: bold;
+    margin: 5px 0 0;
+    letter-spacing: 1px;
+}
+
+.tabla-clasificacion {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-clasificacion th {
+    background: #111111;
+    color: #ffffff;
+    padding: 13px 10px;
+    text-align: left;
+    font-weight: 900;
+}
+
+.tabla-clasificacion th:first-child,
+.tabla-clasificacion td:first-child {
+    width: 65px;
+    text-align: center;
+}
+
+.tabla-clasificacion th:last-child,
+.tabla-clasificacion td:last-child {
+    width: 85px;
+    text-align: center;
+    font-weight: 900;
+}
+
+.tabla-clasificacion td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #dddddd;
+    font-weight: 700;
+}
+
+.tabla-clasificacion tbody tr:nth-child(even) {
+    background: #f3f3f3;
+}
+
+/* PODIO */
+
+.tabla-clasificacion .puesto-oro {
+    background: #fff3c4 !important;
+    color: #8a6500;
+}
+
+.tabla-clasificacion .puesto-plata {
+    background: #eeeeee !important;
+}
+
+.tabla-clasificacion .puesto-bronce {
+    background: #f8e2d5 !important;
+}
+
+/* FAROLILLO ROJO */
+
+.tabla-clasificacion .ultimo-puesto {
+    background: #ffe1e1 !important;
+    color: #c90016;
+}
+
+/* PIE DE CLASIFICACIÓN */
+
+.clasificacion-pie {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+
+    .clasificacion-cabecera h3 {
+        font-size: 21px;
+    }
+
+    .tabla-clasificacion {
+        font-size: 12px;
+    }
+
+    .tabla-clasificacion td,
+    .tabla-clasificacion th {
+        padding: 11px 6px;
+    }
+
+    .clasificacion-pie {
+        flex-direction: column;
+    }
+
+}
+
+/* ETIQUETA DE JORNADA */
+
+.jornada-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #111111;
+    color: #ffffff;
+    padding: 7px 13px;
+    border-left: 5px solid #c90016;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0 #c90016;
+}
+
+.jornada-etiqueta strong {
+    background: #c90016;
+    color: #ffffff;
+    padding: 3px 7px;
+    font-size: 17px;
+    line-height: 1;
+}
