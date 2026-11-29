@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "Front Page",
+  "theme": "sport",
+  "axes": "light/display-condensed/chromatic-red",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs",
+  "photos": [],
+  "entry": "maquetas/sport/index.html",
+  "fingerprint": "front-page/stage/slab/mast/scoreboard-band/rows",
+  "sections": [
+   "hero",
+   "band",
+   "table",
+   "bento",
+   "rows",
+   "statement",
+   "footer"
+  ],
+  "signature": "matchday-14 table as a stadium scoreboard",
+  "waived": [
+   "23",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1",
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

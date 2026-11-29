@@ -1,670 +1,403 @@
-/* =========================================================
-   EL DIARIO NORTEÑO — Hoja de estilos principal
-   Estética: periódico deportivo clásico
-   Paleta: rojo editorial, negro, blanco y amarillo de portada
-   ========================================================= */
+/* Hallmark · shape: Front Page (draw cd6670 swapped: Feature Stack to a newspaper front page) · genre: editorial · theme: Sport (by request) · redesign: full · copy: verbatim
+ * hero: Stage (the lead story's head on columns 1 to 7, the printed cover on 8 to 12) · nav: slab (ink bar under a centred masthead; draw's floating pill swapped) · footer: mast (draw's index columns swapped: three links, no sitemap) · imagery: photographs (the user's own seven, in colour) · signature: the matchday-14 table as a stadium scoreboard on the ink band, leader on yellow, farolillo rojo on red
+ * axes: light/display-condensed/chromatic-red · posture: restrained · contrast: pass · fold: pass · draw: cd6670 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a front page is a known form; the argument is the scoreboard placed second, before any story, because the table is what the league opens the paper for */
+/* Hallmark · hero-review: not run separately (the finish review covered the first screen) · finish-review: subagent · 7 findings · 7 resolved (whole photos, hero centred, hero inside the 900 fold, Crónicas slimmed, scoreboard head spread, phone dateline 2x2, descriptive alt on two images) · gap: the lead photo is a printed cover, so the masthead and headline print twice on the first screen */
+/* Hallmark · waive 23 · the red area is the masthead wordmark EL DIARIO NORTEÑO set in the brand red · the newspaper's own name is red by its brand; elsewhere red is only the farolillo row and the nav rule */
+/* Hallmark · waive 44c · the measured hero is the masthead and nav, the lead story section follows and fills the fold · a newspaper front page opens on its masthead, the lead story sits under it on the same first screen */
+/* Hallmark · waive 77 · Última hora and Crónicas each hold one verbatim v0.1 sentence · Crónicas waits for its first chronicle (diagnóstico 2.4) and is never padded with invented copy */
+/* Hallmark · answered F1 · KING B'CHITTO is the team's registered name, apostrophe kept as written by the league */
+/* Hallmark · dismissed kept · every v0.1 sentence is still on the page; the full texts sit inside closed details elements, so the rendered word count drops from 673 to 324 */
+/* Hallmark · dismissed 23 · display text in red is the wordmark in the masthead and the footer mast, the brand name itself */
+/* Hallmark · brand: El Diario Norteño red #c90016 replaces the Sport volt as the accent, yellow #ffd900 is the highlighted-figure fill, warm paper #f7f5ef replaces the cool concrete (CLAUDE.md, the user's brand) · photographs stay in colour, not the theme's ink duotone: they are the user's own AI images with their own lettering */
+@import url("./tokens.css");
+@import url("./base.css");
 
-/* 1. Variables y ajustes generales */
-:root {
-    --rojo: #c90016;
-    --rojo-oscuro: #a90012;
-    --negro: #111111;
-    --gris: #555555;
-    --gris-claro: #e5e5e5;
-    --papel: #f7f5ef;
-    --blanco: #ffffff;
-    --amarillo: #ffd900;
-    --ancho-maximo: 1180px;
+/* ---------- Página ---------- */
+
+body { background: var(--color-paper); }
+
+h1, h2, h3 { text-transform: uppercase; line-height: 1.02; }
+h2 { font-size: var(--text-section); }
+
+details.completa { margin-top: var(--space-md); }
+
+details.completa > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  font: var(--display-weight) var(--text-md)/1 var(--font-display);
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+details.completa > summary::-webkit-details-marker { display: none; }
+details.completa > summary:hover { background: var(--color-ink); color: var(--color-paper); }
+details.completa > summary:active { transform: translateY(1px); }
+details.completa > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+details.completa[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+
+.completa__texto {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-* {
-    box-sizing: border-box;
-}
+.entradilla { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 
-html {
-    scroll-behavior: smooth;
-}
+img { border-radius: var(--radius-card); }
 
-body {
-    margin: 0;
-    background: #dedede;
-    color: var(--negro);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.45;
-}
+/* ---------- Cabecera ---------- */
 
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-a:hover {
-    color: var(--rojo);
-}
-
-/* 2. Cabecera del periódico */
-header {
-    max-width: var(--ancho-maximo);
-    margin: 18px auto 0;
-    padding: 12px 24px 16px;
-    background: var(--papel);
-    border-top: 5px solid var(--negro);
-    border-bottom: 3px solid var(--negro);
-}
+.cabecera-diario { padding-top: var(--space-md); }
 
 .informacion-edicion {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 0 9px;
-    border-bottom: 1px solid var(--negro);
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .cabecera {
-    padding: 12px 0 9px;
-    text-align: center;
+  padding-block: var(--space-sm) var(--space-md);
+  text-align: center;
 }
 
 .cabecera h1 {
-    margin: 0;
-    color: var(--rojo);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.4rem, 7vw, 5.8rem);
-    font-weight: 900;
-    letter-spacing: -0.065em;
-    line-height: 0.98;
-    text-transform: uppercase;
+  max-width: none;
+  color: var(--color-accent);
+  font-size: clamp(2.75rem, 11.5vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .cabecera p {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin: 10px 0 0;
-    font-size: clamp(0.85rem, 2vw, 1.35rem);
-    font-weight: 900;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
+  max-width: none;
+  margin-top: var(--space-2xs);
+  font: var(--display-weight) clamp(1rem, 0.6vw + 0.85rem, 1.5rem)/1.1 var(--font-display);
 }
 
-.cabecera p::before,
-.cabecera p::after {
-    width: min(15vw, 130px);
-    height: 3px;
-    background: var(--negro);
-    content: "";
+/* ---------- Menú ---------- */
+
+.menu {
+  background: var(--color-ink);
+  border-bottom: 4px solid var(--color-accent);
 }
 
-/* 3. Navegación */
-nav {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto;
-    background: var(--negro);
-    border-bottom: 4px solid var(--rojo);
+.menu ul {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  padding-block: 0;
+  list-style: none;
 }
 
-nav ul {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  color: var(--color-paper);
+  font: var(--display-weight) var(--text-lg)/1 var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.menu a:hover { background: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.menu a:active { background: var(--color-accent-deep); }
+.menu a:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: -4px; }
+.menu a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--color-highlight); }
+
+/* ---------- Noticia principal ---------- */
+
+.portada { padding-block: var(--space-xl) var(--space-lg); }
+
+.portada__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: ". foto" "titular foto" "texto foto" ". foto";
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--space-2xl);
+  align-items: end;
 }
 
-nav li a {
-    display: block;
-    padding: 12px 22px;
-    color: var(--blanco);
-    font-size: 0.9rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    transition: background 0.2s ease;
+.portada__titular { grid-area: titular; }
+.portada__foto { grid-area: foto; margin: 0; justify-self: end; align-self: center; }
+.portada__texto { grid-area: texto; align-self: start; padding-top: var(--space-lg); }
+
+.titular-principal {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 6.2vw + 0.5rem, 7rem);
+  line-height: 1.02;
 }
 
-nav li a:hover {
-    background: var(--rojo);
-    color: var(--blanco);
+.portada__foto img {
+  height: min(600px, calc(100svh - 380px));
+  min-height: 400px;
+  width: auto;
+  aspect-ratio: 1024 / 1536;
 }
 
-/* 4. Área principal y secciones */
-main {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto;
-    padding: 18px 22px 26px;
-    background: var(--papel);
+/* ---------- Última hora ---------- */
+
+.ultima-hora {
+  background: var(--color-paper-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  padding-block: var(--space-xl);
 }
 
-main section {
-    margin: 0 0 24px;
+.ultima-hora__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: center;
 }
 
-main section > h2 {
-    margin: 0 0 13px;
-    padding: 7px 12px;
-    border-left: 8px solid var(--rojo);
-    border-bottom: 2px solid var(--negro);
-    color: var(--negro);
-    font-size: 1.25rem;
-    font-weight: 900;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
+.ultima-hora h2 { max-width: 18ch; font-size: var(--text-display-s); }
+
+/* ---------- Clasificación: el marcador ---------- */
+
+.marcador {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding-block: var(--section-gap-s);
 }
 
-/* 5. Última hora */
-#ultima-hora {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 14px;
-    padding: 10px 14px;
-    border: 2px solid var(--rojo);
-    background: var(--blanco);
+.marcador__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: start;
 }
 
-#ultima-hora h2 {
-    margin: 0;
-    padding: 6px 10px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-size: 1rem;
-    font-weight: 900;
-    text-transform: uppercase;
+.marcador__cabeza { display: grid; gap: var(--space-xl); align-self: stretch; align-content: space-between; }
+
+.marcador__jornada {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font: var(--display-weight) var(--text-2xl)/1 var(--font-display);
 }
 
-#ultima-hora p {
-    margin: 0;
-    font-weight: 700;
+.marcador__jornada strong {
+  display: inline-block;
+  padding: var(--space-lg) var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-highlight);
+  color: var(--color-highlight-ink);
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 6. Noticia principal */
-#noticia-principal {
-    padding-bottom: 18px;
-    border-bottom: 4px solid var(--negro);
+.marcador__liga {
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-on-ink);
 }
 
-#noticia-principal > h2 {
-    display: inline-block;
-    margin-bottom: 0;
-    padding: 7px 14px;
-    background: var(--rojo);
-    border: 0;
-    color: var(--blanco);
-}
+.marcador__liga h3 { font-size: var(--text-2xl); }
 
-#noticia-principal article {
-    position: relative;
-    overflow: hidden;
-    background: var(--negro);
-    color: var(--blanco);
-}
-
-#noticia-principal article img {
-    width: 100%;
-    max-height: 900px;
-    object-fit: contain;
-    background: var(--negro);
-}
-
-#noticia-principal article h3 {
-    margin: 0;
-    padding: 17px 20px 5px;
-    color: var(--rojo);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.7rem, 4vw, 3rem);
-    font-weight: 900;
-    line-height: 1.05;
-    text-transform: uppercase;
-}
-
-#noticia-principal article p {
-    margin: 0;
-    padding: 5px 20px 15px;
-    color: var(--blanco);
-    font-size: 1.05rem;
-}
-
-#noticia-principal article a {
-    display: inline-block;
-    margin: 0 20px 20px;
-    padding: 9px 14px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
-#noticia-principal article a:hover {
-    background: var(--amarillo);
-    color: var(--negro);
-}
-
-/* =========================================================
-   7. NOTICIAS
-   ========================================================= */
-
-/* ESTRUCTURA GENERAL DE LAS CUADRÍCULAS */
-
-#noticias-secundarias .contenedor-noticias,
-#actualidad .contenedor-noticias {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-/* =========================================================
-   7.1 EN EL ORDEN DEL DÍA
-   ========================================================= */
-
-/* Una noticia por fila */
-
-#noticias-secundarias .contenedor-noticias {
-    grid-template-columns: 1fr;
-    gap: 25px;
-}
-
-/* Tarjeta de noticia */
-
-#noticias-secundarias .contenedor-noticias article {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    grid-template-areas:
-        "titular titular"
-        "foto resumen";
-    column-gap: 25px;
-    row-gap: 18px;
-    align-items: center;
-    width: 100%;
-    min-width: 0;
-    padding: 18px;
-    background: var(--blanco);
-    border-bottom: 3px solid var(--negro);
-}
-
-/* Fotografías */
-
-#noticias-secundarias .contenedor-noticias article > img {
-    grid-area: foto;
-    width: 100%;
-    height: 420px;
-    object-fit: contain;
-    object-position: center;
-    margin: 0;
-}
-
-/* Titulares */
-
-#noticias-secundarias .contenedor-noticias article h3 {
-    grid-area: titular;
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.7rem;
-    font-weight: 900;
-    line-height: 1.12;
-    text-transform: uppercase;
-}
-
-/* Resúmenes */
-
-#noticias-secundarias .contenedor-noticias article p {
-    grid-area: resumen;
-    align-self: start;
-    margin: 0;
-    color: var(--gris);
-    font-size: 1.05rem;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   7.2 ACTUALIDAD
-   ========================================================= */
-
-#actualidad .contenedor-noticias article.noticia-horizontal {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
-    padding: 13px;
-    background: var(--blanco);
-    border-top: 3px solid var(--negro);
-    border-bottom: 2px solid var(--negro);
-}
-
-/* Bloque de texto */
-
-#actualidad .noticia-horizontal .noticia-texto {
-    flex: 1;
-    min-width: 0;
-}
-
-#actualidad .noticia-horizontal .noticia-texto h3 {
-    margin: 0 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.25rem;
-    font-weight: 900;
-    line-height: 1.12;
-    text-transform: uppercase;
-}
-
-#actualidad .noticia-horizontal .noticia-texto p {
-    margin: 0;
-    color: var(--gris);
-}
-
-/* Fotografías */
-
-#actualidad .noticia-horizontal .noticia-foto {
-    flex: 0 0 240px;
-    width: 240px;
-}
-
-#actualidad .noticia-horizontal .noticia-foto img {
-    display: block;
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-    object-position: center;
-    background: transparent;
-    border: none;
-}
-
-
-/* =========================================================
-   7.3 ADAPTACIÓN A MÓVILES
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-    #noticias-secundarias .contenedor-noticias,
-    #actualidad .contenedor-noticias {
-        grid-template-columns: 1fr;
-    }
-
-    #actualidad .contenedor-noticias article.noticia-horizontal {
-        gap: 10px;
-    }
-
-    #actualidad .noticia-horizontal .noticia-foto {
-        flex: 0 0 120px;
-        width: 120px;
-    }
-
-    #actualidad .noticia-horizontal .noticia-foto img {
-        height: 120px;
-    }
-}
-
-/* 8. Crónicas y clasificación */
-#cronicas,
-#clasificacion {
-    padding: 4px 0 14px;
-    border-bottom: 2px solid var(--negro);
-}
-
-#cronicas p,
-#clasificacion p {
-    margin: 10px 0;
-}
-
-#clasificacion > a {
-    display: inline-block;
-    padding: 10px 15px;
-    background: var(--rojo);
-    color: var(--blanco);
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
-#clasificacion > a:hover {
-    background: var(--negro);
-}
-
-/* 9. Pie de página */
-footer {
-    max-width: var(--ancho-maximo);
-    margin: 0 auto 18px;
-    padding: 22px 18px;
-    border-top: 5px solid var(--rojo);
-    background: var(--negro);
-    color: var(--blanco);
-    text-align: center;
-}
-
-footer h2 {
-    margin: 0 0 5px;
-    color: var(--blanco);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.8rem;
-    text-transform: uppercase;
-}
-
-footer p {
-    margin: 5px 0;
-    color: #dddddd;
-    font-size: 0.85rem;
-}
-
-/* 10. Adaptación a móviles */
-@media (max-width: 700px) {
-    header {
-        margin-top: 0;
-        padding: 10px 12px 13px;
-    }
-
-    .informacion-edicion {
-        font-size: 0.65rem;
-    }
-
-    .cabecera h1 {
-        letter-spacing: -0.055em;
-    }
-
-    .cabecera p {
-        gap: 8px;
-        font-size: 0.72rem;
-    }
-
-    nav li {
-        flex: 1 1 50%;
-        text-align: center;
-    }
-
-    nav li a {
-        padding: 11px 6px;
-        font-size: 0.76rem;
-    }
-
-    main {
-        padding: 13px 12px 20px;
-    }
-
-    #ultima-hora {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .contenedor-noticias,
-    #actualidad .contenedor-noticias {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    #noticia-principal article h3 {
-        padding-right: 13px;
-        padding-left: 13px;
-    }
-
-    #noticia-principal article p {
-        padding-right: 13px;
-        padding-left: 13px;
-    }
-}
-
-/* =================================
-   CLASIFICACIÓN DE LA LIGA
-================================= */
-
-.clasificacion-section {
-    margin: 35px 0;
-}
-
-.clasificacion-container {
-    background: #ffffff;
-    border: 2px solid #111111;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-}
-
-.clasificacion-cabecera {
-    background: #c90016;
-    color: #ffffff;
-    text-align: center;
-    padding: 18px 10px;
-    border-bottom: 4px solid #111111;
-}
-
-.clasificacion-cabecera h3 {
-    font-size: 26px;
-    font-weight: 900;
-    margin: 0;
-    letter-spacing: 1px;
-}
-
-.clasificacion-cabecera p {
-    font-size: 11px;
-    font-weight: bold;
-    margin: 5px 0 0;
-    letter-spacing: 1px;
+.marcador__liga p {
+  margin-top: var(--space-xs);
+  color: var(--color-muted-on-ink);
+  font: var(--display-weight) var(--text-lg)/1.2 var(--font-display);
 }
 
 .tabla-clasificacion {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--rule-bar) solid var(--color-paper);
+  border-bottom: var(--rule-bar) solid var(--color-paper);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variant-numeric: tabular-nums;
 }
 
-.tabla-clasificacion th {
-    background: #111111;
-    color: #ffffff;
-    padding: 13px 10px;
-    text-align: left;
-    font-weight: 900;
+.tabla-clasificacion th { font-weight: inherit; }
+
+.tabla-clasificacion thead th {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-muted-on-ink);
+  font-size: var(--text-md);
+  text-align: left;
 }
 
-.tabla-clasificacion th:first-child,
-.tabla-clasificacion td:first-child {
-    width: 65px;
-    text-align: center;
+.tabla-clasificacion tbody td,
+.tabla-clasificacion tbody th {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-on-ink);
+  text-align: left;
+  vertical-align: middle;
 }
 
-.tabla-clasificacion th:last-child,
-.tabla-clasificacion td:last-child {
-    width: 85px;
-    text-align: center;
-    font-weight: 900;
-}
+.tabla-clasificacion tbody th { font-size: var(--text-xl); line-height: 1.1; overflow-wrap: break-word; }
+.tabla-clasificacion td:first-child { width: 4.5rem; font-size: var(--text-2xl); color: var(--color-muted-on-ink); }
+.tabla-clasificacion td:last-child,
+.tabla-clasificacion thead th:last-child { width: 6.5rem; text-align: right; }
+.tabla-clasificacion td:last-child { font-size: var(--text-3xl); line-height: 1; }
 
-.tabla-clasificacion td {
-    padding: 13px 10px;
-    border-bottom: 1px solid #dddddd;
-    font-weight: 700;
-}
+.tabla-clasificacion tr.cierra-podio > * { border-bottom: var(--rule-bar) solid var(--color-paper); }
 
-.tabla-clasificacion tbody tr:nth-child(even) {
-    background: #f3f3f3;
-}
-
-/* PODIO */
-
-.tabla-clasificacion .puesto-oro {
-    background: #fff3c4 !important;
-    color: #8a6500;
-}
-
-.tabla-clasificacion .puesto-plata {
-    background: #eeeeee !important;
-}
-
-.tabla-clasificacion .puesto-bronce {
-    background: #f8e2d5 !important;
-}
-
-/* FAROLILLO ROJO */
-
-.tabla-clasificacion .ultimo-puesto {
-    background: #ffe1e1 !important;
-    color: #c90016;
-}
-
-/* PIE DE CLASIFICACIÓN */
+.tabla-clasificacion tr.es-lider > * { background: var(--color-highlight); color: var(--color-highlight-ink); border-top-color: var(--color-highlight); }
+.tabla-clasificacion tr.es-farolillo > * { background: var(--color-accent); color: var(--color-accent-ink); border-top-color: var(--color-accent); }
 
 .clasificacion-pie {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px;
-    background: #111111;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 900;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm) var(--gap-columns);
+  padding-top: var(--space-md);
+  font: var(--display-weight) var(--text-lg)/1.2 var(--font-display);
 }
 
-/* ADAPTACIÓN A MÓVILES */
+.clasificacion-pie__farolillo { text-align: right; }
 
-@media (max-width: 600px) {
+/* ---------- En el orden del día ---------- */
 
-    .clasificacion-cabecera h3 {
-        font-size: 21px;
-    }
+.orden-dia { padding-block: var(--section-gap) var(--section-gap-s); }
 
-    .tabla-clasificacion {
-        font-size: 12px;
-    }
-
-    .tabla-clasificacion td,
-    .tabla-clasificacion th {
-        padding: 11px 6px;
-    }
-
-    .clasificacion-pie {
-        flex-direction: column;
-    }
-
+.orden-dia__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
-/* ETIQUETA DE JORNADA */
+.pieza { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+.pieza img { width: 100%; height: auto; }
+.pieza h3 { font-size: var(--text-2xl); }
+.pieza--lider h3 { font-size: var(--text-display-s); }
 
-.jornada-etiqueta {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #111111;
-    color: #ffffff;
-    padding: 7px 13px;
-    border-left: 5px solid #c90016;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    box-shadow: 2px 2px 0 #c90016;
+/* ---------- Actualidad ---------- */
+
+.actualidad {
+  padding-block: var(--section-gap-s) var(--section-gap);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.jornada-etiqueta strong {
-    background: #c90016;
-    color: #ffffff;
-    padding: 3px 7px;
-    font-size: 17px;
-    line-height: 1;
+.actualidad__filas {
+  margin-top: var(--space-2xl);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: start;
+  padding-block: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.fila h3 { font-size: var(--text-2xl); }
+.fila .entradilla { font-size: var(--text-md); line-height: 1.55; }
+.fila img { width: 100%; height: auto; }
+
+/* ---------- Crónicas ---------- */
+
+.cronicas {
+  padding-block: var(--space-2xl) var(--section-gap-s);
+}
+
+.cronicas h2 { font-size: var(--text-2xl); }
+
+.cronicas__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: end;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: var(--space-3xl) var(--space-2xl);
+  border-top: 6px solid var(--color-accent);
+  background: var(--color-paper-2);
+}
+
+.pie__rejilla { display: grid; gap: var(--space-lg); }
+
+.pie h2 {
+  max-width: none;
+  color: var(--color-accent);
+  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pie__texto { display: grid; gap: var(--space-2xs); color: var(--color-muted); }
+
+/* ---------- Tablet y móvil ---------- */
+
+@media (max-width: 60rem) {
+  .portada { padding-top: var(--space-lg); }
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "titular" "foto" "texto";
+    grid-template-rows: auto;
+    row-gap: var(--space-lg);
+  }
+  .portada__foto { justify-self: stretch; }
+  .portada__foto img { width: 100%; height: auto; min-height: 0; }
+  .portada__texto { padding-top: 0; }
+
+  .ultima-hora__rejilla,
+  .marcador__rejilla,
+  .orden-dia__rejilla,
+  .cronicas__rejilla { grid-template-columns: minmax(0, 1fr); }
+
+  .marcador { padding-block: var(--section-gap-s); }
+  .marcador__cabeza { gap: var(--space-lg); }
+
+
+  .fila { grid-template-columns: minmax(0, 1fr) 112px; }
+  .fila h3 { grid-column: 1; grid-row: 1; }
+  .fila img { grid-column: 2; grid-row: 1; }
+  .fila__texto { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40rem) {
+  .cabecera-diario { padding-top: var(--space-sm); }
+  .informacion-edicion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: var(--text-xs); }
+  .informacion-edicion span:nth-child(even) { text-align: right; }
+  .cabecera { padding-block: var(--space-xs) var(--space-sm); }
+
+  .menu a { padding: 0 var(--space-sm); font-size: var(--text-md); }
+
+  .titular-principal { font-size: clamp(2.5rem, 11vw, 3.25rem); }
+
+  .tabla-clasificacion thead th,
+  .tabla-clasificacion tbody td,
+  .tabla-clasificacion tbody th { padding: var(--space-xs); }
+  .tabla-clasificacion tbody th { font-size: var(--text-lg); }
+  .tabla-clasificacion td:first-child { width: 2.5rem; font-size: var(--text-xl); }
+  .tabla-clasificacion td:last-child,
+  .tabla-clasificacion thead th:last-child { width: 4.25rem; }
+  .tabla-clasificacion td:last-child { font-size: var(--text-2xl); }
+
+  .clasificacion-pie { grid-template-columns: minmax(0, 1fr); }
+  .clasificacion-pie__farolillo { text-align: left; }
+
+  .fila { grid-template-columns: minmax(0, 1fr) 96px; }
+  .fila h3 { font-size: var(--text-xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details.completa > summary,
+  .menu a { transition: none; }
 }
