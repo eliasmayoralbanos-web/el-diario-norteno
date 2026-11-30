@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquetas de El Diario Norteño</title>
+<style>
+  :root {
+    --rojo: #c90016; --rojo-oscuro: #a90012; --amarillo: #ffd900;
+    --papel: #f7f5ef; --tinta: #171411; --gris: #5e5850; --filete: #cdc7ba;
+    --marco: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--rojo); color: #fff; padding: 20px 16px; }
+  header h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
+  header p { margin: 6px 0 0; max-width: 60ch; }
+  main { padding: 16px; max-width: 1600px; margin: 0 auto; }
+  .vista { display: flex; gap: 8px; margin: 8px 0 20px; flex-wrap: wrap; }
+  .vista button { font: inherit; padding: 8px 14px; border: 2px solid var(--tinta);
+    background: transparent; color: var(--tinta); cursor: pointer; }
+  .vista button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+  .rejilla { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .maqueta h2 { margin: 0 0 2px; font-size: 1.4rem; }
+  .maqueta .linea { margin: 0 0 8px; color: var(--gris); font-size: .95rem; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; font-size: .95rem; }
+  .enlaces a { color: var(--rojo-oscuro); font-weight: 600; }
+  .marco { background: var(--marco); border: 1px solid var(--filete); overflow: hidden; position: relative; }
+  .marco iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  /* Móvil: 390 x 780 real, escalado al ancho de la columna */
+  .marco--movil { width: 100%; max-width: 390px; margin: 0 auto; }
+  /* Escritorio: 1440 x 900 real, escalado al ancho de la columna */
+  .marco--escritorio { width: 100%; }
+  [hidden] { display: none !important; }
+  .nota { margin-top: 28px; color: var(--gris); font-size: .9rem; max-width: 80ch; }
+  @media (max-width: 1000px) { .rejilla { grid-template-columns: 1fr; } }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --papel: #171411; --tinta: #f7f5ef; --gris: #c9c2b6; --filete: #4a443d; --marco: #2b2723; --rojo-oscuro: #ff5a66; }
+  }
+  :root[data-theme="dark"] { --papel: #171411; --tinta: #f7f5ef; --gris: #c9c2b6; --filete: #4a443d; --marco: #2b2723; --rojo-oscuro: #ff5a66; }
+</style>
+</head>
+<body>
+<header>
+  <h1>El Diario Norteño: las tres maquetas</h1>
+  <p>La misma portada de la v0.1 con tres líneas de diseño. Cada ventana es la maqueta de verdad: se puede hacer scroll dentro.</p>
+</header>
+<main>
+  <div class="vista" role="group" aria-label="Tamaño de pantalla">
+    <button type="button" data-vista="movil" aria-pressed="true">Móvil (390 px)</button>
+    <button type="button" data-vista="escritorio" aria-pressed="false">Escritorio (1440 px)</button>
+  </div>
+
+  <div class="rejilla">
+    <section class="maqueta">
+      <h2>Sport</h2>
+      <p class="linea">Marcador de estadio: la clasificación en banda negra, fotos a color.</p>
+      <p class="enlaces">
+        <a href="sport/index.html" target="_blank">Abrir la maqueta</a>
+        <a href="sport/capturas/sport-home-phone.png" target="_blank">Captura móvil</a>
+        <a href="sport/capturas/sport-home-desktop.png" target="_blank">Captura escritorio</a>
+      </p>
+      <div class="marco marco--movil" data-w="390" data-h="780"><iframe src="sport/index.html" title="Maqueta Sport en móvil" loading="lazy"></iframe></div>
+      <div class="marco marco--escritorio" data-w="1440" data-h="900" hidden><iframe data-src="sport/index.html" title="Maqueta Sport en escritorio"></iframe></div>
+    </section>
+
+    <section class="maqueta">
+      <h2>Newsprint</h2>
+      <p class="linea">Primera plana clásica: mancheta roja, papel y fotos en blanco y negro.</p>
+      <p class="enlaces">
+        <a href="newsprint/index.html" target="_blank">Abrir la maqueta</a>
+        <a href="newsprint/capturas/newsprint-home-phone.png" target="_blank">Captura móvil</a>
+        <a href="newsprint/capturas/newsprint-home-desktop.png" target="_blank">Captura escritorio</a>
+      </p>
+      <div class="marco marco--movil" data-w="390" data-h="780"><iframe src="newsprint/index.html" title="Maqueta Newsprint en móvil" loading="lazy"></iframe></div>
+      <div class="marco marco--escritorio" data-w="1440" data-h="900" hidden><iframe data-src="newsprint/index.html" title="Maqueta Newsprint en escritorio"></iframe></div>
+    </section>
+
+    <section class="maqueta">
+      <h2>Manifesto</h2>
+      <p class="linea">Tabloide contundente: fondo negro, titular de cartel y cabecera roja.</p>
+      <p class="enlaces">
+        <a href="manifesto/index.html" target="_blank">Abrir la maqueta</a>
+        <a href="manifesto/capturas/manifesto-home-phone.png" target="_blank">Captura móvil</a>
+        <a href="manifesto/capturas/manifesto-home-desktop.png" target="_blank">Captura escritorio</a>
+      </p>
+      <div class="marco marco--movil" data-w="390" data-h="780"><iframe src="manifesto/index.html" title="Maqueta Manifesto en móvil" loading="lazy"></iframe></div>
+      <div class="marco marco--escritorio" data-w="1440" data-h="900" hidden><iframe data-src="manifesto/index.html" title="Maqueta Manifesto en escritorio"></iframe></div>
+    </section>
+  </div>
+
+  <p class="nota">Se abre con doble clic, sin servidor. Las tipografías vienen de Google Fonts, así que sin internet se ven con la letra del sistema. El texto es el de la v0.1 de Elías; los cambios están anotados en <code>docs/comparativa-maquetas.md</code> y en el <code>handoff.md</code> de cada maqueta.</p>
+</main>
+<script>
+  // Escala cada ventana: el iframe se pinta a su tamaño real (390 o 1440 px) y se reduce al ancho disponible.
+  function ajustar() {
+    document.querySelectorAll('.marco:not([hidden])').forEach(function (m) {
+      var w = +m.dataset.w, h = +m.dataset.h, f = m.querySelector('iframe');
+      var s = Math.min(1, m.clientWidth / w);
+      f.style.width = w + 'px'; f.style.height = h + 'px';
+      f.style.transform = 'scale(' + s + ')';
+      m.style.height = Math.round(h * s) + 'px';
+    });
+  }
+  document.querySelectorAll('[data-vista]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.vista;
+      document.querySelectorAll('[data-vista]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.marco--movil').forEach(function (m) { m.hidden = v !== 'movil'; });
+      document.querySelectorAll('.marco--escritorio').forEach(function (m) {
+        m.hidden = v !== 'escritorio';
+        var f = m.querySelector('iframe');
+        if (!m.hidden && !f.src) f.src = f.dataset.src;
+      });
+      ajustar();
+    });
+  });
+  window.addEventListener('resize', ajustar);
+  ajustar();
+</script>
+</body>
+</html>
