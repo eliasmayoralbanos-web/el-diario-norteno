@@ -1,0 +1,12 @@
+{
+  "name": "el-diario-norteno",
+  "version": "0.2.0",
+  "private": true,
+  "description": "El Diario Norteño: herramientas locales (no se publican en la web)",
+  "scripts": {
+    "imagenes": "node scripts/optimizar-imagenes.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
