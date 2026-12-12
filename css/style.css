@@ -622,7 +622,7 @@ html {scroll-behavior:smooth;}
 
 /* La noticia principal tiene un titular a todo el ancho, sin limitarlo a la columna izquierda. */
 .portada__rejilla {
-  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
   grid-template-areas:"titular titular" "texto foto";
   grid-template-rows:auto auto;
   align-items:start;
@@ -631,15 +631,16 @@ html {scroll-behavior:smooth;}
 .portada__titular{width:100%;min-width:0;}
 .portada__titular .titular-principal{width:100%;max-width:none;font-size:clamp(3rem,7.3vw,8.5rem);line-height:.98;text-wrap:balance;}
 .portada__texto{padding-top:0;}
-.portada__foto{align-self:start;}
+.portada__foto{align-self:start;justify-self:stretch;width:100%;min-width:0;}
+.portada__foto img{display:block;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;aspect-ratio:1024 / 1536;}
 @media(max-width:60rem){
   .portada__rejilla{grid-template-columns:minmax(0,1fr);grid-template-areas:"titular" "foto" "texto";grid-template-rows:auto;}
 }
 @media(max-width:40rem){.portada__titular .titular-principal{font-size:clamp(2.6rem,10.8vw,4.6rem);}}
 
-/* Actualidad · un titular sobre una composición de texto 70 % e imagen 30 % */
+/* Actualidad · un titular sobre una composición de texto 50 % e imagen 50 % */
 .actualidad__filas .fila {
-  grid-template-columns:minmax(0,7fr) minmax(0,3fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(12px,1.8vw,28px) clamp(15px,3vw,42px);
   align-items:start;
 }
@@ -647,7 +648,7 @@ html {scroll-behavior:smooth;}
 .actualidad__filas .fila > .fila__texto {grid-column:1;grid-row:2;min-width:0;}
 .actualidad__filas .fila > img {grid-column:2;grid-row:2;align-self:start;justify-self:stretch;width:100%;height:auto;}
 @media(max-width:40rem){
-  .actualidad__filas .fila {grid-template-columns:minmax(0,7fr) minmax(0,3fr);}
+  .actualidad__filas .fila {grid-template-columns:repeat(2,minmax(0,1fr));}
   .actualidad__filas .fila > h3{grid-column:1/-1;grid-row:1;}
   .actualidad__filas .fila > .fila__texto{grid-column:1;grid-row:2;}
   .actualidad__filas .fila > img{grid-column:2;grid-row:2;}
