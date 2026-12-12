@@ -536,3 +536,69 @@ img { border-radius: var(--radius-card); }
 .menu__desplegable:not([open]) > .menu__opciones { display:none; }
 .menu .menu__opciones a { display:block; min-height:42px; padding:12px 18px; font-size:var(--text-md); line-height:1.15; white-space:normal; }
 @media(max-width:40rem){ .menu__desplegable > summary { padding-inline:var(--space-sm); font-size:var(--text-md); } }
+
+/* Escudos en clasificación */
+.tabla-clasificacion__equipo {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  min-width: 0;
+}
+.tabla-clasificacion__equipo img {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.tabla-clasificacion__equipo span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  .tabla-clasificacion__equipo { gap: 6px; }
+  .tabla-clasificacion__equipo img {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* Ocultar la barra vertical del desplegable CLUBES sin perder desplazamiento. */
+.menu .menu__opciones {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.menu .menu__opciones::-webkit-scrollbar { display: none; }
+
+/* Identidad visual de cada club: nombre y escudo a la misma altura. */
+.pagina-club__identidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+}
+.pagina-club__identidad .pagina-club__titulo {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pagina-club__escudo {
+  display: block;
+  flex: 0 1 auto;
+  width: clamp(124px, 21vw, 300px);
+  height: clamp(124px, 21vw, 300px);
+  max-width: 42%;
+  object-fit: contain;
+}
+@media (max-width: 40rem) {
+  .pagina-club__identidad {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .pagina-club__escudo {
+    width: clamp(140px, 44vw, 220px);
+    height: clamp(140px, 44vw, 220px);
+    max-width: 100%;
+    align-self: center;
+  }
+}
