@@ -458,82 +458,35 @@ img { border-radius: var(--radius-card); }
   .menu a { transition: none; }
 }
 
-/* ---------- Carrusel de clubes: debajo de la navegación ---------- */
+/* ---------- Carrusel de clubes ---------- */
 .clubes-carrusel {
-  padding: clamp(18px, 2.8vw, 36px) 0 clamp(16px, 2.5vw, 30px);
+  padding: 8px 0 6px;
   background: var(--color-paper);
   border-bottom: 1px solid var(--color-rule);
 }
-.clubes-carrusel__cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 15px;
-}
-.clubes-carrusel__cabecera h2 {
-  color: var(--color-ink);
-  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
-  letter-spacing: 0.02em;
-}
-.clubes-carrusel__controles { display: flex; gap: 7px; flex-shrink: 0; }
-.clubes-carrusel__flecha {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  color: var(--color-paper);
-  background: var(--color-ink);
-  border: 1px solid var(--color-ink);
-  border-radius: 2px;
-  font-size: 1.35rem;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-.clubes-carrusel__flecha:hover:not(:disabled) { background: var(--color-accent); border-color: var(--color-accent); }
-.clubes-carrusel__flecha:disabled { opacity: 0.32; cursor: not-allowed; }
 .clubes-carrusel__lista {
   display: flex;
-  gap: clamp(8px, 1.5vw, 20px);
+  gap: clamp(10px, 1.5vw, 18px);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--color-rule) transparent;
   margin: 0;
-  padding: 4px 0 12px;
+  padding: 3px 0 8px;
   list-style: none;
 }
 .clubes-carrusel__item {
-  flex: 0 0 clamp(120px, 12vw, 158px);
+  flex: 0 0 max(76px, calc((100% - 9 * clamp(10px, 1.5vw, 18px)) / 10));
   min-width: 0;
-  scroll-snap-align: start;
 }
-.clubes-carrusel__club { margin: 0; text-align: center; }
+.clubes-carrusel__club { margin: 0; }
 .clubes-carrusel__club img {
   display: block;
   width: 100%;
-  height: clamp(112px, 11vw, 150px);
+  height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px rgba(23,20,17,0.12));
-}
-.clubes-carrusel__club figcaption {
-  margin-top: 9px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(0.82rem, 1.1vw, 0.98rem);
-  line-height: 1.15;
-  text-transform: uppercase;
-  min-height: 2.3em;
-  overflow-wrap: anywhere;
 }
 @media (max-width: 40rem) {
-  .clubes-carrusel__item { flex-basis: 118px; }
-  .clubes-carrusel__club img { height: 112px; }
-  .clubes-carrusel__flecha { width: 44px; height: 44px; }
-  .clubes-carrusel__lista { scroll-padding-inline: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .clubes-carrusel__flecha { transition: none; }
+  .clubes-carrusel__item { flex-basis: 68px; }
+  .clubes-carrusel__club img { height: 62px; }
 }
