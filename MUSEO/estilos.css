@@ -1,0 +1,89 @@
+
+/* MUSEO · composición editorial SPORT */
+.museo{background:var(--color-paper);overflow:clip}
+.museo__intro{padding-block:clamp(48px,7vw,100px) clamp(36px,5vw,70px)}
+.museo__eyebrow,.museo__titulo>span{display:block;color:var(--color-accent);font:800 clamp(.9rem,1.3vw,1.15rem)/1 var(--font-display);letter-spacing:.1em}
+.museo__intro h2,.museo__titulo h3{font:800 clamp(3rem,9vw,8.5rem)/.98 var(--font-display);text-transform:uppercase;margin:.22em 0;overflow-wrap:anywhere}
+.museo__intro>p:not(.museo__eyebrow){font-size:clamp(1.05rem,1.65vw,1.4rem);line-height:1.55;max-width:780px}
+.museo__datos-cabecera{display:flex;flex-wrap:wrap;gap:25px clamp(25px,5vw,78px);border-top:2px solid var(--color-ink);padding-top:23px;margin-top:45px}
+.museo__datos-cabecera span{display:grid;gap:5px;font-weight:800;font-size:.73rem;letter-spacing:.08em}
+.museo__datos-cabecera strong{font:800 clamp(2rem,4vw,3rem)/1 var(--font-display);letter-spacing:0}
+.museo__navegacion{background:var(--color-ink);border-top:4px solid var(--color-accent)}
+.museo__navegacion .container{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.museo__navegacion a{color:var(--color-paper);text-decoration:none;font:800 clamp(.9rem,1.5vw,1.3rem)/1 var(--font-display);padding:17px 4px;white-space:nowrap}
+.museo__navegacion a:hover,.museo__navegacion a:focus-visible{color:var(--color-highlight);text-decoration:underline;text-underline-offset:5px}
+.museo__seccion{padding-block:clamp(58px,8vw,110px);scroll-margin-top:12px}
+.museo__titulo{max-width:1000px;margin-bottom:clamp(32px,5vw,58px)}
+.museo__titulo h3{font-size:clamp(2.7rem,6.6vw,6.3rem)}
+.museo__titulo p{max-width:780px;font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.6}
+.museo__hall,.museo__medallero{background:var(--color-paper-2)}
+.museo__campeones{padding:0;margin:0;list-style:none;border-top:4px solid var(--color-ink)}
+.museo__campeon{display:grid;grid-template-columns:58px 96px minmax(0,1fr) minmax(115px,190px);align-items:center;gap:clamp(10px,2.4vw,30px);padding:clamp(17px,2.4vw,26px) 8px;border-bottom:1px solid var(--color-rule-2)}
+.museo__campeon:first-child{background:linear-gradient(90deg,rgba(212,169,56,.17),transparent 90%)}
+.museo__campeon-pos{font:800 clamp(1.8rem,3vw,3rem)/1 var(--font-display);color:var(--color-accent)}
+.museo__campeon-escudo img{width:clamp(60px,8vw,96px);height:clamp(60px,8vw,96px);object-fit:contain}
+.museo__campeon-nombre{font:800 clamp(1.5rem,3vw,3.2rem)/1 var(--font-display);overflow-wrap:anywhere}
+.museo__campeon-nombre a,.museo__equipo a,.museo__record-equipo a{color:inherit;text-decoration:none}
+.museo__campeon-nombre a:hover,.museo__equipo a:hover,.museo__record-equipo a:hover{text-decoration:underline}
+.museo__campeon-temporadas{font-size:.85rem;opacity:.73;margin-top:10px}
+.museo__campeon-total{text-align:right;font:800 clamp(2.9rem,5vw,5.5rem)/.9 var(--font-display)}
+.museo__campeon-total span{display:block;font:800 .7rem/1.5 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.museo__records{background:var(--color-ink);color:var(--color-paper)}
+.museo__records .museo__titulo>span{color:var(--color-highlight)}
+.museo__billboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,28px)}
+.museo__record{background:var(--color-ink-2);border-top:5px solid var(--color-accent);padding:clamp(25px,3vw,44px)}
+.museo__record-label{font:800 clamp(1.1rem,2vw,1.6rem)/1.1 var(--font-display);text-transform:uppercase}
+.museo__record-numero{font:800 clamp(5rem,10vw,11rem)/.92 var(--font-display);color:var(--color-highlight);margin:28px 0 10px}
+.museo__record-unidad{font:800 1rem/1 var(--font-display);text-transform:uppercase}
+.museo__record-equipo{font:800 clamp(1.2rem,2vw,2rem)/1.1 var(--font-display);margin-top:24px;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.museo__record-equipo img{width:50px;height:50px;object-fit:contain}
+.museo__record-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px;font-size:.85rem}
+.museo__record-estado{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.75rem;border:1px solid currentColor;padding:5px 8px}
+.museo__historico{padding-bottom:0}
+.museo__controles{display:flex;flex-wrap:wrap;gap:25px 48px;align-items:end;margin-bottom:28px}
+.museo__metrica{display:flex;flex-wrap:wrap;gap:12px;border:0;margin:0;padding:0}
+.museo__metrica legend{font-weight:800;text-transform:uppercase;font-size:.83rem;margin-bottom:10px}
+.museo__metrica label{border:1px solid var(--color-ink);padding:10px 14px;cursor:pointer}
+.museo__metrica input,.museo__selector input{accent-color:var(--color-accent)}
+.museo__rango{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.museo__rango label,.museo__consulta label{font-size:.8rem;font-weight:800}
+.museo select{font:inherit;border:1px solid var(--color-ink);background:var(--color-paper);padding:9px;color:var(--color-ink)}
+.museo__selector-titulo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}
+.museo__selector-titulo h4,.museo__consulta h4{font:800 clamp(1.4rem,2.2vw,2.1rem)/1 var(--font-display)}
+.museo__selector-titulo button{background:transparent;border:1px solid var(--color-ink);color:var(--color-ink);font:800 .84rem/1 var(--font-display);padding:9px 13px;cursor:pointer}
+.museo__selector-titulo button:hover{background:var(--color-ink);color:var(--color-paper)}
+.museo__selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:35px}
+.museo__selector label{display:flex;align-items:center;gap:9px;padding:11px 9px;border:1px solid var(--color-rule-2);font-weight:700;font-size:.84rem;cursor:pointer;min-width:0}
+.museo__selector label:has(input:not(:checked)){opacity:.45}
+.museo__selector-color{width:12px;height:12px;border-radius:50%;border:1px solid #9995;flex:none}
+.museo__grafico-fondo{background:#f1eee7;border-block:4px solid var(--color-ink);width:100%}
+.museo__grafico-ancho{width:100%;padding:28px clamp(14px,2vw,42px) 16px}
+.museo__grafico-heading{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-display)}
+.museo__grafico-heading strong{font-size:clamp(1.1rem,2vw,1.9rem)}
+.museo__grafico-heading span{font-size:.75rem;align-self:center}
+.museo__grafico-scroll{width:100%;overflow-x:auto}
+#museo-grafico{display:block;width:100%;height:auto;min-width:660px}
+.museo__lectura{border-top:1px solid #d5d0c7;min-height:44px;padding-top:12px;font-size:.87rem}
+.museo__consulta{padding-block:clamp(52px,7vw,90px)}
+.museo__consulta-titulo{display:flex;justify-content:space-between;gap:22px;align-items:end;flex-wrap:wrap;margin-bottom:24px}
+.museo__consulta-titulo p{margin-top:10px}
+.museo__consulta-titulo label{display:flex;gap:10px;align-items:center}
+.museo__tabla-scroll{width:100%;overflow-x:auto}
+.museo__tabla{width:100%;border-collapse:collapse;min-width:610px;text-align:left;font-size:clamp(.85rem,1.2vw,1rem)}
+.museo__tabla thead{background:var(--color-ink);color:var(--color-paper)}
+.museo__tabla th,.museo__tabla td{padding:14px clamp(10px,1.8vw,24px);border-bottom:1px solid var(--color-rule-2)}
+.museo__tabla thead th{font:800 clamp(.9rem,1.45vw,1.15rem)/1 var(--font-display)}
+.museo__tabla tbody tr:nth-child(even){background:var(--color-paper-2)}
+.museo__tabla tbody tr:hover{background:#e8e4da}
+.museo__tabla td:last-child,.museo__tabla thead th:last-child{text-align:right}
+.museo__equipo{display:flex;gap:12px;align-items:center;font-weight:800}
+.museo__equipo img{width:38px;height:38px;object-fit:contain;flex:none}
+.museo__aviso{font-size:.86rem;opacity:.75;margin-top:19px;line-height:1.5}
+.museo__tabla--medallero{min-width:760px}
+.museo__tabla--medallero :is(td,th):not(:nth-child(2)){text-align:center}
+.museo__tabla--medallero td:nth-child(3){font:800 1.65rem/1 var(--font-display)}
+.museo__fuente{background:var(--color-ink);color:var(--color-paper);padding-block:30px}
+.museo__fuente .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.museo__fuente strong{font:800 1.45rem/1 var(--font-display)}
+.museo__fuente span{font-size:.85rem;max-width:760px}
+@media(max-width:720px){.museo__billboard{grid-template-columns:1fr}.museo__campeon{grid-template-columns:36px 68px minmax(0,1fr);gap:10px}.museo__campeon-total{grid-column:3;text-align:left;font-size:2rem}.museo__campeon-total span{display:inline;margin-left:8px}.museo__navegacion .container{gap:0 12px}.museo__navegacion a{padding:13px 3px}}
