@@ -469,11 +469,12 @@ img { border-radius: var(--radius-card); }
   gap: clamp(10px, 1.5vw, 18px);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-rule) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   margin: 0;
   padding: 3px 0 8px;
   list-style: none;
+  touch-action: pan-x pan-y;
 }
 .clubes-carrusel__item {
   flex: 0 0 max(76px, calc((100% - 9 * clamp(10px, 1.5vw, 18px)) / 10));
@@ -489,4 +490,37 @@ img { border-radius: var(--radius-card); }
 @media (max-width: 40rem) {
   .clubes-carrusel__item { flex-basis: 68px; }
   .clubes-carrusel__club img { height: 62px; }
+}
+
+/* Barra oculta; se mantiene scroll horizontal nativo mediante trackpad o gesto táctil. */
+.clubes-carrusel__lista::-webkit-scrollbar { display: none; }
+.clubes-carrusel__enlace {
+  display: block;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.clubes-carrusel__enlace:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.clubes-carrusel__enlace img {
+  transition: transform 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .clubes-carrusel__enlace:hover img { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clubes-carrusel__enlace img { transition: none; }
+}
+
+/* Páginas individuales: base editorial con margen para futuras secciones. */
+.pagina-club {
+  min-height: 45vh;
+  padding-block: clamp(48px, 8vw, 112px);
+}
+.pagina-club__titulo {
+  max-width: none;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
