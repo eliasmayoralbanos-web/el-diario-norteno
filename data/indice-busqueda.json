@@ -1,0 +1,187 @@
+[
+  {
+    "id": "2026-11-29-el-comienzo-de-algo-bonito",
+    "origen": "Liga Norteña",
+    "titulo": "EL COMIENZO DE ALGO BONITO",
+    "entradilla": "Un periódico del norte para todos.",
+    "texto": "Imparcial, y si mentiras. La realidad de la LIGA NORTEÑA cruda.",
+    "fecha": "2026-11-29",
+    "seccion": "portada",
+    "clubes": [],
+    "personas": [],
+    "url": "hemeroteca/index.html#2026-11-29-el-comienzo-de-algo-bonito"
+  },
+  {
+    "id": "2026-11-29-arranca-el-diario-norteno",
+    "origen": "Liga Norteña",
+    "titulo": "ARRANCA EL DIARIO NORTEÑO",
+    "entradilla": "Nace EL DIARIO NORTEÑO, el nuevo periódico oficial de la liga. Sus puertas quedan abiertas para informar de fichajes, polémicas y toda la actualidad.",
+    "texto": "",
+    "fecha": "2026-11-29",
+    "seccion": "ultima-hora",
+    "clubes": [],
+    "personas": [],
+    "url": "hemeroteca/index.html#2026-11-29-arranca-el-diario-norteno"
+  },
+  {
+    "id": "2026-11-29-kmus-impone-su-ley",
+    "origen": "Liga Norteña",
+    "titulo": "KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA",
+    "entradilla": "Álvaro Camus atraviesa un momento espectacular.",
+    "texto": "ALVARO CAMUS lidera la clasificación con 656 puntos y continúa dominando jornada tras jornada. Su última exhibición llegó en la jornada 13, donde consiguió la mejor puntuación con 63 puntos. Eli y Flipao siguen al acecho, pero el líder no parece dispuesto a ceder. La regularidad se ha convertido en su principal arma y sus perseguidores empiezan a notar la presión. Cada jornada que pasa, Kmus amplía su condición de favorito y demuestra que no está dispuesto a regalar ni un solo punto. En la liga ya se preguntan quién será capaz de frenar una dinámica que empieza a adquirir tintes históricos. De momento, el trono tiene dueño y parece bastante cómodo en él.",
+    "fecha": "2026-11-29",
+    "seccion": "orden-del-dia",
+    "clubes": [
+      "alvaro-camus",
+      "real-calvitos-fc",
+      "botafogo-fc"
+    ],
+    "personas": [
+      "kmus",
+      "eli",
+      "flipao"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-kmus-impone-su-ley"
+  },
+  {
+    "id": "2026-11-29-eli-en-pie-de-guerra",
+    "origen": "Liga Norteña",
+    "titulo": "ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA",
+    "entradilla": "CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores.",
+    "texto": "Eli señala a Sevi Blinders y KING B'CHITTO como responsables de una ofensiva que ha provocado su indignación. El presidente calvitista busca reconstruir su plantilla y promete no quedarse de brazos cruzados ante sus rivales. La situación ha elevado considerablemente la temperatura de las relaciones entre varios presidentes y amenaza con convertirse en uno de los grandes conflictos de la temporada. Mientras tanto, los movimientos en el mercado siguen generando desconfianza y cualquier operación puede interpretarse como una nueva provocación. Eli tiene claro que no piensa olvidar lo sucedido y la respuesta de CALVITOS FC podría marcar el rumbo de las próximas jornadas. La guerra psicológica ya ha comenzado.",
+    "fecha": "2026-11-29",
+    "seccion": "orden-del-dia",
+    "clubes": [
+      "real-calvitos-fc",
+      "sevi-blinders",
+      "king-bchitto"
+    ],
+    "personas": [
+      "eli",
+      "sevi",
+      "el-bichito"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-eli-en-pie-de-guerra"
+  },
+  {
+    "id": "2026-11-29-el-bichito-ficha-a-pedri",
+    "origen": "Liga Norteña",
+    "titulo": "BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI",
+    "entradilla": "Adrián Presa, presidente de KING B'CHITTO, protagoniza uno de los movimientos más destacados del mercado con la incorporación de Pedri.",
+    "texto": "El fichaje sitúa al Bichito en el centro de todas las miradas y refuerza su candidatura a pelear por los puestos de privilegio. La competencia toma nota.",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "clubes": [
+      "king-bchitto"
+    ],
+    "personas": [
+      "el-bichito"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-el-bichito-ficha-a-pedri"
+  },
+  {
+    "id": "2026-11-29-el-pelas-vuelve-a-creer",
+    "origen": "Liga Norteña",
+    "titulo": "LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER",
+    "entradilla": "Pablo Angulo está protagonizando una de las grandes remontadas de la temporada.",
+    "texto": "LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden.",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "clubes": [
+      "losrizosdemicabesa"
+    ],
+    "personas": [
+      "el-pelas"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-el-pelas-vuelve-a-creer"
+  },
+  {
+    "id": "2026-11-29-sevi-blinders-no-levanta-cabeza",
+    "origen": "Liga Norteña",
+    "titulo": "SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO",
+    "entradilla": "Sergio Calvo no atraviesa su mejor momento.",
+    "texto": "SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes.",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "clubes": [
+      "sevi-blinders",
+      "real-calvitos-fc"
+    ],
+    "personas": [
+      "sevi"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-sevi-blinders-no-levanta-cabeza"
+  },
+  {
+    "id": "2026-11-29-ferro-cierra-la-tabla",
+    "origen": "Liga Norteña",
+    "titulo": "FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA",
+    "entradilla": "La temporada se complica para Borja Velasco.",
+    "texto": "FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar.",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "clubes": [
+      "florentino-diversion"
+    ],
+    "personas": [
+      "ferro"
+    ],
+    "url": "hemeroteca/index.html#2026-11-29-ferro-cierra-la-tabla"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "El Getafe pierde a Mangala por una lesión muscular y no da plazo de vuelta",
+    "medio": "FútbolFantasy",
+    "fecha": "2026-12-13",
+    "tipo": "lesion",
+    "url": "https://www.futbolfantasy.com/laliga/noticias/157302-el-getafe-confirma-la-baja-de-mangala-por-una-lesion-muscular"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Aspas no jugará hasta enero por una rotura fibrilar",
+    "medio": "Metropolitano.gal",
+    "fecha": "2026-12-13",
+    "tipo": "lesion",
+    "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Cáceres tampoco llega al Celta–Atlético del 20 de diciembre",
+    "medio": "Metropolitano.gal",
+    "fecha": "2026-12-13",
+    "tipo": "lesion",
+    "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Álvaro Núñez, operado de apendicitis: un mes de baja",
+    "medio": "Metropolitano.gal",
+    "fecha": "2026-12-13",
+    "tipo": "lesion",
+    "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Miguel Román recibe el alta tras once semanas y vuelve a una convocatoria del Celta",
+    "medio": "Metropolitano.gal",
+    "fecha": "2026-12-13",
+    "tipo": "convocatoria",
+    "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Baena, con una lesión muscular en el muslo izquierdo: volverá según evolucione",
+    "medio": "Atlético de Madrid",
+    "fecha": "2026-12-11",
+    "tipo": "lesion",
+    "url": "https://www.atleticodemadrid.com/noticias/alex-baena-sufre-una-lesion-muscular-en-el-muslo-izquierdo"
+  },
+  {
+    "origen": "Fútbol real",
+    "titulo": "Lamine Yamal, fuera de 15 a 20 días por una lesión en el bíceps femoral",
+    "medio": "Récord",
+    "fecha": "2026-12-03",
+    "tipo": "lesion",
+    "url": "https://www.record.com.mx/historia/se-acaba-el-2026-para-la-joya-blaugrana-los-partidos-clave-que-se-perdera-lamine-yamal-con-el-barcelona-2026120315133961400"
+  }
+]

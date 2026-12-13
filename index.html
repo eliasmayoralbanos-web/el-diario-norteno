@@ -2,339 +2,499 @@
 <html lang="es">
 
 <head>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/identidad/escudo-liga-nortena-48.png">
+    <link rel="apple-touch-icon" href="assets/img/identidad/escudo-liga-nortena-180.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>El Diario Norteño | El periódico oficial de la liga</title>
 
     <meta name="description" content="Toda la actualidad, noticias y polémicas de la liga Biwenger del Diario Norteño.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+<!-- OG:inicio -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El Diario Norteño | El periódico oficial de la liga">
+    <meta property="og:description" content="Toda la actualidad, noticias y polémicas de la liga Biwenger del Diario Norteño.">
+    <meta property="og:url" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/">
+    <meta property="og:image" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/assets/img/identidad/og-diario-norteno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">
+<!-- OG:fin -->
 </head>
 
 <body>
+    <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="assets/img/identidad/escudo-liga-nortena-208.webp" alt="" width="104" height="104" decoding="async"></a>
 
+<!-- CABECERA:inicio -->
     <!-- CABECERA DEL PERIODICO -->
-    <header>
+    <header class="cabecera-diario">
+        <div class="container">
 
-        <div class="cabecera">
-            <h1>EL DIARIO NORTEÑO</h1>
-            <p>EL PERIÓDICO OFICIAL DE LA LIGA</p>
+            <div class="informacion-edicion">
+                <span>Edición digital</span>
+                <span>Nº 1</span>
+                <span>Jornada 14</span>
+                <span>Temporada 2026/2027</span>
+            </div>
+
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/img/identidad/logo-diario-norteno-compacto.svg" width="3836" height="566">
+                        <img class="cabecera__logo" src="assets/img/identidad/logo-diario-norteno.svg" alt="El Diario Norteño. El periódico oficial de la liga" width="3926" height="702" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
+
         </div>
-
-        <div class="informacion-edicion">
-            <span>Edición digital</span>
-            <span>Temporada 2026/2027</span>
-        </div>
-
     </header>
 
 
-    <!-- MENU DE NAVEGACION -->
-    <nav>
-        <ul>
-            <li><a href="index.html">INICIO</a></li>
-            <li><a href="#actualidad">ACTUALIDAD</a></li>
-            <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
-        </ul>
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="index.html"><img src="assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
+            <ul class="menu__lista">
+                <li><a href="index.html" aria-current="page">INICIO</a></li>
+                <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
+                <li><a href="#actualidad">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="clubes/osos.html">OSOS</a></li><li><a href="clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
+                <li><a href="MUSEO/index.html">MUSEO</a></li>
+            </ul>
+        </div>
     </nav>
 
+    <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;}]" data-en-juego-h="72">
+        <div class="container cuenta-atras__rejilla">
+            <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
+            <div class="cuenta-atras__item" data-hito="inicio">
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+            </div>
+            <div class="cuenta-atras__item" data-hito="clausulazos">
+                <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+            </div>
+        </div>
+    </section>
+    <script defer src="js/cuenta-atras.js"></script>
+
+
+    <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
+    <section id="clubes" class="clubes-carrusel" aria-label="Clubes de la Liga Norteña">
+        <div class="container">
+            <ul id="clubes-carrusel-lista" class="clubes-carrusel__lista" aria-label="Los diez clubes de la Liga Norteña" tabindex="0">
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="Escudo de KING B’CHITTO" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="Escudo de FLORENTINO DIVERSIÓN" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="Escudo de BOTAFOGO FC" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="Escudo de ALVARO CAMUS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="Escudo de KING IN THE NORTH" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="Escudo de REAL CALVITOS F.C." width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/rajadores-del-futbol.html"><img src="assets/img/escudos/escudo_ferrin.webp" alt="Escudo de RAJADORES DEL FÚTBOL" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/osos.html"><img src="assets/img/escudos/escudo_juan.webp" alt="Escudo de OSOS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="Escudo de LOSRIZOSDEMICABESA" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="Escudo de SEVI BLINDERS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+            </ul>
+        </div>
+    </section>
+    <script defer src="js/cabecera.js"></script>
+<!-- CABECERA:fin -->
 
     <!-- CONTENIDO PRINCIPAL -->
     <main>
 
-        <!-- ULTIMA HORA -->
-        <section id="ultima-hora">
-
-            <h2>ÚLTIMA HORA: ARRANCA EL DIARIO NORTEÑO</h2>
-
-            <p>
-                Nace EL DIARIO NORTEÑO, el nuevo periódico oficial de la liga. Sus puertas quedan abiertas para informar de fichajes, polémicas y toda la actualidad.
-            </p>
-
-        </section>
-
-
+<!-- PORTADA:inicio -->
         <!-- NOTICIA PRINCIPAL -->
-        <section id="noticia-principal">
+        <section id="noticia-principal" class="portada" aria-labelledby="titulo-destacada">
+            <div class="container portada__rejilla">
 
-            <h2>NOTICIA DESTACADA</h2>
+                <div class="portada__titular">
+                    <h2 id="titulo-destacada" class="visually-hidden">NOTICIA DESTACADA</h2>
+                    <h3 class="titular-principal">EL COMIENZO DE ALGO BONITO</h3>
+                </div>
 
-            <article>
+                <figure class="portada__foto">
+                    <img
+                        src="assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp"
+                        alt="Primera portada de El Diario Norteño"
+                        width="1024" height="1536" fetchpriority="high"
+                    >
+                </figure>
 
-                <img
-                    src="assets/img/cabeceras/PORTADA 001_El comienzo de algo bonito.png"
-                    alt="Primera portada de El Diario Norteño"
-                >
+                <div class="portada__texto">
+                    <p class="lead">Un periódico del norte para todos.</p>
+                    <details class="completa">
+                        <summary>LEER NOTICIA COMPLETA</summary>
+                        <div class="completa__texto">
+                            <p>Imparcial, y si mentiras. La realidad de la LIGA NORTEÑA cruda.</p>
+                        </div>
+                    </details>
+                </div>
 
-                <h3>EL COMIENZO DE ALGO BONITO</h3>
+            </div>
+        </section>
+<!-- PORTADA:fin -->
 
-                <p>
-                    Un periódico del norte para todos. Imparcial, y si mentiras. La realidad de la LIGA NORTEÑA cruda.
+
+<!-- ULTIMA-HORA:inicio -->
+        <!-- ULTIMA HORA -->
+        <section id="ultima-hora" class="ultima-hora">
+            <div class="container ultima-hora__rejilla">
+
+                <h2>ÚLTIMA HORA: ARRANCA EL DIARIO NORTEÑO</h2>
+
+                <p class="lead">
+                    Nace EL DIARIO NORTEÑO, el nuevo periódico oficial de la liga. Sus puertas quedan abiertas para informar de fichajes, polémicas y toda la actualidad.
                 </p>
 
-                <a href="#">LEER NOTICIA COMPLETA</a>
-
-            </article>
-
+            </div>
         </section>
+<!-- ULTIMA-HORA:fin -->
 
 
+<!-- REALES:inicio -->
+        <!-- NOTICIAS REALES PARA ALINEAR -->
+        <section id="futbol-real" class="reales" aria-labelledby="titulo-reales">
+            <div class="container">
+                <div class="reales__cabeza">
+                    <h2 id="titulo-reales">FÚTBOL REAL: PARA ALINEAR</h2>
+                    <p class="reales__nota">Lesiones, sanciones y convocatorias de LaLiga contadas por otros medios, actualizadas el 13 de diciembre.</p>
+                </div>
+                <ul class="reales__lista" tabindex="0" aria-label="Noticias de fútbol real. Desliza para ver más">
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://www.futbolfantasy.com/laliga/noticias/157302-el-getafe-confirma-la-baja-de-mangala-por-una-lesion-muscular" target="_blank" rel="noopener">El Getafe pierde a Mangala por una lesión muscular y no da plazo de vuelta<span class="visually-hidden"> (FútbolFantasy, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>FútbolFantasy</span><time datetime="2026-12-13">13 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" target="_blank" rel="noopener">Aspas no jugará hasta enero por una rotura fibrilar<span class="visually-hidden"> (Metropolitano.gal, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>Metropolitano.gal</span><time datetime="2026-12-13">13 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" target="_blank" rel="noopener">Cáceres tampoco llega al Celta–Atlético del 20 de diciembre<span class="visually-hidden"> (Metropolitano.gal, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>Metropolitano.gal</span><time datetime="2026-12-13">13 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" target="_blank" rel="noopener">Álvaro Núñez, operado de apendicitis: un mes de baja<span class="visually-hidden"> (Metropolitano.gal, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>Metropolitano.gal</span><time datetime="2026-12-13">13 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--convocatoria">
+                        <a class="reales__enlace" href="https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" target="_blank" rel="noopener">Miguel Román recibe el alta tras once semanas y vuelve a una convocatoria del Celta<span class="visually-hidden"> (Metropolitano.gal, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Convocatoria</span><span>Metropolitano.gal</span><time datetime="2026-12-13">13 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://www.atleticodemadrid.com/noticias/alex-baena-sufre-una-lesion-muscular-en-el-muslo-izquierdo" target="_blank" rel="noopener">Baena, con una lesión muscular en el muslo izquierdo: volverá según evolucione<span class="visually-hidden"> (Atlético de Madrid, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>Atlético de Madrid</span><time datetime="2026-12-11">11 de diciembre</time></p>
+                    </li>
+                    <li class="reales__item reales__item--lesion">
+                        <a class="reales__enlace" href="https://www.record.com.mx/historia/se-acaba-el-2026-para-la-joya-blaugrana-los-partidos-clave-que-se-perdera-lamine-yamal-con-el-barcelona-2026120315133961400" target="_blank" rel="noopener">Lamine Yamal, fuera de 15 a 20 días por una lesión en el bíceps femoral<span class="visually-hidden"> (Récord, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta"><span class="reales__tipo">Lesión</span><span>Récord</span><time datetime="2026-12-03">3 de diciembre</time></p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+<!-- REALES:fin -->
+
+
+<!-- CLASIFICACION:inicio -->
+        <!-- CLASIFICACION -->
+        <section id="clasificacion" class="marcador" aria-labelledby="titulo-clasificacion">
+            <div class="container marcador__rejilla">
+
+                <div class="marcador__cabeza">
+                    <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
+                    <p class="marcador__jornada">JORNADA <strong>14</strong></p>
+                    <div class="marcador__liga">
+                        <h3>LA LIGA NORTEÑA</h3>
+                        <p>CLASIFICACIÓN GENERAL<br>TEMPORADA 2026/27</p>
+                    </div>
+                </div>
+
+                <div class="marcador__tabla">
+                    <table class="tabla-clasificacion">
+                        <caption class="visually-hidden">Clasificación general de la Liga Norteña tras la jornada 14</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">POS.</th>
+                                <th scope="col">EQUIPO</th>
+                                <th scope="col">PUNTOS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr class="es-lider">
+                                <td>1</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span></span></th>
+                                <td>656</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span></span></th>
+                                <td>622</td>
+                            </tr>
+                            <tr class="cierra-podio">
+                                <td>3</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span></span></th>
+                                <td>609</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></span></th>
+                                <td>585</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></span></th>
+                                <td>560</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></span></th>
+                                <td>536</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></span></th>
+                                <td>502</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></span></th>
+                                <td>486</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></span></th>
+                                <td>475</td>
+                            </tr>
+                            <tr class="es-farolillo">
+                                <td>10</td>
+                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span></span></th>
+                                <td>390</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="clasificacion-pie">
+                        <p class="clasificacion-pie__lider">LÍDER: ALVARO CAMUS</p>
+                        <p class="clasificacion-pie__farolillo">FAROLILLO ROJO: FLORENTINO DIVERSIÓN</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+<!-- CLASIFICACION:fin -->
+
+
+<!-- ORDEN-DEL-DIA:inicio -->
         <!-- NOTICIAS SECUNDARIAS -->
-        <section id="noticias-secundarias">
+        <section id="noticias-secundarias" class="orden-dia">
+            <div class="container">
 
-            <h2>EN EL ORDEN DEL DÍA</h2>
+                <h2>EN EL ORDEN DEL DÍA</h2>
 
-            <div class="contenedor-noticias">
+                <div class="orden-dia__rejilla">
 
-                <article>
+                    <article class="pieza pieza--lider">
+                        <img
+                            src="assets/img/noticias/2026-11-29-kmus-lider.webp"
+                            alt="Kmus, de traje, apoya el puño sobre la mesa de un despacho con el escudo del club detrás; abajo, el rótulo KMUS IMPONE SU LEY"
+                            width="747" height="767" loading="lazy"
+                        >
+                        <h3>KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA</h3>
+                        <p class="entradilla">Álvaro Camus atraviesa un momento espectacular.</p>
+                        <details class="completa">
+                            <summary>LEER NOTICIA COMPLETA</summary>
+                            <div class="completa__texto">
+                                <p>ALVARO CAMUS lidera la clasificación con 656 puntos y continúa dominando jornada tras jornada. Su última exhibición llegó en la jornada 13, donde consiguió la mejor puntuación con 63 puntos. Eli y Flipao siguen al acecho, pero el líder no parece dispuesto a ceder.</p>
+                                <p>La regularidad se ha convertido en su principal arma y sus perseguidores empiezan a notar la presión. Cada jornada que pasa, Kmus amplía su condición de favorito y demuestra que no está dispuesto a regalar ni un solo punto. En la liga ya se preguntan quién será capaz de frenar una dinámica que empieza a adquirir tintes históricos. De momento, el trono tiene dueño y parece bastante cómodo en él.</p>
+                            </div>
+                        </details>
+                    </article>
 
-                    <img
-                        src="assets/img/noticias/FOTO 001_Kmus lider.jpg"
-                        alt="Imagen de la segunda noticia"
-                    >
+                    <article class="pieza">
+                        <img
+                            src="assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp"
+                            alt="Eli, con gafas y los ojos llorosos en un sofá, sostiene un cartel: CALVITOS FC EN PIE DE GUERRA: ELI NO OLVIDA LOS CLAUSULAZOS"
+                            width="864" height="1152" loading="lazy"
+                        >
+                        <h3>ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA</h3>
+                        <p class="entradilla">CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores.</p>
+                        <details class="completa">
+                            <summary>LEER NOTICIA COMPLETA</summary>
+                            <div class="completa__texto">
+                                <p>Eli señala a Sevi Blinders y KING B'CHITTO como responsables de una ofensiva que ha provocado su indignación. El presidente calvitista busca reconstruir su plantilla y promete no quedarse de brazos cruzados ante sus rivales.</p>
+                                <p>La situación ha elevado considerablemente la temperatura de las relaciones entre varios presidentes y amenaza con convertirse en uno de los grandes conflictos de la temporada. Mientras tanto, los movimientos en el mercado siguen generando desconfianza y cualquier operación puede interpretarse como una nueva provocación. Eli tiene claro que no piensa olvidar lo sucedido y la respuesta de CALVITOS FC podría marcar el rumbo de las próximas jornadas. La guerra psicológica ya ha comenzado.</p>
+                            </div>
+                        </details>
+                    </article>
 
-                    <h3>KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA</h3>
-
-                    <p>Álvaro Camus atraviesa un momento espectacular. ALVARO CAMUS lidera la clasificación con 656 puntos y continúa dominando jornada tras jornada. Su última exhibición llegó en la jornada 13, donde consiguió la mejor puntuación con 63 puntos. Eli y Flipao siguen al acecho, pero el líder no parece dispuesto a ceder.
-
-La regularidad se ha convertido en su principal arma y sus perseguidores empiezan a notar la presión. Cada jornada que pasa, Kmus amplía su condición de favorito y demuestra que no está dispuesto a regalar ni un solo punto. En la liga ya se preguntan quién será capaz de frenar una dinámica que empieza a adquirir tintes históricos. De momento, el trono tiene dueño y parece bastante cómodo en él.</p>
-
-
-                </article>
-
-
-                <article>
-
-                    <img
-                        src="assets/img/noticias/FOTO 002_Eli triste clausulazos.jfif"
-                        alt="Imagen de la tercera noticia"
-                    >
-
-                    <h3>ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA</h3>
-
-                    <p>CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores. Eli señala a Sevi Blinders y KING B'CHITTO como responsables de una ofensiva que ha provocado su indignación. El presidente calvitista busca reconstruir su plantilla y promete no quedarse de brazos cruzados ante sus rivales.
-
-La situación ha elevado considerablemente la temperatura de las relaciones entre varios presidentes y amenaza con convertirse en uno de los grandes conflictos de la temporada. Mientras tanto, los movimientos en el mercado siguen generando desconfianza y cualquier operación puede interpretarse como una nueva provocación. Eli tiene claro que no piensa olvidar lo sucedido y la respuesta de CALVITOS FC podría marcar el rumbo de las próximas jornadas. La guerra psicológica ya ha comenzado.</p>
-
-                </article>
+                </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=orden-del-dia">Ver más<span class="visually-hidden"> noticias de En el orden del día</span>…</a></p>
 
             </div>
-
         </section>
+<!-- ORDEN-DEL-DIA:fin -->
 
 
+<!-- ACTUALIDAD:inicio -->
         <!-- ACTUALIDAD -->
-        <section id="actualidad">
+        <section id="actualidad" class="actualidad">
+            <div class="container">
 
-            <h2>ACTUALIDAD</h2>
+                <h2>ACTUALIDAD</h2>
 
-            <div class="contenedor-noticias">
+                <div class="actualidad__lista">
 
-                <article class="noticia-horizontal">
-
-                    <div class="noticia-texto">
-                        <h3>BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h3>
-
-                        <p>Adrián Presa, presidente de KING B'CHITTO, protagoniza uno
-                        de los movimientos más destacados del mercado con la
-                        incorporación de Pedri. El fichaje sitúa al Bichito en el
-                        centro de todas las miradas y refuerza su candidatura a
-                        pelear por los puestos de privilegio. La competencia toma nota.
-                        </p>
-                    </div>
-
-                    <div class="noticia-foto">
-                        <img src="assets/img/noticias/FOTO 003_Bichito ficha pedri.jfif"
-                        alt="El Bichito, presidente de KING B'CHITTO">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp" alt="El Bichito, presidente de KING B'CHITTO" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h3>
+                            <p class="entradilla">Adrián Presa, presidente de KING B'CHITTO, protagoniza uno de los movimientos más destacados del mercado con la incorporación de Pedri.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>El fichaje sitúa al Bichito en el centro de todas las miradas y refuerza su candidatura a pelear por los puestos de privilegio. La competencia toma nota.</p>
+                                </div>
+                            </details>
                         </div>
+                    </article>
 
-                </article>
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-pelas-horizonte.webp" alt="El Pelas, presidente de LOSRIZOSDEMICABESA" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h3>
+                            <p class="entradilla">Pablo Angulo está protagonizando una de las grandes remontadas de la temporada.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
 
-                <article class="noticia-horizontal">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-sevi-desesperado.webp" alt="Sevi, presidente de SEVI BLINDERS" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h3>
+                            <p class="entradilla">Sergio Calvo no atraviesa su mejor momento.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
 
-                    <div class="noticia-texto">
-                        <h3>LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h3>
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-ferro-cuerda.webp" alt="Ferro, presidente de FLORENTINO DIVERSIÓN" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h3>
+                            <p class="entradilla">La temporada se complica para Borja Velasco.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
 
-                        <p>
-                            Pablo Angulo está protagonizando una de las grandes remontadas de la temporada. LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden.
-                        </p>
-                    </div>
-
-                    <div class="noticia-foto">
-                        <img src="assets/img/noticias/FOTO 005_Pelas horizonte.jfif"
-                            alt="El Pelas, presidente de LOSRIZOSDEMICABESA">
-                    </div>
-
-                </article>
-
-
-                <article class="noticia-horizontal">
-
-                    <div class="noticia-texto">
-                        <h3>SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h3>
-
-                        <p>
-                            Sergio Calvo no atraviesa su mejor momento. SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes.
-                        </p>
-                    </div>
-
-                    <div class="noticia-foto">
-                        <img src="assets/img/noticias/FOTO 004_Sevi desesperado.jfif"
-                            alt="Sevi, presidente de SEVI BLINDERS">
-                    </div>
-
-                </article>
-
-
-                <article class="noticia-horizontal">
-
-                    <div class="noticia-texto">
-                        <h3>FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h3>
-
-                        <p>
-                            La temporada se complica para Borja Velasco. FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar.
-                        </p>
-                    </div>
-
-                    <div class="noticia-foto">
-                        <img src="assets/img/noticias/FOTO 006_Ferro cuerda.jfif"
-                            alt="Ferro, presidente de FLORENTINO DIVERSIÓN">
-                    </div>
-
-                </article>
+                </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=actualidad">Ver más<span class="visually-hidden"> noticias de Actualidad</span>…</a></p>
 
             </div>
-
         </section>
+<!-- ACTUALIDAD:fin -->
 
 
         <!-- CRONICAS -->
-        <section id="cronicas">
+        <section id="cronicas" class="cronicas">
+            <div class="container cronicas__rejilla">
 
-            <h2>CRÓNICAS DE LA JORNADA</h2>
+                <h2>CRÓNICAS DE LA JORNADA</h2>
 
-            <p>
-                Aquí publicaremos los resúmenes y análisis
-                de las jornadas de Biwenger.
-            </p>
+                <p class="lead">
+                    Aquí publicaremos los resúmenes y análisis
+                    de las jornadas de Biwenger.
+                </p>
 
+            </div>
         </section>
-
-
-        <!-- CLASIFICACION -->
-        <section class="clasificacion-section" id="clasificacion">
-
-    <div class="section-title">
-        <h2>CLASIFICACIÓN DE LA LIGA</h2>
-        <span class="jornada-etiqueta">
-    JORNADA <strong>14</strong>
-        </span>
-    </div>
-
-    <div class="clasificacion-container">
-
-        <div class="clasificacion-cabecera">
-            <h3>LA LIGA NORTEÑA</h3>
-            <p>CLASIFICACIÓN GENERAL · TEMPORADA 2026/27</p>
-        </div>
-
-        <table class="tabla-clasificacion">
-
-            <thead>
-                <tr>
-                    <th>POS.</th>
-                    <th>EQUIPO</th>
-                    <th>PUNTOS</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr class="puesto-oro">
-                    <td>🥇 1</td>
-                    <td>ALVARO CAMUS</td>
-                    <td>656</td>
-                </tr>
-
-                <tr class="puesto-plata">
-                    <td>🥈 2</td>
-                    <td>REAL CALVITOS F.C.</td>
-                    <td>622</td>
-                </tr>
-
-                <tr class="puesto-bronce">
-                    <td>🥉 3</td>
-                    <td>BOTAFOGO FC</td>
-                    <td>609</td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>KING B'CHITTO</td>
-                    <td>585</td>
-                </tr>
-
-                <tr>
-                    <td>5</td>
-                    <td>OSOS</td>
-                    <td>560</td>
-                </tr>
-
-                <tr>
-                    <td>6</td>
-                    <td>LOSRIZOSDEMICABESA</td>
-                    <td>536</td>
-                </tr>
-
-                <tr>
-                    <td>7</td>
-                    <td>RAJADORES DEL FÚTBOL</td>
-                    <td>502</td>
-                </tr>
-
-                <tr>
-                    <td>8</td>
-                    <td>KING IN THE NORTH</td>
-                    <td>486</td>
-                </tr>
-
-                <tr>
-                    <td>9</td>
-                    <td>SEVI BLINDERS</td>
-                    <td>475</td>
-                </tr>
-
-                <tr class="ultimo-puesto">
-                    <td>10</td>
-                    <td>FLORENTINO DIVERSIÓN</td>
-                    <td>390</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        <div class="clasificacion-pie">
-            <span>🔴 LÍDER: ALVARO CAMUS</span>
-            <span>⚫ FAROLILLO ROJO: FLORENTINO DIVERSIÓN</span>
-        </div>
-
-    </div>
-
-</section>
 
     </main>
 
 
+<!-- PIE:inicio -->
     <!-- PIE DE PAGINA -->
-    <footer>
+    <footer class="pie">
+        <div class="container pie__rejilla">
 
-        <h2>EL DIARIO NORTEÑO</h2>
+            <h2 class="pie__marca"><img src="assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño" width="3836" height="566" loading="lazy" decoding="async"></h2>
 
-        <p>El periódico oficial de la liga.</p>
+            <div class="pie__texto">
+                <p>El periódico oficial de la liga.</p>
+                <p>Diario satírico entre amigos. Las imágenes están generadas con IA.</p>
+                <p>© 2026 EL DIARIO NORTEÑO</p>
+            </div>
 
-        <p>© 2026 EL DIARIO NORTEÑO</p>
-
+        </div>
     </footer>
+<!-- PIE:fin -->
+
 
 </body>
 

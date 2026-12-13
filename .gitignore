@@ -1,0 +1,8 @@
+.hallmark/before/
+.hallmark/comps/
+node_modules/
+.env
+selfies/
+maquetas/*/.hallmark/
+referencias/
+.env.local

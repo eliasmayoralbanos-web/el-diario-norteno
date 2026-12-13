@@ -1,0 +1,95 @@
+[
+ {
+  "shape": "Front Page",
+  "theme": "manifesto",
+  "axes": "dark/display-condensed/chromatic-red",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs (user 7, duotone)",
+  "photos": [],
+  "entry": "maquetas/manifesto/index.html",
+  "fingerprint": "front-page/stage/slab/mast/split-lead/paper-insert-table",
+  "sections": [
+   "hero",
+   "band",
+   "split",
+   "table",
+   "rows",
+   "band",
+   "footer"
+  ],
+  "signature": "EL COMIENZO DE ALGO BONITO at poster size in three locked lines beside the cover photo bled to the edge, under a red-top masthead",
+  "waived": [
+   "23",
+   "55b",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1 as a hard-hitting tabloid",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "date": "2026-11-30"
+ },
+ {
+  "shape": "Front Page",
+  "theme": "newsprint",
+  "axes": "light/slab-serif/chromatic-red",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "mast",
+  "imagery": "photographs (user 7, mono)",
+  "photos": [],
+  "entry": "maquetas/newsprint/index.html",
+  "fingerprint": "front-page/stage/masthead/mast/rail-lead/agate-table",
+  "sections": [
+   "hero",
+   "table",
+   "grid",
+   "rows",
+   "footer"
+  ],
+  "signature": "the masthead EL DIARIO NORTEÑO across the full measure between double rules",
+  "waived": [
+   "23",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1 as a classic broadsheet",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "date": "2026-11-29"
+ },
+ {
+  "shape": "Front Page",
+  "theme": "sport",
+  "axes": "light/display-condensed/chromatic-red",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs",
+  "photos": [],
+  "entry": "maquetas/sport/index.html",
+  "fingerprint": "front-page/stage/slab/mast/scoreboard-band/rows",
+  "sections": [
+   "hero",
+   "band",
+   "table",
+   "bento",
+   "rows",
+   "statement",
+   "footer"
+  ],
+  "signature": "matchday-14 table as a stadium scoreboard",
+  "waived": [
+   "23",
+   "44c",
+   "77"
+  ],
+  "prompt": "El Diario Norteño, satirical sports newspaper of a private fantasy league, redesign of v0.1",
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

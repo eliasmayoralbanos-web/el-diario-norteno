@@ -1,0 +1,80 @@
+/* Fichas de club. Colores de cada club como tokens; el resto sale de css/style.css */
+:root {
+  --club-alvaro-camus-bg: #123e29; --club-alvaro-camus-acento: #b8e08a;
+  --club-botafogo-bg: #351451; --club-botafogo-acento: #e8c66c;
+  --club-florentino-bg: #42464d; --club-florentino-acento: #e0e4e9;
+  --club-king-bchitto-bg: #171717; --club-king-bchitto-acento: #e5c16b;
+  --club-king-north-bg: #18384f; --club-king-north-acento: #b9edff;
+  --club-rizos-bg: #10234b; --club-rizos-acento: #77c9ff;
+  --club-osos-bg: #210e10; --club-osos-acento: #ff6262;
+  --club-rajadores-bg: #252525; --club-rajadores-acento: #ffffff;
+  --club-calvitos-bg: #302500; --club-calvitos-acento: #ffdc39;
+  --club-sevi-bg: #352016; --club-sevi-acento: #ffab60;
+  --club-oro: #e8c66c; --club-plata: #c9d1db; --club-bronce: #c88d60;
+}
+
+.club-ficha { background: var(--club-bg); color: var(--color-paper); isolation: isolate; }
+.club-ficha__hero { position: relative; overflow: hidden; border-bottom: 6px solid var(--club-accent); background: var(--club-pattern, linear-gradient(135deg, color-mix(in oklab, var(--color-paper) 7%, transparent), transparent 65%)); }
+.club-ficha__hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 32%); align-items: center; gap: var(--space-lg); max-width: var(--container); margin: auto; padding: clamp(var(--space-lg), 6vw, var(--space-3xl)) clamp(var(--space-md), 5vw, var(--space-2xl)); }
+.club-ficha__hero h2 { font-size: clamp(2.6rem, 7vw, 8rem); line-height: 0.95; color: var(--color-paper); overflow-wrap: anywhere; margin: var(--space-sm) 0; }
+.club-ficha__hero img { width: 100%; height: auto; filter: drop-shadow(0 12px 18px color-mix(in oklab, var(--color-ink) 53%, transparent)); }
+.club-ficha__marca { position: absolute; right: 10%; top: -20%; font-size: clamp(180px, 40vw, 600px); line-height: 1; color: var(--club-accent); opacity: 0.12; pointer-events: none; }
+.club-ficha__marca svg { width: 1em; height: 1em; fill: currentColor; }
+.club-ficha__kicker { color: var(--club-accent); font-weight: 700; font-size: var(--text-sm); }
+.club-ficha__lema { font-size: clamp(1.2rem, 2.5vw, 2.3rem); color: var(--club-accent); }
+.club-ficha__contenido { max-width: var(--container); margin: auto; padding: clamp(var(--space-md), 4vw, var(--space-2xl)); display: grid; gap: var(--space-md); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.club-panel { min-width: 0; background: color-mix(in oklab, var(--color-paper) 5%, transparent); border: 1px solid color-mix(in oklab, var(--color-paper) 21%, transparent); border-top: 4px solid var(--club-accent); padding: clamp(var(--space-md), 3vw, var(--space-xl)); border-radius: var(--club-radius, 0); }
+.club-panel h3 { color: var(--color-paper); font-size: clamp(2rem, 4vw, 4rem); margin: 0 0 var(--space-md); }
+.club-panel p { color: var(--color-paper); line-height: 1.6; }
+.club-panel small { display: block; color: var(--color-muted-on-ink); margin-top: var(--space-md); }
+
+.club-valores__grid, .club-medallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.club-valores__grid > div, .club-medallas > div { background: color-mix(in oklab, var(--color-ink) 33%, transparent); border: 1px solid color-mix(in oklab, var(--color-paper) 21%, transparent); padding: clamp(var(--space-xs), 2vw, var(--space-lg)); min-width: 0; overflow-wrap: anywhere; }
+.club-valores__grid span { display: block; color: var(--club-accent); font-size: 1.5rem; }
+.club-valores__grid strong { display: block; color: var(--color-paper); font-size: clamp(0.85rem, 1.5vw, 1.4rem); }
+.club-palmares { grid-column: 1 / -1; }
+.club-medallas strong { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem); line-height: 1; color: var(--club-accent); }
+.club-medallas h4 { color: var(--color-paper); font-size: clamp(0.8rem, 1.7vw, 1.5rem); margin: var(--space-xs) 0; }
+.club-medallas > div:nth-child(1) { border-top: 5px solid var(--club-oro); }
+.club-medallas > div:nth-child(2) { border-top: 5px solid var(--club-plata); }
+.club-medallas > div:nth-child(3) { border-top: 5px solid var(--club-bronce); }
+.club-ficha__fuente { margin-top: var(--space-md); font-size: var(--text-sm); }
+.club-ficha__fuente a { color: var(--club-accent); }
+
+/* Un tema por club: sus colores y su trama, que sale de su propio acento */
+.tema-forest { --club-bg: var(--club-alvaro-camus-bg); --club-accent: var(--club-alvaro-camus-acento); --club-pattern: repeating-linear-gradient(115deg, color-mix(in oklab, var(--club-accent) 8%, transparent) 0 20px, transparent 20px 70px); --club-radius: 8px; }
+.tema-stars { --club-bg: var(--club-botafogo-bg); --club-accent: var(--club-botafogo-acento); --club-pattern: radial-gradient(circle at 75% 30%, color-mix(in oklab, var(--club-accent) 27%, transparent), transparent 45%), radial-gradient(circle, color-mix(in oklab, var(--color-paper) 27%, transparent) 1px, transparent 2px); --club-radius: 18px; }
+.tema-institution { --club-bg: var(--club-florentino-bg); --club-accent: var(--club-florentino-acento); --club-pattern: linear-gradient(110deg, color-mix(in oklab, var(--color-paper) 15%, transparent), transparent 40%, color-mix(in oklab, var(--color-paper) 8%, transparent)); --club-radius: 0; }
+.tema-royal { --club-bg: var(--club-king-bchitto-bg); --club-accent: var(--club-king-bchitto-acento); --club-pattern: repeating-linear-gradient(45deg, color-mix(in oklab, var(--club-accent) 7%, transparent) 0 1px, transparent 1px 35px); --club-radius: 3px; }
+.tema-ice { --club-bg: var(--club-king-north-bg); --club-accent: var(--club-king-north-acento); --club-pattern: linear-gradient(145deg, color-mix(in oklab, var(--club-accent) 27%, transparent), transparent 60%), repeating-linear-gradient(65deg, transparent 0 50px, color-mix(in oklab, var(--color-paper) 8%, transparent) 50px 52px); --club-radius: 2px; }
+.tema-waves { --club-bg: var(--club-rizos-bg); --club-accent: var(--club-rizos-acento); --club-pattern: repeating-radial-gradient(ellipse at 85% 55%, color-mix(in oklab, var(--club-accent) 13%, transparent) 0 3px, transparent 4px 24px); --club-radius: 28px; }
+.tema-bear { --club-bg: var(--club-osos-bg); --club-accent: var(--club-osos-acento); --club-pattern: repeating-linear-gradient(112deg, transparent 0 65px, color-mix(in oklab, var(--club-accent) 15%, transparent) 65px 72px, transparent 72px 80px, color-mix(in oklab, var(--club-accent) 15%, transparent) 80px 87px, transparent 87px 95px, color-mix(in oklab, var(--club-accent) 15%, transparent) 95px 102px, transparent 102px 170px); --club-radius: 0; }
+.tema-press { --club-bg: var(--club-rajadores-bg); --club-accent: var(--club-rajadores-acento); --club-pattern: repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-paper) 9%, transparent) 0 2px, transparent 2px 12px); --club-radius: 0; }
+.tema-sun { --club-bg: var(--club-calvitos-bg); --club-accent: var(--club-calvitos-acento); --club-pattern: repeating-conic-gradient(from 10deg at 80% 50%, color-mix(in oklab, var(--club-accent) 13%, transparent) 0 12deg, transparent 12deg 24deg); --club-radius: 24px; }
+.tema-industrial { --club-bg: var(--club-sevi-bg); --club-accent: var(--club-sevi-acento); --club-pattern: repeating-linear-gradient(90deg, color-mix(in oklab, var(--club-accent) 9%, transparent) 0 2px, transparent 2px 40px), linear-gradient(135deg, color-mix(in oklab, var(--color-ink) 47%, transparent), transparent); --club-radius: 4px; }
+
+.tema-press .club-panel { background: var(--color-paper); color: var(--color-ink); }
+.tema-press .club-panel h3, .tema-press .club-panel p, .tema-press .club-panel small, .tema-press .club-panel .club-ficha__kicker, .tema-press .club-panel a { color: var(--color-ink); }
+.tema-press .club-valores__grid > div, .tema-press .club-medallas > div { background: var(--color-ink-2); }
+.tema-press .club-medallas p { color: var(--color-paper); }
+.tema-sun .club-panel { border-left: 6px solid var(--club-accent); }
+.tema-royal .club-panel { border: 3px double var(--club-accent); }
+.tema-industrial .club-panel { border-style: solid dashed dashed; }
+.tema-stars .club-ficha__hero { background-size: auto, 30px 30px; }
+
+.club-estrella figure { margin: 0; }
+.club-estrella img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: color-mix(in oklab, var(--color-ink) 20%, transparent); border: 1px solid var(--club-accent); }
+.club-estrella figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); padding: var(--space-sm); background: var(--club-accent); color: var(--club-bg); }
+.club-estrella figcaption strong { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.6rem); }
+.club-estrella figcaption span { font-weight: 700; }
+.tema-press .club-estrella figcaption { background: var(--color-ink-2); color: var(--color-paper); }
+
+@media (max-width: 700px) {
+  .club-ficha__contenido { grid-template-columns: minmax(0, 1fr); }
+  .club-ficha__hero-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .club-ficha__hero img { width: min(55%, 220px); justify-self: center; }
+  .club-valores__grid, .club-medallas { gap: var(--space-2xs); }
+  .club-medallas p { font-size: var(--text-xs); }
+  .club-ficha__hero h2 { font-size: clamp(2.4rem, 10vw, 4.5rem); }
+}

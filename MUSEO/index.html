@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/identidad/escudo-liga-nortena-48.png">
+    <link rel="apple-touch-icon" href="../assets/img/identidad/escudo-liga-nortena-180.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Museo de la Liga Norteña | El Diario Norteño</title>
+
+    <meta name="description" content="Museo de la Liga Norteña: historia de la competición.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="estilos.css">
+<!-- OG:inicio -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Museo de la Liga Norteña | El Diario Norteño">
+    <meta property="og:description" content="Museo de la Liga Norteña: historia de la competición.">
+    <meta property="og:url" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/MUSEO/">
+    <meta property="og:image" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/assets/img/identidad/og-diario-norteno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">
+<!-- OG:fin -->
+</head>
+
+<body>
+    <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="../assets/img/identidad/escudo-liga-nortena-208.webp" alt="" width="104" height="104" decoding="async"></a>
+
+<!-- CABECERA:inicio -->
+    <!-- CABECERA DEL PERIODICO -->
+    <header class="cabecera-diario">
+        <div class="container">
+
+            <div class="informacion-edicion">
+                <span>Edición digital</span>
+                <span>Nº 1</span>
+                <span>Jornada 14</span>
+                <span>Temporada 2026/2027</span>
+            </div>
+
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="../index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="../assets/img/identidad/logo-diario-norteno-compacto.svg" width="3836" height="566">
+                        <img class="cabecera__logo" src="../assets/img/identidad/logo-diario-norteno.svg" alt="El Diario Norteño. El periódico oficial de la liga" width="3926" height="702" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
+
+        </div>
+    </header>
+
+
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="../index.html"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
+            <ul class="menu__lista">
+                <li><a href="../index.html">INICIO</a></li>
+                <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
+                <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
+                <li><a href="index.html" aria-current="page">MUSEO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;}]" data-en-juego-h="72">
+        <div class="container cuenta-atras__rejilla">
+            <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
+            <div class="cuenta-atras__item" data-hito="inicio">
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+            </div>
+            <div class="cuenta-atras__item" data-hito="clausulazos">
+                <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+            </div>
+        </div>
+    </section>
+    <script defer src="../js/cuenta-atras.js"></script>
+
+
+    <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
+    <section id="clubes" class="clubes-carrusel" aria-label="Clubes de la Liga Norteña">
+        <div class="container">
+            <ul id="clubes-carrusel-lista" class="clubes-carrusel__lista" aria-label="Los diez clubes de la Liga Norteña" tabindex="0">
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/king-bchitto.html"><img src="../assets/img/escudos/escudo_bichito.webp" alt="Escudo de KING B’CHITTO" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/florentino-diversion.html"><img src="../assets/img/escudos/escudo_borja.webp" alt="Escudo de FLORENTINO DIVERSIÓN" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/botafogo-fc.html"><img src="../assets/img/escudos/escudo_botafogo.webp" alt="Escudo de BOTAFOGO FC" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/alvaro-camus.html"><img src="../assets/img/escudos/escudo_camus.webp" alt="Escudo de ALVARO CAMUS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/king-in-the-north.html"><img src="../assets/img/escudos/escudo_coque.webp" alt="Escudo de KING IN THE NORTH" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/real-calvitos-fc.html"><img src="../assets/img/escudos/escudo_eli.webp" alt="Escudo de REAL CALVITOS F.C." width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/rajadores-del-futbol.html"><img src="../assets/img/escudos/escudo_ferrin.webp" alt="Escudo de RAJADORES DEL FÚTBOL" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/osos.html"><img src="../assets/img/escudos/escudo_juan.webp" alt="Escudo de OSOS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/losrizosdemicabesa.html"><img src="../assets/img/escudos/escudo_pelas.webp" alt="Escudo de LOSRIZOSDEMICABESA" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+                    <li class="clubes-carrusel__item">
+                        <figure class="clubes-carrusel__club">
+                            <a class="clubes-carrusel__enlace" href="../clubes/sevi-blinders.html"><img src="../assets/img/escudos/escudo_sevi.webp" alt="Escudo de SEVI BLINDERS" width="520" height="520" loading="lazy" decoding="async"></a>
+                        </figure>
+                    </li>
+            </ul>
+        </div>
+    </section>
+    <script defer src="../js/cabecera.js"></script>
+<!-- CABECERA:fin -->
+
+    <!-- CONTENIDO PRINCIPAL -->
+    
+<main id="contenido-museo" class="museo">
+    <header class="museo__intro container">
+        <h2>MUSEO DE LA LIGA NORTEÑA</h2>
+        <p class="museo__subtitulo">El archivo oficial, desde 2018.</p>
+        <p>Campeones. Leyendas. Marcas imposibles. Ocho temporadas cerradas de historia de la Liga Norteña.</p>
+        <div class="museo__datos-cabecera"><span><strong>08</strong> temporadas finalizadas</span><span><strong>04</strong> récords registrados</span><span><strong>2018 a 2026</strong> memoria de la liga</span></div>
+    </header>
+    <nav class="museo__navegacion" aria-label="Secciones del museo"><div class="container">
+        <a href="#hall-de-la-fama">HALL DE LA FAMA</a><a href="#salon-de-los-records">SALÓN DE LOS RÉCORDS</a><a href="#historico">HISTÓRICO</a><a href="#medallero">MEDALLERO</a>
+    </div></nav>
+
+    <section class="museo__seccion museo__hall" id="hall-de-la-fama" aria-labelledby="titulo-hall"><div class="container">
+        <div class="museo__titulo"><h3 id="titulo-hall">HALL DE LA FAMA</h3><p>Los campeones de siempre: primero, quien más ligas ha ganado. En caso de empate, aparece antes quien conquistó su primer título más pronto.</p></div>
+        <ol class="museo__campeones" id="museo-campeones"></ol>
+    </div></section>
+
+    <section class="museo__seccion museo__records" id="salon-de-los-records" aria-labelledby="titulo-records"><div class="container">
+        <div class="museo__titulo"><h3 id="titulo-records">SALÓN DE LOS RÉCORDS</h3><p>Las grandes marcas del archivo. Cada registro conserva su estado: confirmado, provisional o de temporada en curso.</p></div>
+        <div class="museo__billboard" id="museo-records"></div>
+    </div></section>
+
+    <section class="museo__seccion museo__historico" id="historico" aria-labelledby="titulo-historico">
+        <div class="container">
+            <div class="museo__titulo"><h3 id="titulo-historico">HISTÓRICO</h3><p>Explora las posiciones y puntuaciones históricas, elige los clubes y compara las temporadas.</p></div>
+            <div class="museo__panel-filtros"><div class="museo__controles">
+                <fieldset class="museo__metrica"><legend>Dato a mostrar</legend><label><input type="radio" name="museo-metrica" value="position" checked> Posiciones</label><label><input type="radio" name="museo-metrica" value="points"> Puntos</label></fieldset>
+                <div class="museo__rango"><label for="museo-desde">DESDE</label><select id="museo-desde"></select><label for="museo-hasta">HASTA</label><select id="museo-hasta"></select></div>
+            </div>
+            <div class="museo__selector-titulo"><h4>SELECCIONAR CLUBES</h4><div><button id="museo-todos" type="button">TODOS</button><button id="museo-ninguno" type="button">NINGUNO</button></div></div>
+            <div class="museo__selector" id="museo-clubes-selector" role="group" aria-label="Clubes mostrados en el gráfico"></div></div>
+        </div>
+        <div class="museo__grafico-fondo"><div class="museo__grafico-ancho">
+            <div class="museo__grafico-heading"><strong id="museo-grafico-titulo">EVOLUCIÓN DE POSICIONES</strong><span>Las temporadas sin datos no se interpolan.</span></div>
+            <div class="museo__grafico-scroll"><svg id="museo-grafico" viewBox="0 0 1200 480" role="img" aria-label="Gráfico interactivo de evolución histórica por clubes"></svg></div>
+            <p class="museo__lectura" id="museo-lectura" aria-live="polite">Selecciona un punto para ver los detalles.</p>
+        </div></div>
+        <div class="container museo__consulta">
+            <div class="museo__consulta-titulo"><div><h4>CLASIFICACIÓN POR TEMPORADA</h4><p>Consulta los puestos y puntos documentados de cualquier edición.</p></div><label for="museo-consulta-temporada">TEMPORADA <select id="museo-consulta-temporada"></select></label></div>
+            <div class="museo__tabla-scroll"><table class="museo__tabla" id="museo-clasificacion-temporada"><caption class="visually-hidden">Clasificación histórica seleccionada</caption><thead><tr><th>POS.</th><th>CLUB</th><th>PUNTOS</th></tr></thead><tbody></tbody></table></div>
+            <p class="museo__aviso">El gráfico utiliza la hoja «Clasificaciones», identificada como base principal del archivo. Los vacíos indican datos desconocidos, no necesariamente ausencia de un equipo. El sistema de puntuación ha cambiado con las temporadas.</p>
+        </div>
+    </section>
+
+    <section class="museo__seccion museo__medallero" id="medallero" aria-labelledby="titulo-medallero"><div class="container">
+        <div class="museo__titulo"><h3 id="titulo-medallero">MEDALLERO</h3><p>Todos los clubes registrados en la hoja «Medallero». Orden por ligas, subcampeonatos y terceros puestos.</p></div>
+        <div class="museo__tabla-scroll"><table class="museo__tabla museo__tabla--medallero" id="museo-medallero"><caption class="visually-hidden">Medallero histórico de la Liga Norteña</caption><thead><tr><th>POS.</th><th>CLUB</th><th>OROS</th><th>PLATAS</th><th>BRONCES</th><th>PODIOS</th></tr></thead><tbody></tbody></table></div>
+    </div></section>
+    <aside class="museo__fuente"><div class="container"><strong>EL ARCHIVO SIGUE CRECIENDO.</strong><span>Datos de la base histórica consultada el 12/12/2026; ocho temporadas finalizadas. Registros provisionales señalados expresamente.</span></div></aside>
+</main>
+
+
+<!-- PIE:inicio -->
+    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <div class="container pie__rejilla">
+
+            <h2 class="pie__marca"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño" width="3836" height="566" loading="lazy" decoding="async"></h2>
+
+            <div class="pie__texto">
+                <p>El periódico oficial de la liga.</p>
+                <p>Diario satírico entre amigos. Las imágenes están generadas con IA.</p>
+                <p>© 2026 EL DIARIO NORTEÑO</p>
+            </div>
+
+        </div>
+    </footer>
+<!-- PIE:fin -->
+
+
+<script defer src="datos.js"></script>
+<script defer src="museo.js"></script>
+</body>
+
+</html>
