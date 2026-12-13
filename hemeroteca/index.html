@@ -73,6 +73,24 @@
         </div>
     </nav>
 
+    <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;}]" data-en-juego-h="72">
+        <div class="container cuenta-atras__rejilla">
+            <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
+            <div class="cuenta-atras__item" data-hito="inicio">
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+            </div>
+            <div class="cuenta-atras__item" data-hito="clausulazos">
+                <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+            </div>
+        </div>
+    </section>
+    <script defer src="../js/cuenta-atras.js"></script>
+
 
     <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
     <section id="clubes" class="clubes-carrusel" aria-label="Clubes de la Liga Norteña">

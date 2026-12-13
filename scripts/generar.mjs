@@ -99,13 +99,62 @@ ${cuerpo.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
   );
 }
 
-// ---------- cabecera común ----------
-function proximaJornada() {
-  const ahora = Date.now();
-  const j = [...jornadas].sort((a, b) => new Date(a.inicio) - new Date(b.inicio)).find((x) => new Date(x.inicio) > ahora);
-  if (!j) return '';
-  return `\n                <span class="proxima-jornada">Jornada ${j.numero}: <time datetime="${escAttr(j.inicio)}">${esc(fechaHoraJornada(j.inicio))}</time></span>`;
+// ---------- contadores de jornada (js/cuenta-atras.js) ----------
+// Cierre de alineaciones = inicio de la jornada (primer partido). Cierre de clausulazos = inicio - 24 h (regla de la liga).
+// Una jornada se da por «en juego» durante EN_JUEGO_H horas desde su inicio (de viernes o sábado a lunes caben en 72 h);
+// pasado ese plazo, los contadores pasan a la siguiente jornada de data/jornadas.json. Mismo valor en js/cuenta-atras.js.
+const EN_JUEGO_H = 72;
+const HORA = 3600 * 1000;
+const isoMadrid = (ms) => {
+  // ISO con el desfase de Madrid de ese instante (+01:00 en invierno, +02:00 en verano)
+  const partes = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(ms))
+      .map((x) => [x.type, x.value])
+  );
+  const local = Date.UTC(+partes.year, partes.month - 1, +partes.day, +partes.hour, +partes.minute, +partes.second);
+  const min = Math.round((local - ms) / 60000);
+  const desfase = `${min < 0 ? '-' : '+'}${String(Math.floor(Math.abs(min) / 60)).padStart(2, '0')}:${String(Math.abs(min) % 60).padStart(2, '0')}`;
+  return `${partes.year}-${partes.month}-${partes.day}T${partes.hour}:${partes.minute}:${partes.second}${desfase}`;
+};
+const jornadasOrdenadas = [...jornadas].sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+for (const j of jornadasOrdenadas) {
+  if (!Number.isInteger(j.numero) || Number.isNaN(Date.parse(j.inicio)) || !/[+-]\d\d:\d\d$/.test(j.inicio))
+    throw new Error(`data/jornadas.json: la jornada ${j.numero} necesita número entero e inicio ISO con zona horaria (+01:00)`);
 }
+
+function cuentaAtras() {
+  const ahora = Date.now();
+  const j = jornadasOrdenadas.find((x) => Date.parse(x.inicio) + EN_JUEGO_H * HORA > ahora);
+  if (!j) return '';
+  const inicio = Date.parse(j.inicio);
+  const clausulas = isoMadrid(inicio - 24 * HORA);
+  const enJuego = inicio <= ahora;
+  const cerradas = inicio - 24 * HORA <= ahora;
+  // Las jornadas viajan en la página: al terminar una, el script pasa a la siguiente sin volver a generar
+  const datos = escAttr(JSON.stringify(jornadasOrdenadas.map(({ numero, inicio: i }) => ({ numero, inicio: i }))));
+  return `
+
+    <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="${datos}" data-en-juego-h="${EN_JUEGO_H}">
+        <div class="container cuenta-atras__rejilla">
+            <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
+            <div class="cuenta-atras__item" data-hito="inicio">
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>${j.numero}</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj${enJuego ? '' : ' hidden'}>${enJuego ? 'Jornada en juego' : ''}</p>
+                <p class="cuenta-atras__fecha"><time datetime="${escAttr(j.inicio)}" data-fecha>${esc(fechaHoraJornada(j.inicio))}</time></p>
+            </div>
+            <div class="cuenta-atras__item" data-hito="clausulazos">
+                <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj${cerradas ? '' : ' hidden'}>${cerradas ? 'Clausulazos cerrados' : ''}</p>
+                <p class="cuenta-atras__fecha"><time datetime="${escAttr(clausulas)}" data-fecha>${esc(fechaHoraJornada(clausulas))}</time></p>
+            </div>
+        </div>
+    </section>
+    <script defer src="{{P}}js/cuenta-atras.js"></script>`;
+}
+
+// ---------- cabecera común ----------
 
 // Logo oficial (portada Nº1), versiones completa y compacta. Medidas = viewBox del SVG.
 const LOGO = { src: 'assets/img/identidad/logo-diario-norteno.svg', ancho: 3926, alto: 702 };
@@ -138,7 +187,7 @@ function cabecera(nivel, actual = null) {
                 <span>Edición digital</span>
                 <span>Nº ${edicion.numero}</span>
                 <span>Jornada ${edicion.jornada}</span>
-                <span>Temporada ${TEMPORADA}</span>${proximaJornada()}
+                <span>Temporada ${TEMPORADA}</span>
             </div>
 
             <h1 class="cabecera">
@@ -167,7 +216,7 @@ function cabecera(nivel, actual = null) {
                 <li>${museo}</li>
             </ul>
         </div>
-    </nav>
+    </nav>${cuentaAtras().replace('{{P}}', p)}
 
 
     <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
@@ -529,6 +578,41 @@ function indiceBusqueda() {
   return [...nortenas, ...deFuera];
 }
 
+// ---------- banner de noticias reales (data/noticias-reales.json) ----------
+// Cinta que se desliza a mano (sin animación automática). Si el archivo está vacío, no aparece.
+const TIPO_REAL = { lesion: 'Lesión', sancion: 'Sanción', convocatoria: 'Convocatoria', general: 'General' };
+const fechaCorta = (iso) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: ZONA }).format(new Date(`${iso}T12:00:00Z`));
+function seccionReales() {
+  const items = [...(reales.items || [])].sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0)).slice(0, 8);
+  if (!items.length) return '';
+  for (const r of items) {
+    if (!r.titulo || !r.medio || !/^\d{4}-\d\d-\d\d$/.test(r.fecha || '') || !/^https:\/\//.test(r.url || ''))
+      throw new Error(`data/noticias-reales.json: cada noticia necesita titulo, medio, fecha (aaaa-mm-dd) y url https (falla «${r.titulo || '?'}»)`);
+    if (r.tipo && !TIPO_REAL[r.tipo]) throw new Error(`data/noticias-reales.json: tipo «${r.tipo}» no válido (${Object.keys(TIPO_REAL).join(', ')})`);
+  }
+  const actualizado = reales.actualizado ? `, actualizadas el ${fechaCorta(reales.actualizado.slice(0, 10))}` : '';
+  const filas = items
+    .map(
+      (r) => `                    <li class="reales__item${r.tipo ? ` reales__item--${r.tipo}` : ''}">
+                        <a class="reales__enlace" href="${escAttr(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}<span class="visually-hidden"> (${esc(r.medio)}, se abre en otra pestaña)</span></a>
+                        <p class="reales__meta">${r.tipo ? `<span class="reales__tipo">${TIPO_REAL[r.tipo]}</span>` : ''}<span>${esc(r.medio)}</span><time datetime="${r.fecha}">${esc(fechaCorta(r.fecha))}</time></p>
+                    </li>`
+    )
+    .join('\n');
+  return `        <!-- NOTICIAS REALES PARA ALINEAR -->
+        <section id="futbol-real" class="reales" aria-labelledby="titulo-reales">
+            <div class="container">
+                <div class="reales__cabeza">
+                    <h2 id="titulo-reales">FÚTBOL REAL: PARA ALINEAR</h2>
+                    <p class="reales__nota">Lesiones, sanciones y convocatorias de LaLiga contadas por otros medios${actualizado}.</p>
+                </div>
+                <ul class="reales__lista" tabindex="0" aria-label="Noticias de fútbol real. Desliza para ver más">
+${filas}
+                </ul>
+            </div>
+        </section>`;
+}
+
 // ---------- escritura ----------
 function inyectar(rel, bloques) {
   const p = path.join(RAIZ, rel);
@@ -568,6 +652,7 @@ anotar(
     CABECERA: cabecera('raiz'),
     PORTADA: await seccionPortada(),
     'ULTIMA-HORA': seccionUltimaHora(),
+    REALES: seccionReales(),
     CLASIFICACION: seccionClasificacion(),
     'ORDEN-DEL-DIA': await seccionOrdenDelDia(),
     ACTUALIDAD: await seccionActualidad(),
