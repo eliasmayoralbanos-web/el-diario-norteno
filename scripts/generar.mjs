@@ -470,6 +470,7 @@ function escribir(rel, contenido) {
   const p = path.join(RAIZ, rel);
   fs.mkdirSync(path.dirname(p), { recursive: true });
   const previo = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+  if (previo && previo.includes('\r\n')) contenido = contenido.replace(/\r?\n/g, '\r\n'); // respeta el final de línea de la copia local (core.autocrlf)
   if (previo !== contenido) fs.writeFileSync(p, contenido);
   return previo !== contenido;
 }
