@@ -4,7 +4,8 @@
   "private": true,
   "description": "El Diario Norteño: herramientas locales (no se publican en la web)",
   "scripts": {
-    "imagenes": "node scripts/optimizar-imagenes.mjs"
+    "imagenes": "node scripts/optimizar-imagenes.mjs",
+    "generar": "node scripts/generar.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.6"
