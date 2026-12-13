@@ -1,0 +1,93 @@
+# EL DIARIO NORTEÑO · Flujo editorial y contrato de datos
+
+## 1. Flujo con nota de voz (objetivo: 15 minutos o menos)
+1. **Dictado:** Adrián o Elías dictan una nota de voz o escriben un brief en el chat del proyecto o en Claude Code. Ejemplo: *"Noticia de actualidad: Ferro ha vendido a Vinícius por 2 kilos y en el grupo dice que es estrategia. Implicados: Ferro, Kmus. Imagen: Ferro en rueda de prensa con cara de póker."*
+2. **Skill según el tipo:**
+   - GENERAR PORTADA → noticia principal y portada completa.
+   - GENERAR NOTICIA SECUNDARIA → EN EL ORDEN DEL DÍA.
+   - GENERAR NOTICIA ACTUALIDAD → ACTUALIDAD.
+3. **Qué devuelve la skill:**
+   - Titular (mayúsculas, unas 7 palabras), subtítulo, entradilla y cuerpo breve (de 80 a 150 palabras).
+   - Sección, equipos y personas implicados.
+   - Prompt de imagen e imagen generada (en .webp y su versión -og de 1200x630).
+   - Entrada en `data/noticias.json` y actualización de `data/ediciones.json`.
+4. **Publicación:** se regenera la web, se revisa en local y se crea la rama `edicion/aaaa-mm-dd` con su PR. Con el OK del otro, se publica.
+5. **Salida:** un mensaje listo para el grupo de WhatsApp, con el enlace a la noticia.
+6. **Datos que no se inventan:** si la nota de voz no trae un dato real (puntos, precio o jornada), la skill lo pregunta o lo marca como [PENDIENTE].
+
+## 2. Contrato de datos (propuesta para acordar con Elías)
+Las skills de Elías escriben aquí, y la web solo lee de aquí.
+
+### data/noticias.json
+```json
+[
+  {
+    "id": "2026-11-29-kmus-impone-su-ley",
+    "fecha": "2026-11-29",
+    "seccion": "orden-del-dia",
+    "importancia": 2,
+    "titular": "KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA",
+    "subtitulo": "",
+    "entradilla": "Álvaro Camus atraviesa un momento espectacular.",
+    "cuerpo": ["Párrafo 1", "Párrafo 2"],
+    "clubes": ["alvaro-camus"],
+    "personas": ["kmus"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-kmus-lider.webp",
+      "og": "assets/img/noticias/2026-11-29-kmus-lider-og.webp",
+      "alt": "Kmus celebra el liderato"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  }
+]
+```
+- **`seccion`:** `portada` | `orden-del-dia` | `actualidad` | `cronica`.
+- **`importancia`:** de 1 (máxima) a 3.
+- **`tipo`:** siempre `satira` en las noticias norteñas.
+
+### data/ediciones.json
+```json
+[
+  {
+    "numero": 1,
+    "fecha": "2026-11-17",
+    "jornada": 14,
+    "portada": "2026-11-17-el-comienzo-de-algo-bonito",
+    "imagen_portada": "assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp",
+    "orden_del_dia": ["2026-11-29-kmus-impone-su-ley", "2026-11-29-eli-en-pie-de-guerra"],
+    "actualidad": ["..."]
+  }
+]
+```
+- **Regla de rotación:** la portada muestra la última edición. Cualquier noticia que no esté asignada a esa edición aparece solo en la hemeroteca.
+
+### data/jornadas.json
+```json
+[{ "numero": 16, "inicio": "2026-12-19T21:00:00+01:00", "fuente": "laliga.com, comprobado el 13/12/2026" }]
+```
+La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarla.
+
+### data/clasificacion.json
+```json
+{
+  "jornada": 14,
+  "actualizado": "2026-12-13T17:00:00+01:00",
+  "fuente": "manual",
+  "equipos": [{ "pos": 1, "club": "alvaro-camus", "puntos": 656 }]
+}
+```
+- **`fuente`:** `manual` o `biwenger`.
+
+### data/noticias-reales.json
+```json
+{
+  "actualizado": "2026-12-13T17:00:00+01:00",
+  "items": [{ "titulo": "Titular en palabras propias", "medio": "Nombre del medio", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://..." }]
+}
+```
+
+## 3. Dónde viven las skills de Elías
+- **Copia maestra:** en el repositorio, en `.claude/skills/generar-noticia-secundaria/`, `generar-noticia-actualidad/` y `generar-portada/`. Claude Code las carga solas desde la carpeta del repositorio.
+- **Para usarlas desde el chat del proyecto:** subirlas también como skills de la cuenta. Cada vez que Elías las cambie, se vuelve a subir la versión del repositorio, que es la que manda.
+- **Al recibir una versión nueva:** comprobar que escribe en el contrato de datos de este documento. Si no, se ajusta la skill o el contrato, de acuerdo entre los dos, nunca uno solo.

@@ -1,57 +1,47 @@
-# EL DIARIO NORTEÑO · Reglas del proyecto (CLAUDE.md)
+# EL DIARIO NORTEÑO · Reglas del proyecto (CLAUDE.md v3)
 
 ## Qué es
-Diario deportivo digital satírico de la Liga Norteña (Biwenger), hecho por Eli (Elías) y Bichito (Adrián).
-Eslogan: EL PERIÓDICO OFICIAL DE LA LIGA. Inspiración: prensa deportiva española (rojo, negro, blanco y amarillo para destacar). Se toma de referencia el género, nunca la maquetación, el logo ni los textos de ningún medio real.
-Público: los 10 participantes y algún aficionado, que entran casi siempre desde WhatsApp con el móvil. Por eso el móvil es el diseño principal, no una versión reducida del escritorio.
+Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bichito (Adrián). Público: los 10 de la liga, que entran desde WhatsApp en el móvil. El móvil es el diseño principal. Contexto completo en docs/proyecto/01 a 05.
 
-## Equipos (fuente: Elías)
-1 ALVARO CAMUS (Kmus) · 2 REAL CALVITOS F.C. (Eli) · 3 BOTAFOGO FC (Flipao) · 4 KING B'CHITTO (El Bichito) · 5 OSOS (Juanyi) · 6 LOSRIZOSDEMICABESA (El Pelas) · 7 RAJADORES DEL FUTBOL (Ferrin) · 8 KING IN THE NORTH (Coque) · 9 SEVI BLINDERS (Sevi) · 10 FLORENTINO DIVERSIÓN (Ferro). Aficionado: Cris (no participa).
+## Git (innegociable)
+- Las versiones publicadas quedan etiquetadas (v0.1-elias, v0.2-elias, v0.3…) y nunca se reescriben. Nada de push --force.
+- Cada iteración va en una rama nueva desde la última versión publicada: rediseno-N (diseño o funcionalidad) o edicion/aaaa-mm-dd (noticias).
+- Se publica fusionando una PR en main con el OK de los dos. GitHub Pages publica desde main (ver docs/proyecto/02).
+- Antes de tocar nada: git fetch --all y árbol limpio. Commits por bloques, con mensajes claros.
 
-## Reglas de contenido
-- Nunca inventes puntuaciones, fichajes, resultados ni declaraciones. Todo dato o cita sale de lo que aportamos Eli o Bichito.
-- La sátira se permite y se señala: aviso fijo en el pie ("Diario satírico entre amigos. Las imágenes están generadas con IA").
-- El contenido de la v0.1 de Elías se conserva literal (docs/contenido-v0.1.md). Solo se cambia una frase cuando una regla de diseño lo obliga, y cada cambio se anota con su versión anterior y la nueva.
-- Privacidad: noindex en todas las páginas y robots.txt con Disallow. Los nombres y apellidos reales siguen como en la v0.1 hasta que Eli y Bichito decidan si se cambian por apodos.
-- Nunca subas al repositorio (es público) selfies originales, claves de API ni datos personales. Los selfies se guardan en Drive.
+## Contenido
+- Nunca inventes puntuaciones, fichajes, resultados, fechas de jornada, palmarés ni declaraciones. Lo que falte se marca [PENDIENTE] o se pregunta.
+- La sátira se señala: aviso fijo en el pie ("Diario satírico entre amigos. Las imágenes están generadas con IA").
+- Noticias reales: titular con palabras propias, medio, fecha y enlace. Nunca se copian textos.
+- Los textos de Elías no se reescriben. Si una regla obliga a cambiar una frase, se anota en versión antes y después en la PR.
+- Repositorio público: nunca selfies originales, claves (GEMINI_API_KEY, Biwenger) ni datos personales. Las claves van en .env.local (ignorado) o en Secrets de Actions.
 
-## Fuente de verdad
-- GitHub (`main`) es el código publicado. Drive guarda originales, briefs, selfies y capturas de validación. El código nunca vive en Drive.
-- La v0.1 de Elías está etiquetada como `v0.1-elias` y nunca se reescribe.
-
-## Git
-- Nunca se trabaja directamente en `main`. Ramas: `rediseno`, `maquetas`, `edicion/aaaa-mm-dd`.
-- A `main` solo se fusiona con el OK de los dos, mediante una pull request en GitHub.
-- Antes de cada sesión: `git pull`. Al terminar: commit con un mensaje claro y `git push`.
-
-## Arquitectura (desde la v0.2)
-- Web estática en GitHub Pages, sin pasos de compilación en el servidor. Los HTML se generan en local con `node scripts/generar.mjs` y se suben ya generados.
-- Contenido en `data/`: `noticias.json`, `clasificacion.json`, `equipos.json` y `ediciones.json`. Plantillas en `plantillas/`.
-- Los HTML generados (index.html, noticias/*.html, hemeroteca/*) nunca se editan a mano: se cambian los datos o las plantillas y se vuelve a generar.
-- Cada noticia tiene su página estática con Open Graph (og:title, og:description y og:image de 1200x630) para que WhatsApp muestre la vista previa.
-- La portada es navegable: cada titular abre su noticia. La hemeroteca guarda la portada de cada edición o jornada.
-- Imágenes: `assets/img/<carpeta>/aaaa-mm-dd-slug.webp`, en minúsculas y sin espacios, de 200 KB como máximo y con texto alternativo descriptivo.
-- Rutas siempre relativas (GitHub Pages sirve la web en /el-diario-norteno/).
+## Arquitectura
+- Web estática en GitHub Pages, sin compilación en el servidor. Rutas siempre relativas.
+- Contenido en data/ (contrato en docs/proyecto/05): noticias, ediciones, clasificacion, jornadas, noticias-reales.
+- scripts/generar.mjs inyecta, entre marcadores <!-- X:inicio --> y <!-- X:fin -->, la cabecera común (en index, clubes/* y MUSEO) y las secciones de portada, y genera hemeroteca/ y data/indice-busqueda.json. Lo que está entre marcadores no se edita a mano: se cambian los datos o el generador y se ejecuta npm run generar.
+- Imágenes: assets/img/<carpeta>/aaaa-mm-dd-slug.webp, en minúsculas, 200 KB como máximo, con alt descriptivo y versión -og de 1200x630. Script: scripts/optimizar-imagenes.mjs.
+- Para ver la web en local: npx serve . (con file:// no se cargan los JSON).
 
 ## Diseño
-- Desde el prompt 5, design.md y css/tokens.css mandan sobre cualquier decisión visual. Ningún color ni tipografía se escribe fuera de los tokens.
-- Colores de marca de la v0.1: rojo #c90016 (oscuro #a90012), amarillo #ffd900 (solo para destacar), papel #f7f5ef, negro y blanco.
-- Debe funcionar con 390 px (móvil), 768 px, 1280 px y 1440 px.
+- design.md y los tokens de css/style.css mandan. Ningún color ni fuente fuera de los tokens.
+- Tema Sport con la marca: rojo #c90016 / #a90012, amarillo #ffd900 solo para destacar, papel #f7f5ef, negro y blanco.
+- Logo oficial: assets/img/identidad/logo-diario-norteno.svg (el de la portada Nº1), en todas las cabeceras, el pie y las imágenes OG. El favicon es el escudo de la liga.
+- Menú: INICIO > CLASIFICACIÓN > ACTUALIDAD > CLUBES > MUSEO, en el orden real de la página, y la cabecera común en todas las páginas.
+- Probar siempre en 390, 768, 1280 y 1440 px.
 
 ## Skills
-- /hallmark: solo cuando se nombre y solo para rediseños o páginas nuevas. Los cambios del día a día se hacen en el sistema de design.md, sin Hallmark.
-- Hallmark y el género de diario (conflictos ya resueltos):
-  - Titulares en mayúsculas: permitidos como titulares (display), sin espaciado extra entre letras.
-  - Cintillos y rótulos de sección (ÚLTIMA HORA, ACTUALIDAD…) se convierten en encabezados de verdad, nunca en antetítulos pequeños en mayúsculas espaciadas.
-  - Medallas en emoji y círculos 🔴⚫: se sustituyen por tipografía y color en la tabla.
-  - Textos unidos con punto medio (·): se reescriben con coma o se separan en líneas.
-  - Límite de unas 80 palabras por pantalla: la portada muestra titular y entradilla, y el texto completo va en la página de la noticia.
-  - Nunca se usan fotos de la biblioteca de Hallmark. Solo nuestras imágenes, o un hueco marcado si falta una.
-- crear-web-como-servicio: se usa para la calidad de construcción (rendimiento, accesibilidad, imágenes). Su parte de Hostinger y de proxy NO aplica.
-- redaccion-diario-norteno (.claude/skills/): para cada edición semanal.
-
-## Edición semanal (objetivo: 15 minutos o menos)
-Brief en Drive o en el chat → la skill de redacción genera titular, subtítulo, artículo breve y prompt de imagen → imagen con scripts/imagen-gemini.mjs → entrada en data/*.json → generar.mjs → revisión en local → commit en edicion/fecha → pull request → OK del otro → fusión y publicación.
+- /hallmark solo si se nombra: redesign y audit para rediseños, páginas o componentes nuevos, y lock the system. Los cambios pequeños se hacen en el sistema existente.
+- Hallmark y el género (resuelto):
+  - Titulares en mayúsculas sin espaciado entre letras.
+  - Rótulos como encabezados reales, sin antetítulos espaciados.
+  - Sin emojis como icono y sin puntos medios.
+  - Portada con titular y entradilla.
+  - Nunca fotos de la biblioteca de Hallmark.
+- frontend-design para los componentes nuevos; apple-design para interacción y movimiento; animation-performance antes de publicar.
+- crear-web-como-servicio para la calidad de construcción y las imágenes. Su parte de Hostinger y de proxy NO aplica.
+- Skills de Elías en .claude/skills/ (generar-portada, generar-noticia-secundaria, generar-noticia-actualidad). Esta es la copia maestra y escriben en el contrato de data/.
+- Prioridad: Floor de Hallmark y accesibilidad > design.md > el resto.
 
 ## Al modificar código
-Antes de tocar nada, di qué archivos vas a cambiar. No reconstruyas lo que funciona. No dupliques CSS. Comprueba las imágenes y las demás secciones tras cada cambio.
+Antes de tocar nada, di qué archivos vas a cambiar. No reconstruyas lo que funciona. No dupliques CSS. Comprueba imágenes, enlaces y las demás secciones tras cada cambio.
