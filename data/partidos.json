@@ -1,0 +1,531 @@
+{
+  "actualizado": "2026-12-13T21:15:00+01:00",
+  "fuente": "laliga.com (resultados y calendario de LALIGA EA SPORTS 2026/27)",
+  "jornadas": [
+    {
+      "numero": 14,
+      "partidos": [
+        {
+          "local": "Levante UD",
+          "visitante": "R. Racing Club",
+          "inicio": "2026-11-27T21:00:00+01:00",
+          "resultado": "1-3",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-levante-ud-r-racing-club-14"
+        },
+        {
+          "local": "Real Betis",
+          "visitante": "Rayo Vallecano",
+          "inicio": "2026-11-28T14:00:00+01:00",
+          "resultado": "0-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-betis-rayo-vallecano-14"
+        },
+        {
+          "local": "Málaga CF",
+          "visitante": "Athletic Club",
+          "inicio": "2026-11-28T16:15:00+01:00",
+          "resultado": "3-4",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-malaga-cf-athletic-club-14"
+        },
+        {
+          "local": "Elche CF",
+          "visitante": "Atlético de Madrid",
+          "inicio": "2026-11-28T18:30:00+01:00",
+          "resultado": "2-3",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-elche-cf-atletico-de-madrid-14"
+        },
+        {
+          "local": "Real Madrid",
+          "visitante": "Deportivo Alavés",
+          "inicio": "2026-11-28T21:00:00+01:00",
+          "resultado": "1-2",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-madrid-deportivo-alaves-14"
+        },
+        {
+          "local": "Valencia CF",
+          "visitante": "CA Osasuna",
+          "inicio": "2026-11-29T14:00:00+01:00",
+          "resultado": "1-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-valencia-cf-ca-osasuna-14"
+        },
+        {
+          "local": "RC Deportivo",
+          "visitante": "FC Barcelona",
+          "inicio": "2026-11-29T16:15:00+01:00",
+          "resultado": "1-5",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-deportivo-fc-barcelona-14"
+        },
+        {
+          "local": "Celta",
+          "visitante": "Villarreal CF",
+          "inicio": "2026-11-29T18:30:00+01:00",
+          "resultado": "1-2",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-celta-villarreal-cf-14"
+        },
+        {
+          "local": "Real Sociedad",
+          "visitante": "Sevilla FC",
+          "inicio": "2026-11-29T21:00:00+01:00",
+          "resultado": "2-4",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-sociedad-sevilla-fc-14"
+        },
+        {
+          "local": "RCD Espanyol de Barcelona",
+          "visitante": "Getafe CF",
+          "inicio": "2026-11-30T21:00:00+01:00",
+          "resultado": "0-0",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-getafe-cf-14"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "partidos": [
+        {
+          "local": "Deportivo Alavés",
+          "visitante": "RCD Espanyol de Barcelona",
+          "inicio": "2026-12-04T21:00:00+01:00",
+          "resultado": "2-2",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-deportivo-alaves-rcd-espanyol-de-barcelona-15"
+        },
+        {
+          "local": "R. Racing Club",
+          "visitante": "RC Deportivo",
+          "inicio": "2026-12-05T14:00:00+01:00",
+          "resultado": "1-2",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-r-racing-club-rc-deportivo-15"
+        },
+        {
+          "local": "Rayo Vallecano",
+          "visitante": "Levante UD",
+          "inicio": "2026-12-05T16:15:00+01:00",
+          "resultado": "2-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rayo-vallecano-levante-ud-15"
+        },
+        {
+          "local": "Villarreal CF",
+          "visitante": "Real Sociedad",
+          "inicio": "2026-12-05T18:30:00+01:00",
+          "resultado": "3-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-villarreal-cf-real-sociedad-15"
+        },
+        {
+          "local": "FC Barcelona",
+          "visitante": "Celta",
+          "inicio": "2026-12-05T21:00:00+01:00",
+          "resultado": "4-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-fc-barcelona-rc-celta-15"
+        },
+        {
+          "local": "CA Osasuna",
+          "visitante": "Elche CF",
+          "inicio": "2026-12-06T14:00:00+01:00",
+          "resultado": "2-0",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-ca-osasuna-elche-cf-15"
+        },
+        {
+          "local": "Athletic Club",
+          "visitante": "Real Madrid",
+          "inicio": "2026-12-06T16:15:00+01:00",
+          "resultado": "1-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-athletic-club-real-madrid-15"
+        },
+        {
+          "local": "Getafe CF",
+          "visitante": "Valencia CF",
+          "inicio": "2026-12-06T18:30:00+01:00",
+          "resultado": "0-3",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-getafe-cf-valencia-cf-15"
+        },
+        {
+          "local": "Atlético de Madrid",
+          "visitante": "Real Betis",
+          "inicio": "2026-12-06T21:00:00+01:00",
+          "resultado": "5-6",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-betis-15"
+        },
+        {
+          "local": "Sevilla FC",
+          "visitante": "Málaga CF",
+          "inicio": "2026-12-07T21:00:00+01:00",
+          "resultado": "6-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-sevilla-fc-malaga-cf-15"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "partidos": [
+        {
+          "local": "Elche CF",
+          "visitante": "Sevilla FC",
+          "inicio": "2026-12-11T21:00:00+01:00",
+          "resultado": "0-0",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-elche-cf-sevilla-fc-16"
+        },
+        {
+          "local": "Levante UD",
+          "visitante": "Deportivo Alavés",
+          "inicio": "2026-12-12T14:00:00+01:00",
+          "resultado": "3-3",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-levante-ud-deportivo-alaves-16"
+        },
+        {
+          "local": "Villarreal CF",
+          "visitante": "Rayo Vallecano",
+          "inicio": "2026-12-12T16:15:00+01:00",
+          "resultado": "2-0",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-villarreal-cf-rayo-vallecano-16"
+        },
+        {
+          "local": "Málaga CF",
+          "visitante": "FC Barcelona",
+          "inicio": "2026-12-12T18:30:00+01:00",
+          "resultado": "0-6",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-malaga-cf-fc-barcelona-16"
+        },
+        {
+          "local": "Real Betis",
+          "visitante": "R. Racing Club",
+          "inicio": "2026-12-12T21:00:00+01:00",
+          "resultado": "1-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16"
+        },
+        {
+          "local": "Atlético de Madrid",
+          "visitante": "Valencia CF",
+          "inicio": "2026-12-13T14:00:00+01:00",
+          "resultado": "2-2",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-valencia-cf-16"
+        },
+        {
+          "local": "RC Deportivo",
+          "visitante": "Athletic Club",
+          "inicio": "2026-12-13T16:15:00+01:00",
+          "resultado": "1-1",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-deportivo-athletic-club-16"
+        },
+        {
+          "local": "Real Sociedad",
+          "visitante": "Getafe CF",
+          "inicio": "2026-12-13T18:30:00+01:00",
+          "resultado": "2-0",
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-sociedad-getafe-cf-16"
+        },
+        {
+          "local": "Real Madrid",
+          "visitante": "CA Osasuna",
+          "inicio": "2026-12-13T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-madrid-ca-osasuna-16"
+        },
+        {
+          "local": "RCD Espanyol de Barcelona",
+          "visitante": "Celta",
+          "inicio": "2026-12-14T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-rc-celta-16"
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "partidos": [
+        {
+          "local": "Sevilla FC",
+          "visitante": "R. Racing Club",
+          "inicio": "2026-12-19T14:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-sevilla-fc-r-racing-club-17"
+        },
+        {
+          "local": "Valencia CF",
+          "visitante": "RCD Espanyol de Barcelona",
+          "inicio": "2026-12-19T16:15:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-valencia-cf-rcd-espanyol-de-barcelona-17"
+        },
+        {
+          "local": "CA Osasuna",
+          "visitante": "Villarreal CF",
+          "inicio": "2026-12-19T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-ca-osasuna-villarreal-cf-17"
+        },
+        {
+          "local": "FC Barcelona",
+          "visitante": "Real Sociedad",
+          "inicio": "2026-12-19T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-fc-barcelona-real-sociedad-17"
+        },
+        {
+          "local": "Rayo Vallecano",
+          "visitante": "Málaga CF",
+          "inicio": "2026-12-20T14:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rayo-vallecano-malaga-cf-17"
+        },
+        {
+          "local": "Celta",
+          "visitante": "Atlético de Madrid",
+          "inicio": "2026-12-20T16:15:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-celta-atletico-de-madrid-17"
+        },
+        {
+          "local": "Deportivo Alavés",
+          "visitante": "Elche CF",
+          "inicio": "2026-12-20T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-deportivo-alaves-elche-cf-17"
+        },
+        {
+          "local": "Getafe CF",
+          "visitante": "Levante UD",
+          "inicio": "2026-12-20T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-getafe-cf-levante-ud-17"
+        },
+        {
+          "local": "RC Deportivo",
+          "visitante": "Real Madrid",
+          "inicio": "2026-12-20T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-deportivo-real-madrid-17"
+        },
+        {
+          "local": "Athletic Club",
+          "visitante": "Real Betis",
+          "inicio": "2026-12-21T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-athletic-club-real-betis-17"
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "partidos": [
+        {
+          "local": "Rayo Vallecano",
+          "visitante": "Atlético de Madrid",
+          "inicio": "2027-01-02T14:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rayo-vallecano-atletico-de-madrid-18"
+        },
+        {
+          "local": "Levante UD",
+          "visitante": "Valencia CF",
+          "inicio": "2027-01-02T16:15:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-levante-ud-valencia-cf-18"
+        },
+        {
+          "local": "Real Sociedad",
+          "visitante": "CA Osasuna",
+          "inicio": "2027-01-02T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-sociedad-ca-osasuna-18"
+        },
+        {
+          "local": "RCD Espanyol de Barcelona",
+          "visitante": "FC Barcelona",
+          "inicio": "2027-01-02T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-fc-barcelona-18"
+        },
+        {
+          "local": "Villarreal CF",
+          "visitante": "Sevilla FC",
+          "inicio": "2027-01-03T14:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-villarreal-cf-sevilla-fc-18"
+        },
+        {
+          "local": "Real Madrid",
+          "visitante": "Getafe CF",
+          "inicio": "2027-01-03T16:15:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-madrid-getafe-cf-18"
+        },
+        {
+          "local": "Málaga CF",
+          "visitante": "Elche CF",
+          "inicio": "2027-01-03T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-malaga-cf-elche-cf-18"
+        },
+        {
+          "local": "R. Racing Club",
+          "visitante": "Athletic Club",
+          "inicio": "2027-01-03T18:30:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-r-racing-club-athletic-club-18"
+        },
+        {
+          "local": "Celta",
+          "visitante": "RC Deportivo",
+          "inicio": "2027-01-03T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-celta-rc-deportivo-18"
+        },
+        {
+          "local": "Real Betis",
+          "visitante": "Deportivo Alavés",
+          "inicio": "2027-01-04T21:00:00+01:00",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-betis-deportivo-alaves-18"
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "partidos": [
+        {
+          "local": "Deportivo Alavés",
+          "visitante": "Real Sociedad",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-deportivo-alaves-real-sociedad-19"
+        },
+        {
+          "local": "Athletic Club",
+          "visitante": "Villarreal CF",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-athletic-club-villarreal-cf-19"
+        },
+        {
+          "local": "Atlético de Madrid",
+          "visitante": "R. Racing Club",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-r-racing-club-19"
+        },
+        {
+          "local": "RC Deportivo",
+          "visitante": "Rayo Vallecano",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-deportivo-rayo-vallecano-19"
+        },
+        {
+          "local": "Elche CF",
+          "visitante": "Getafe CF",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-elche-cf-getafe-cf-19"
+        },
+        {
+          "local": "RCD Espanyol de Barcelona",
+          "visitante": "Real Betis",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-real-betis-19"
+        },
+        {
+          "local": "CA Osasuna",
+          "visitante": "FC Barcelona",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-ca-osasuna-fc-barcelona-19"
+        },
+        {
+          "local": "Real Madrid",
+          "visitante": "Levante UD",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-madrid-levante-ud-19"
+        },
+        {
+          "local": "Sevilla FC",
+          "visitante": "Celta",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-sevilla-fc-rc-celta-19"
+        },
+        {
+          "local": "Valencia CF",
+          "visitante": "Málaga CF",
+          "dia": "2027-01-10",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-valencia-cf-malaga-cf-19"
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "partidos": [
+        {
+          "local": "Atlético de Madrid",
+          "visitante": "Real Sociedad",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-sociedad-20"
+        },
+        {
+          "local": "Real Betis",
+          "visitante": "RC Deportivo",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-real-betis-rc-deportivo-20"
+        },
+        {
+          "local": "Celta",
+          "visitante": "Valencia CF",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rc-celta-valencia-cf-20"
+        },
+        {
+          "local": "FC Barcelona",
+          "visitante": "Elche CF",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-fc-barcelona-elche-cf-20"
+        },
+        {
+          "local": "Getafe CF",
+          "visitante": "Athletic Club",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-getafe-cf-athletic-club-20"
+        },
+        {
+          "local": "Levante UD",
+          "visitante": "RCD Espanyol de Barcelona",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-levante-ud-rcd-espanyol-de-barcelona-20"
+        },
+        {
+          "local": "Málaga CF",
+          "visitante": "Real Madrid",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-malaga-cf-real-madrid-20"
+        },
+        {
+          "local": "R. Racing Club",
+          "visitante": "CA Osasuna",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-r-racing-club-ca-osasuna-20"
+        },
+        {
+          "local": "Rayo Vallecano",
+          "visitante": "Sevilla FC",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-rayo-vallecano-sevilla-fc-20"
+        },
+        {
+          "local": "Villarreal CF",
+          "visitante": "Deportivo Alavés",
+          "dia": "2027-01-17",
+          "resultado": null,
+          "laliga": "temporada-2026-2027-laliga-ea-sports-villarreal-cf-deportivo-alaves-20"
+        }
+      ]
+    }
+  ]
+}

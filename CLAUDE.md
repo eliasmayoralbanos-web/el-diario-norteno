@@ -18,8 +18,8 @@ Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bic
 
 ## Arquitectura
 - Web estática en GitHub Pages, sin compilación en el servidor. Rutas siempre relativas.
-- Contenido en data/ (contrato en docs/proyecto/05): noticias, ediciones, clasificacion, jornadas, noticias-reales.
-- scripts/generar.mjs inyecta, entre marcadores <!-- X:inicio --> y <!-- X:fin -->, la cabecera común (en index, clubes/* y MUSEO) y las secciones de portada, y genera hemeroteca/ y data/indice-busqueda.json. Lo que está entre marcadores no se edita a mano: se cambian los datos o el generador y se ejecuta npm run generar.
+- Contenido en data/ (contrato en docs/proyecto/05): noticias, ediciones, clasificacion, jornadas, partidos, noticias-reales.
+- scripts/generar.mjs inyecta, entre marcadores <!-- X:inicio --> y <!-- X:fin -->, la cabecera común (en index, clubes/* y MUSEO) y las secciones de portada, y genera hemeroteca/, jornadas/ y data/indice-busqueda.json. Lo que está entre marcadores no se edita a mano: se cambian los datos o el generador y se ejecuta npm run generar.
 - Imágenes: assets/img/<carpeta>/aaaa-mm-dd-slug.webp, en minúsculas, 200 KB como máximo, con alt descriptivo y versión -og de 1200x630. Script: scripts/optimizar-imagenes.mjs.
 - Para ver la web en local: npx serve . (con file:// no se cargan los JSON).
 
@@ -27,7 +27,7 @@ Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bic
 - design.md y los tokens de css/style.css mandan. Ningún color ni fuente fuera de los tokens.
 - Tema Sport con la marca: rojo #c90016 / #a90012, amarillo #ffd900 solo para destacar, papel #f7f5ef, negro y blanco.
 - Logo oficial: assets/img/identidad/logo-diario-norteno.svg (el de la portada Nº1), en todas las cabeceras, el pie y las imágenes OG. El favicon es el escudo de la liga.
-- Menú: INICIO > CLASIFICACIÓN > ACTUALIDAD > CLUBES > MUSEO, en el orden real de la página, y la cabecera común en todas las páginas.
+- Menú: INICIO > CLASIFICACIÓN > ACTUALIDAD > JORNADAS > CLUBES > MUSEO (las anclas de portada en su orden real; JORNADAS, CLUBES y MUSEO son páginas propias), y la cabecera común en todas las páginas.
 - Probar siempre en 390, 768, 1280 y 1440 px.
 
 ## Skills

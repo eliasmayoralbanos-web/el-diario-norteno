@@ -25,7 +25,8 @@
     inicio: franja.querySelector('[data-hito="inicio"]'),
     clausulazos: franja.querySelector('[data-hito="clausulazos"]')
   };
-  var numero = franja.querySelector('[data-numero]');
+  var numeros = franja.querySelectorAll('[data-numero]');
+  var enlace = franja.querySelector('[data-enlace-jornada]');
   var actual = null;
   var temporizador = null;
 
@@ -59,6 +60,9 @@
     var texto = falta > 0 ? restante(falta) : cerrado;
     reloj.hidden = false;
     reloj.classList.toggle('es-cerrado', falta <= 0);
+    // Plazo: aviso (amarillo) con menos de 48 h, urgente (rojo y latido) con menos de 24 h
+    hito.classList.toggle('es-aviso', falta > DIA && falta <= 2 * DIA);
+    hito.classList.toggle('es-urgente', falta > 0 && falta <= DIA);
     if (reloj.textContent !== texto) reloj.textContent = texto;
   }
 
@@ -71,7 +75,8 @@
     if (!j) { franja.hidden = true; return false; }
     if (j !== actual) {
       actual = j;
-      numero.textContent = j.numero;
+      for (var k = 0; k < numeros.length; k++) numeros[k].textContent = j.numero;
+      if (enlace) enlace.setAttribute('href', (enlace.dataset.base || '') + 'jornadas/jornada-' + j.numero + '.html');
       pintarFecha(hitos.inicio, j.ms);
       pintarFecha(hitos.clausulazos, j.ms - DIA);
     }
