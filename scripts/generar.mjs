@@ -45,6 +45,7 @@ const clasificacion = leer('clasificacion.json');
 const jornadas = leer('jornadas.json', []);
 const clubes = leer('clubes.json');
 const reales = leer('noticias-reales.json', { items: [] });
+const partidos = leer('partidos.json', { jornadas: [] });
 
 const porId = new Map(noticias.map((n) => [n.id, n]));
 const clubPorId = new Map(clubes.map((c) => [c.id, c]));
@@ -149,6 +150,7 @@ function cuentaAtras() {
                 <p class="cuenta-atras__reloj" role="timer" data-reloj${cerradas ? '' : ' hidden'}>${cerradas ? 'Clausulazos cerrados' : ''}</p>
                 <p class="cuenta-atras__fecha"><time datetime="${escAttr(clausulas)}" data-fecha>${esc(fechaHoraJornada(clausulas))}</time></p>
             </div>
+            <p class="cuenta-atras__partidos"><a href="{{P}}jornadas/jornada-${j.numero}.html" data-enlace-jornada data-base="{{P}}">Partidos de la jornada <span data-numero>${j.numero}</span></a></p>
         </div>
     </section>
     <script defer src="{{P}}js/cuenta-atras.js"></script>`;
@@ -167,6 +169,7 @@ function cabecera(nivel, actual = null) {
   const ancla = (a) => (nivel === 'raiz' ? `#${a}` : `${p}index.html#${a}`);
   const inicio = nivel === 'raiz' ? '<a href="index.html" aria-current="page">INICIO</a>' : `<a href="${p}index.html">INICIO</a>`;
   const museo = nivel === 'museo' ? '<a href="index.html" aria-current="page">MUSEO</a>' : `<a href="${p}MUSEO/index.html">MUSEO</a>`;
+  const jornadasMenu = nivel === 'jornadas' ? '<a href="index.html" aria-current="page">JORNADAS</a>' : `<a href="${p}jornadas/index.html">JORNADAS</a>`;
   const opciones = clubes
     .map((c) => `<li><a href="${p}clubes/${c.id}.html"${c.id === actual ? ' aria-current="page"' : ''}>${esc(c.nombre)}</a></li>`)
     .join('');
@@ -212,11 +215,12 @@ function cabecera(nivel, actual = null) {
                 <li>${inicio}</li>
                 <li><a href="${ancla('clasificacion')}">CLASIFICACIÓN</a></li>
                 <li><a href="${ancla('actualidad')}">ACTUALIDAD</a></li>
+                <li>${jornadasMenu}</li>
                 <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones">${opciones}</ul></details></li>
                 <li>${museo}</li>
             </ul>
         </div>
-    </nav>${cuentaAtras().replace('{{P}}', p)}
+    </nav>${cuentaAtras().replaceAll('{{P}}', p)}
 
 
     <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
@@ -604,14 +608,172 @@ function seccionReales() {
         <section id="futbol-real" class="reales" aria-labelledby="titulo-reales">
             <div class="container">
                 <div class="reales__cabeza">
-                    <h2 id="titulo-reales">FÚTBOL REAL: PARA ALINEAR</h2>
+                    <h2 id="titulo-reales">NOTICIAS DE LA LIGA EA SPORTS</h2>
                     <p class="reales__nota">Lesiones, sanciones y convocatorias de LaLiga contadas por otros medios${actualizado}.</p>
                 </div>
-                <ul class="reales__lista" tabindex="0" aria-label="Noticias de fútbol real. Desliza para ver más">
+                <ul class="reales__lista" tabindex="0" aria-label="Noticias de LaLiga EA Sports. Desliza para ver más">
 ${filas}
                 </ul>
             </div>
         </section>`;
+}
+
+// ---------- jornadas y partidos (data/partidos.json) ----------
+// Una página por jornada (jornadas/jornada-N.html) y un índice. Los datos vienen de laliga.com; el resto son enlaces:
+// la ficha del partido en LaLiga (alineaciones oficiales y crónica) y las previas de FútbolFantasy y Jornada Perfecta.
+// Esas dos webs no tienen API pública y no se rastrean (CLAUDE.md): solo se enlazan.
+const EXTERNOS = {
+  ffOnces: { url: 'https://www.futbolfantasy.com/laliga/posibles-alineaciones', texto: 'Alineaciones probables en FútbolFantasy' },
+  jpOnces: { url: 'https://www.jornadaperfecta.com/onces-posibles/', texto: 'Onces posibles en Jornada Perfecta' },
+  jpPuntos: { url: 'https://www.jornadaperfecta.com/puntos/', texto: 'Puntos fantasy en Jornada Perfecta' },
+};
+const LALIGA_PARTIDO = 'https://www.laliga.com/partido/';
+const laligaJornada = (n) => `https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-${n}`;
+const jornadasDatos = [...(partidos.jornadas || [])].sort((a, b) => a.numero - b.numero);
+for (const j of jornadasDatos) {
+  for (const x of j.partidos) {
+    if (!x.local || !x.visitante || !(x.inicio || x.dia) || (x.inicio && !/[+-]\d\d:\d\d$/.test(x.inicio)))
+      throw new Error(`data/partidos.json: jornada ${j.numero}, cada partido necesita local, visitante e inicio ISO con zona (o dia aaaa-mm-dd si no hay hora)`);
+    if (x.resultado && !/^\d+-\d+$/.test(x.resultado)) throw new Error(`data/partidos.json: resultado «${x.resultado}» no válido (formato 2-1)`);
+  }
+}
+const fmt = (o) => new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, ...o });
+const diaDe = (x) => (x.inicio ? new Date(x.inicio) : new Date(`${x.dia}T12:00:00Z`));
+const cuandoPartido = (x) =>
+  x.inicio ? fmt({ weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(x.inicio)).replace(/,? /, ' ').replace(' a las ', ', ') : `${fmt({ weekday: 'short', day: 'numeric', month: 'short' }).format(diaDe(x))}, hora por confirmar`;
+function rangoJornada(j) {
+  const dias = j.partidos.map(diaDe).sort((a, b) => a - b);
+  const d = (f) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(f);
+  const a = d(dias[0]), b = d(dias[dias.length - 1]);
+  return a === b ? `El ${a}` : `Del ${a} al ${b}`;
+}
+const jugados = (j) => j.partidos.filter((x) => x.resultado).length;
+const estadoJornada = (j) => (jugados(j) === j.partidos.length ? 'Jugada' : jugados(j) ? 'En juego' : 'Por jugar');
+// La «próxima» es la de los contadores (primer partido aún por llegar o en juego); si no está en jornadas.json, la primera sin terminar
+const proximaNumero = (() => {
+  const ahora = Date.now();
+  const c = jornadasOrdenadas.find((x) => Date.parse(x.inicio) + EN_JUEGO_H * HORA > ahora);
+  return c ? c.numero : jornadasDatos.find((j) => estadoJornada(j) !== 'Jugada')?.numero;
+})();
+const actualizadoPartidos = partidos.actualizado
+  ? `${fmt({ day: 'numeric', month: 'long' }).format(new Date(partidos.actualizado))} a las ${fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(partidos.actualizado))}`
+  : '';
+const enlaceFuera = (e, extra = '') => `<a href="${escAttr(e.url)}" target="_blank" rel="noopener">${esc(e.texto)}${extra}<span class="visually-hidden"> (se abre en otra pestaña)</span></a>`;
+
+function paginaBase({ titulo, descripcion, ruta, contenido }) {
+  return `<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/identidad/escudo-liga-nortena-48.png">
+    <link rel="apple-touch-icon" href="../assets/img/identidad/escudo-liga-nortena-180.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>${esc(titulo)}</title>
+
+    <meta name="description" content="${escAttr(descripcion)}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+<!-- OG:inicio -->
+${og(titulo, descripcion, ruta)}
+<!-- OG:fin -->
+</head>
+
+<body>
+    <!-- Página generada por scripts/generar.mjs: no se edita a mano. -->
+    <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="../assets/img/identidad/escudo-liga-nortena-208.webp" alt="" width="104" height="104" decoding="async"></a>
+
+<!-- CABECERA:inicio -->
+${cabecera('jornadas')}
+<!-- CABECERA:fin -->
+
+    <main>
+${contenido}
+    </main>
+
+
+${pie('sub')}
+</body>
+
+</html>
+`;
+}
+
+function paginaJornada(j, i) {
+  const ant = jornadasDatos[i - 1], sig = jornadasDatos[i + 1];
+  const esProxima = j.numero === proximaNumero;
+  const filas = j.partidos
+    .map((x) => {
+      const marcador = x.resultado
+        ? `<span class="partido__marcador" aria-label="Resultado ${x.resultado.replace('-', ' a ')}">${x.resultado.replace('-', '–')}</span>`
+        : '<span class="partido__marcador partido__marcador--pendiente">por jugar</span>';
+      const ficha = x.resultado ? 'Ficha, alineaciones y crónica' : 'Ficha del partido';
+      return `                    <li class="partido${x.resultado ? ' partido--jugado' : ''}">
+                        <p class="partido__cuando">${x.inicio ? `<time datetime="${escAttr(x.inicio)}">${esc(cuandoPartido(x))}</time>` : `<time datetime="${x.dia}">${esc(cuandoPartido(x))}</time>`}</p>
+                        <p class="partido__equipos"><span class="partido__local">${esc(x.local)}</span>${marcador}<span class="partido__visitante">${esc(x.visitante)}</span></p>
+                        <p class="partido__enlace">${enlaceFuera({ url: LALIGA_PARTIDO + x.laliga, texto: ficha }, `<span class="visually-hidden">: ${esc(x.local)} contra ${esc(x.visitante)}, en LaLiga</span>`)}</p>
+                    </li>`;
+    })
+    .join('\n');
+  const previa = estadoJornada(j) === 'Jugada' ? [EXTERNOS.jpPuntos] : esProxima ? [EXTERNOS.ffOnces, EXTERNOS.jpOnces, EXTERNOS.jpPuntos] : [EXTERNOS.jpPuntos];
+  const fuera = [...previa, { url: laligaJornada(j.numero), texto: `Jornada ${j.numero} en LaLiga` }]
+    .map((e) => `                        <li>${enlaceFuera(e)}</li>`)
+    .join('\n');
+  const pasos = `                <nav class="jornada__pasos" aria-label="Otras jornadas">
+                    ${ant ? `<a href="jornada-${ant.numero}.html" rel="prev">Jornada ${ant.numero}</a>` : '<span></span>'}
+                    <a href="index.html">Todas las jornadas</a>
+                    ${sig ? `<a href="jornada-${sig.numero}.html" rel="next">Jornada ${sig.numero}</a>` : '<span></span>'}
+                </nav>`;
+  const contenido = `        <section class="jornada" aria-labelledby="titulo-jornada">
+            <div class="container">
+${pasos}
+                <div class="jornada__cabeza">
+                    <h2 id="titulo-jornada">JORNADA ${j.numero}</h2>
+                    <p class="lead">${esc(rangoJornada(j))}. ${estadoJornada(j) === 'Jugada' ? 'Jornada terminada.' : estadoJornada(j) === 'En juego' ? `${jugados(j)} de ${j.partidos.length} partidos jugados.` : 'Por jugar.'}</p>
+                </div>
+                <ul class="partidos" aria-label="Partidos de la jornada ${j.numero}">
+${filas}
+                </ul>
+                <section class="jornada__fuera" aria-labelledby="titulo-fuera">
+                    <h3 id="titulo-fuera">${esProxima ? 'PARA ALINEAR' : 'PARA REPASAR'}</h3>
+                    <ul class="jornada__enlaces">
+${fuera}
+                    </ul>
+                    <p class="jornada__fuente">Partidos y resultados de laliga.com${actualizadoPartidos ? `, actualizados el ${esc(actualizadoPartidos)}` : ''}. Los enlaces llevan a webs externas.</p>
+                </section>
+            </div>
+        </section>`;
+  return paginaBase({ titulo: `Jornada ${j.numero} | El Diario Norteño`, descripcion: `Partidos y resultados de la jornada ${j.numero} de LaLiga EA Sports.`, ruta: `jornadas/jornada-${j.numero}.html`, contenido });
+}
+
+function paginaJornadasIndice() {
+  const filas = [...jornadasDatos]
+    .reverse()
+    .map((j) => {
+      const proxima = j.numero === proximaNumero;
+      return `                    <li class="jornadas__item${proxima ? ' jornadas__item--proxima' : ''}">
+                        <a href="jornada-${j.numero}.html"><span class="jornadas__numero">JORNADA ${j.numero}</span><span class="jornadas__fechas">${esc(rangoJornada(j))}</span><span class="jornadas__estado">${proxima ? 'Próxima' : estadoJornada(j)}</span></a>
+                    </li>`;
+    })
+    .join('\n');
+  const contenido = `        <section class="jornadas" aria-labelledby="titulo-jornadas">
+            <div class="container">
+                <div class="jornadas__cabeza">
+                    <h2 id="titulo-jornadas">JORNADAS</h2>
+                    <p class="lead">Partidos, resultados y enlaces para alinear de cada jornada de LaLiga EA Sports.</p>
+                </div>
+                <ul class="jornadas__lista">
+${filas}
+                </ul>
+                <p class="jornada__fuente">Datos de laliga.com${actualizadoPartidos ? `, actualizados el ${esc(actualizadoPartidos)}` : ''}.</p>
+            </div>
+        </section>`;
+  return paginaBase({ titulo: 'Jornadas | El Diario Norteño', descripcion: 'Partidos y resultados de cada jornada de LaLiga EA Sports.', ruta: 'jornadas/', contenido });
 }
 
 // ---------- escritura ----------
@@ -670,6 +832,10 @@ const indiceTexto = JSON.stringify(indiceBusqueda(), null, 2) + '\n';
 const versionIndice = createHash('sha1').update(indiceTexto).digest('hex').slice(0, 8);
 anotar('hemeroteca/index.html', escribir('hemeroteca/index.html', await paginaHemeroteca()));
 anotar('data/indice-busqueda.json', escribir('data/indice-busqueda.json', indiceTexto));
+if (jornadasDatos.length) {
+  anotar('jornadas/index.html', escribir('jornadas/index.html', paginaJornadasIndice()));
+  jornadasDatos.forEach((j, i) => anotar(`jornadas/jornada-${j.numero}.html`, escribir(`jornadas/jornada-${j.numero}.html`, paginaJornada(j, i))));
+}
 
 console.log(informe.join('\n'));
 console.log(`Edición Nº ${edicion.numero}, jornada ${edicion.jornada}. ${noticias.length} noticias, ${(reales.items || []).length} reales.`);

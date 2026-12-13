@@ -68,6 +68,21 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 ```
 La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarla.
 
+### data/partidos.json
+```json
+{
+  "actualizado": "2026-12-13T21:15:00+01:00",
+  "fuente": "laliga.com",
+  "jornadas": [{ "numero": 17, "partidos": [
+    { "local": "Sevilla FC", "visitante": "R. Racing Club", "inicio": "2026-12-19T14:00:00+01:00", "resultado": null, "laliga": "temporada-2026-2027-laliga-ea-sports-sevilla-fc-r-racing-club-17" }
+  ] }]
+}
+```
+- Sin hora oficial, `"dia": "aaaa-mm-dd"` en lugar de `inicio` (la web muestra «hora por confirmar»).
+- `resultado`: `"2-1"` cuando el partido ha terminado; `null` si no.
+- `laliga`: final de la dirección de la ficha del partido en laliga.com (alineaciones oficiales y crónica).
+- Genera `jornadas/index.html` y `jornadas/jornada-N.html`. FútbolFantasy y Jornada Perfecta solo se enlazan, nunca se rastrean.
+
 ### data/clasificacion.json
 ```json
 {
