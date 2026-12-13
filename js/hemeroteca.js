@@ -82,8 +82,8 @@
       a.target = '_blank';
       a.className = 'hemeroteca__real-enlace';
       a.textContent = r.titulo;
-      li.appendChild(meta);
       li.appendChild(a);
+      li.appendChild(meta);
       realesLista.appendChild(li);
     });
     reales.hidden = !deFuera.length;

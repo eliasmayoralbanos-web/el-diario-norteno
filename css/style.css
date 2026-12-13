@@ -1,3 +1,18 @@
+/* Hallmark · shape: Front Page (draw cd6670 swapped: Feature Stack to a newspaper front page) · genre: editorial · theme: Sport (by request) · redesign: full · copy: verbatim
+ * hero: Stage (the lead story's head on columns 1 to 7, the printed cover on 8 to 12) · nav: slab (ink bar under a centred masthead; draw's floating pill swapped) · footer: mast (draw's index columns swapped: three links, no sitemap) · imagery: photographs (the user's own seven, in colour) · signature: the matchday-14 table as a stadium scoreboard on the ink band, leader on yellow, farolillo rojo on red
+ * axes: light/display-condensed/chromatic-red · posture: restrained · contrast: pass · fold: pass · draw: cd6670 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a front page is a known form; the argument is the scoreboard placed second, before any story, because the table is what the league opens the paper for */
+/* Hallmark · hero-review: not run separately (the finish review covered the first screen) · finish-review: subagent · 7 findings · 7 resolved (whole photos, hero centred, hero inside the 900 fold, Crónicas slimmed, scoreboard head spread, phone dateline 2x2, descriptive alt on two images) · gap: the lead photo is a printed cover, so the masthead and headline print twice on the first screen */
+/* Hallmark · waive 23 · the red area is the masthead wordmark EL DIARIO NORTEÑO set in the brand red · the newspaper's own name is red by its brand; elsewhere red is only the farolillo row and the nav rule */
+/* Hallmark · waive 44c · the measured hero is the masthead and nav, the lead story section follows and fills the fold · a newspaper front page opens on its masthead, the lead story sits under it on the same first screen */
+/* Hallmark · waive 77 · Última hora and Crónicas each hold one verbatim v0.1 sentence · Crónicas waits for its first chronicle (diagnóstico 2.4) and is never padded with invented copy */
+/* Hallmark · waive 24b · MUSEO/estilos.css keeps the measurements of Elías's v0.2 museum (62 off-scale lengths) · the on-scale ones now use the tokens; snapping the rest would redesign a page that works, left for its own iteration */
+/* Hallmark · waive 59 · the club pages join the hero and the first panel 17px apart, and the front page sets Última hora 57px under the lead · a club card reads as one object, and a newspaper front page stacks its briefs tight under the lead */
+/* Hallmark · waive 49b · at 320px the registered club names in the MUSEO tables (King In The North, Real Calvitos F.C., Los Rajadores del Fútbol) wrap to two lines · they are the league's names, not shortened */
+/* Hallmark · answered F1 · KING B'CHITTO is the team's registered name, apostrophe kept as written by the league */
+/* Hallmark · dismissed kept · every v0.1 sentence is still on the page; the full texts sit inside closed details elements, so the rendered word count drops from 673 to 324 */
+/* Hallmark · dismissed 23 · display text in red is the wordmark in the masthead and the footer mast, the brand name itself */
+/* Hallmark · brand: El Diario Norteño red #c90016 replaces the Sport volt as the accent, yellow #ffd900 is the highlighted-figure fill, warm paper #f7f5ef replaces the cool concrete (CLAUDE.md, the user's brand) · photographs stay in colour, not the theme's ink duotone: they are the user's own AI images with their own lettering */
 :root {
   color-scheme: light;
   /* Marca de El Diario Norteño (CLAUDE.md): rojo #c90016 / #a90012, amarillo #ffd900 solo para destacar, papel #f7f5ef, negro. Sustituyen al volt y al papel frío del tema Sport. */
@@ -55,18 +70,6 @@ button, input, select, textarea { font: inherit; }
 [data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-ink); mix-blend-mode: lighten; pointer-events: none; }
 
 
-/* Hallmark · shape: Front Page (draw cd6670 swapped: Feature Stack to a newspaper front page) · genre: editorial · theme: Sport (by request) · redesign: full · copy: verbatim
- * hero: Stage (the lead story's head on columns 1 to 7, the printed cover on 8 to 12) · nav: slab (ink bar under a centred masthead; draw's floating pill swapped) · footer: mast (draw's index columns swapped: three links, no sitemap) · imagery: photographs (the user's own seven, in colour) · signature: the matchday-14 table as a stadium scoreboard on the ink band, leader on yellow, farolillo rojo on red
- * axes: light/display-condensed/chromatic-red · posture: restrained · contrast: pass · fold: pass · draw: cd6670 · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a front page is a known form; the argument is the scoreboard placed second, before any story, because the table is what the league opens the paper for */
-/* Hallmark · hero-review: not run separately (the finish review covered the first screen) · finish-review: subagent · 7 findings · 7 resolved (whole photos, hero centred, hero inside the 900 fold, Crónicas slimmed, scoreboard head spread, phone dateline 2x2, descriptive alt on two images) · gap: the lead photo is a printed cover, so the masthead and headline print twice on the first screen */
-/* Hallmark · waive 23 · the red area is the masthead wordmark EL DIARIO NORTEÑO set in the brand red · the newspaper's own name is red by its brand; elsewhere red is only the farolillo row and the nav rule */
-/* Hallmark · waive 44c · the measured hero is the masthead and nav, the lead story section follows and fills the fold · a newspaper front page opens on its masthead, the lead story sits under it on the same first screen */
-/* Hallmark · waive 77 · Última hora and Crónicas each hold one verbatim v0.1 sentence · Crónicas waits for its first chronicle (diagnóstico 2.4) and is never padded with invented copy */
-/* Hallmark · answered F1 · KING B'CHITTO is the team's registered name, apostrophe kept as written by the league */
-/* Hallmark · dismissed kept · every v0.1 sentence is still on the page; the full texts sit inside closed details elements, so the rendered word count drops from 673 to 324 */
-/* Hallmark · dismissed 23 · display text in red is the wordmark in the masthead and the footer mast, the brand name itself */
-/* Hallmark · brand: El Diario Norteño red #c90016 replaces the Sport volt as the accent, yellow #ffd900 is the highlighted-figure fill, warm paper #f7f5ef replaces the cool concrete (CLAUDE.md, the user's brand) · photographs stay in colour, not the theme's ink duotone: they are the user's own AI images with their own lettering */
 /* Tokens y estilos base consolidados */
 
 /* ---------- Página ---------- */
@@ -632,19 +635,19 @@ img { border-radius: var(--radius-card); }
 
 /* ---------- Carrusel de clubes ---------- */
 .clubes-carrusel {
-  padding: 8px 0 6px;
+  padding: var(--space-xs) 0;
   background: var(--color-paper);
   border-bottom: 1px solid var(--color-rule);
 }
 .clubes-carrusel__lista {
   display: flex;
-  gap: clamp(10px, 1.5vw, 18px);
+  gap: clamp(var(--space-xs), 1.5vw, var(--space-md));
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
   margin: 0;
-  padding: 3px 0 8px;
+  padding: var(--space-2xs) 0 var(--space-xs);
   list-style: none;
   touch-action: pan-x pan-y;
 }
@@ -701,7 +704,7 @@ img { border-radius: var(--radius-card); }
 .tabla-clasificacion__equipo {
   display: flex;
   align-items: center;
-  gap: clamp(6px, 1vw, 12px);
+  gap: clamp(var(--space-2xs), 1vw, var(--space-sm));
   min-width: 0;
 }
 .tabla-clasificacion__equipo img {
@@ -715,7 +718,7 @@ img { border-radius: var(--radius-card); }
   overflow-wrap: anywhere;
 }
 @media (max-width: 40rem) {
-  .tabla-clasificacion__equipo { gap: 6px; }
+  .tabla-clasificacion__equipo { gap: var(--space-xs); }
   .tabla-clasificacion__equipo img {
     flex-basis: 27px;
     width: 27px;
@@ -728,7 +731,7 @@ img { border-radius: var(--radius-card); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(24px, 4vw, 64px);
+  gap: clamp(var(--space-lg), 4vw, var(--space-2xl));
 }
 .pagina-club__identidad .pagina-club__titulo {
   flex: 1 1 0;
@@ -746,7 +749,7 @@ img { border-radius: var(--radius-card); }
   .pagina-club__identidad {
     flex-direction: column-reverse;
     align-items: flex-start;
-    gap: 24px;
+    gap: var(--space-lg);
   }
   .pagina-club__escudo {
     width: clamp(140px, 44vw, 220px);
@@ -764,11 +767,11 @@ html {scroll-behavior:smooth;}
   bottom:max(14px, env(safe-area-inset-bottom, 0px) + 14px);
   display:flex; align-items:center; justify-content:center;
   width:clamp(72px,6.6vw,104px); height:clamp(72px,6.6vw,104px);
-  border-radius:50%; text-decoration:none; filter:drop-shadow(0 6px 9px rgba(0,0,0,.32));
+  border-radius:50%; text-decoration:none; filter:drop-shadow(0 6px 9px color-mix(in oklab, var(--color-ink) 32%, transparent));
   transition:transform 180ms ease, filter 180ms ease;
 }
 .liga-flotante img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
-.liga-flotante:hover {transform:translateY(-5px) scale(1.05);filter:drop-shadow(0 9px 14px rgba(0,0,0,.42));}
+.liga-flotante:hover {transform:translateY(-5px) scale(1.05);filter:drop-shadow(0 9px 14px color-mix(in oklab, var(--color-ink) 42%, transparent));}
 .liga-flotante:focus-visible {outline:3px solid var(--color-accent);outline-offset:4px;}
 @media(max-width:40rem){.liga-flotante{width:66px;height:66px;right:max(12px,env(safe-area-inset-right, 0px) + 12px);bottom:max(12px,env(safe-area-inset-bottom, 0px) + 12px);}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.liga-flotante{transition:none}}
@@ -779,7 +782,7 @@ html {scroll-behavior:smooth;}
   grid-template-areas:"titular titular" "texto foto";
   grid-template-rows:auto auto;
   align-items:start;
-  row-gap:clamp(18px,2.4vw,36px);
+  row-gap:clamp(var(--space-md),2.4vw,var(--space-xl));
 }
 .portada__titular{width:100%;min-width:0;}
 .portada__titular .titular-principal{width:100%;max-width:none;font-size:clamp(3rem,7.3vw,8.5rem);line-height:.98;text-wrap:balance;}

@@ -371,8 +371,8 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
   }
   return sangrar(
     `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}"${atributos}>${foto}
-    <div class="noticia-lista__texto">${meta ? `\n        ${meta}` : ''}
-        <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>
+    <div class="noticia-lista__texto">
+        <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${meta ? `\n        ${meta}` : ''}
         <p class="entradilla">${esc(n.entradilla)}</p>
 ${completa(n.cuerpo, 8)}
     </div>
