@@ -1,0 +1,12 @@
+[
+  { "id": "king-bchitto", "nombre": "KING B’CHITTO", "presidente": "El Bichito", "escudo": "assets/img/escudos/escudo_bichito.webp" },
+  { "id": "florentino-diversion", "nombre": "FLORENTINO DIVERSIÓN", "presidente": "Ferro", "escudo": "assets/img/escudos/escudo_borja.webp" },
+  { "id": "botafogo-fc", "nombre": "BOTAFOGO FC", "presidente": "Flipao", "escudo": "assets/img/escudos/escudo_botafogo.webp" },
+  { "id": "alvaro-camus", "nombre": "ALVARO CAMUS", "presidente": "Kmus", "escudo": "assets/img/escudos/escudo_camus.webp" },
+  { "id": "king-in-the-north", "nombre": "KING IN THE NORTH", "presidente": "Coque", "escudo": "assets/img/escudos/escudo_coque.webp" },
+  { "id": "real-calvitos-fc", "nombre": "REAL CALVITOS F.C.", "presidente": "Eli", "escudo": "assets/img/escudos/escudo_eli.webp" },
+  { "id": "rajadores-del-futbol", "nombre": "RAJADORES DEL FÚTBOL", "presidente": "Ferrin", "escudo": "assets/img/escudos/escudo_ferrin.webp" },
+  { "id": "osos", "nombre": "OSOS", "presidente": "Juanyi", "escudo": "assets/img/escudos/escudo_juan.webp" },
+  { "id": "losrizosdemicabesa", "nombre": "LOSRIZOSDEMICABESA", "presidente": "El Pelas", "escudo": "assets/img/escudos/escudo_pelas.webp" },
+  { "id": "sevi-blinders", "nombre": "SEVI BLINDERS", "presidente": "Sevi", "escudo": "assets/img/escudos/escudo_sevi.webp" }
+]

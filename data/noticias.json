@@ -1,0 +1,166 @@
+[
+  {
+    "id": "2026-11-29-el-comienzo-de-algo-bonito",
+    "fecha": "2026-11-29",
+    "seccion": "portada",
+    "importancia": 1,
+    "titular": "EL COMIENZO DE ALGO BONITO",
+    "subtitulo": "",
+    "entradilla": "Un periódico del norte para todos.",
+    "cuerpo": [
+      "Imparcial, y si mentiras. La realidad de la LIGA NORTEÑA cruda."
+    ],
+    "clubes": [],
+    "personas": [],
+    "imagen": {
+      "src": "assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp",
+      "og": "assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito-og.webp",
+      "alt": "Primera portada de El Diario Norteño"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-arranca-el-diario-norteno",
+    "fecha": "2026-11-29",
+    "seccion": "ultima-hora",
+    "importancia": 1,
+    "titular": "ARRANCA EL DIARIO NORTEÑO",
+    "subtitulo": "",
+    "entradilla": "Nace EL DIARIO NORTEÑO, el nuevo periódico oficial de la liga. Sus puertas quedan abiertas para informar de fichajes, polémicas y toda la actualidad.",
+    "cuerpo": [],
+    "clubes": [],
+    "personas": [],
+    "imagen": null,
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-kmus-impone-su-ley",
+    "fecha": "2026-11-29",
+    "seccion": "orden-del-dia",
+    "importancia": 2,
+    "titular": "KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA",
+    "subtitulo": "",
+    "entradilla": "Álvaro Camus atraviesa un momento espectacular.",
+    "cuerpo": [
+      "ALVARO CAMUS lidera la clasificación con 656 puntos y continúa dominando jornada tras jornada. Su última exhibición llegó en la jornada 13, donde consiguió la mejor puntuación con 63 puntos. Eli y Flipao siguen al acecho, pero el líder no parece dispuesto a ceder.",
+      "La regularidad se ha convertido en su principal arma y sus perseguidores empiezan a notar la presión. Cada jornada que pasa, Kmus amplía su condición de favorito y demuestra que no está dispuesto a regalar ni un solo punto. En la liga ya se preguntan quién será capaz de frenar una dinámica que empieza a adquirir tintes históricos. De momento, el trono tiene dueño y parece bastante cómodo en él."
+    ],
+    "clubes": ["alvaro-camus", "real-calvitos-fc", "botafogo-fc"],
+    "personas": ["kmus", "eli", "flipao"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-kmus-lider.webp",
+      "og": "assets/img/noticias/2026-11-29-kmus-lider-og.webp",
+      "alt": "Kmus, de traje, apoya el puño sobre la mesa de un despacho con el escudo del club detrás; abajo, el rótulo KMUS IMPONE SU LEY"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-eli-en-pie-de-guerra",
+    "fecha": "2026-11-29",
+    "seccion": "orden-del-dia",
+    "importancia": 2,
+    "titular": "ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA",
+    "subtitulo": "",
+    "entradilla": "CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores.",
+    "cuerpo": [
+      "Eli señala a Sevi Blinders y KING B'CHITTO como responsables de una ofensiva que ha provocado su indignación. El presidente calvitista busca reconstruir su plantilla y promete no quedarse de brazos cruzados ante sus rivales.",
+      "La situación ha elevado considerablemente la temperatura de las relaciones entre varios presidentes y amenaza con convertirse en uno de los grandes conflictos de la temporada. Mientras tanto, los movimientos en el mercado siguen generando desconfianza y cualquier operación puede interpretarse como una nueva provocación. Eli tiene claro que no piensa olvidar lo sucedido y la respuesta de CALVITOS FC podría marcar el rumbo de las próximas jornadas. La guerra psicológica ya ha comenzado."
+    ],
+    "clubes": ["real-calvitos-fc", "sevi-blinders", "king-bchitto"],
+    "personas": ["eli", "sevi", "el-bichito"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp",
+      "og": "assets/img/noticias/2026-11-29-eli-triste-clausulazos-og.webp",
+      "alt": "Eli, con gafas y los ojos llorosos en un sofá, sostiene un cartel: CALVITOS FC EN PIE DE GUERRA: ELI NO OLVIDA LOS CLAUSULAZOS"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-el-bichito-ficha-a-pedri",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI",
+    "subtitulo": "",
+    "entradilla": "Adrián Presa, presidente de KING B'CHITTO, protagoniza uno de los movimientos más destacados del mercado con la incorporación de Pedri.",
+    "cuerpo": [
+      "El fichaje sitúa al Bichito en el centro de todas las miradas y refuerza su candidatura a pelear por los puestos de privilegio. La competencia toma nota."
+    ],
+    "clubes": ["king-bchitto"],
+    "personas": ["el-bichito"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp",
+      "og": "assets/img/noticias/2026-11-29-bichito-ficha-pedri-og.webp",
+      "alt": "El Bichito, presidente de KING B'CHITTO"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-el-pelas-vuelve-a-creer",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER",
+    "subtitulo": "",
+    "entradilla": "Pablo Angulo está protagonizando una de las grandes remontadas de la temporada.",
+    "cuerpo": [
+      "LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden."
+    ],
+    "clubes": ["losrizosdemicabesa"],
+    "personas": ["el-pelas"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-pelas-horizonte.webp",
+      "og": "assets/img/noticias/2026-11-29-pelas-horizonte-og.webp",
+      "alt": "El Pelas, presidente de LOSRIZOSDEMICABESA"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-sevi-blinders-no-levanta-cabeza",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO",
+    "subtitulo": "",
+    "entradilla": "Sergio Calvo no atraviesa su mejor momento.",
+    "cuerpo": [
+      "SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes."
+    ],
+    "clubes": ["sevi-blinders", "real-calvitos-fc"],
+    "personas": ["sevi"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-sevi-desesperado.webp",
+      "og": "assets/img/noticias/2026-11-29-sevi-desesperado-og.webp",
+      "alt": "Sevi, presidente de SEVI BLINDERS"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  },
+  {
+    "id": "2026-11-29-ferro-cierra-la-tabla",
+    "fecha": "2026-11-29",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA",
+    "subtitulo": "",
+    "entradilla": "La temporada se complica para Borja Velasco.",
+    "cuerpo": [
+      "FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar."
+    ],
+    "clubes": ["florentino-diversion"],
+    "personas": ["ferro"],
+    "imagen": {
+      "src": "assets/img/noticias/2026-11-29-ferro-cuerda.webp",
+      "og": "assets/img/noticias/2026-11-29-ferro-cuerda-og.webp",
+      "alt": "Ferro, presidente de FLORENTINO DIVERSIÓN"
+    },
+    "tipo": "satira",
+    "jornada": 14
+  }
+]
