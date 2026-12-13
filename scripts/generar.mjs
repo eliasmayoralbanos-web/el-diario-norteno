@@ -328,17 +328,27 @@ function seccionUltimaHora() {
 function seccionClasificacion() {
   const equipos = [...clasificacion.equipos].sort((a, b) => a.pos - b.pos);
   const ultimo = equipos[equipos.length - 1];
+  const lider = equipos[0];
   const clase = (e) => (e.pos === 1 ? ' class="es-lider"' : e === ultimo ? ' class="es-farolillo"' : e.pos === 3 ? ' class="cierra-podio"' : '');
   const filas = equipos
     .map((e) => {
       const c = club(e.club, 'Clasificación');
+      const dif = e === lider ? '' : `−${lider.puntos - e.puntos}`;
       return `                            <tr${clase(e)}>
                                 <td>${e.pos}</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="${c.escudo}" alt="" width="34" height="34" loading="lazy" decoding="async"><span>${esc(c.nombre)}</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/${escAttr(e.club)}.html"><img src="${c.escudo}" alt="" width="34" height="34" loading="lazy" decoding="async"><span>${esc(c.nombre)}</span></a></th>
+                                <td class="tabla-clasificacion__dif">${dif}</td>
                                 <td>${e.puntos}</td>
                             </tr>`;
     })
     .join('\n');
+  // Enlaces a JORNADAS: la jornada de la tabla y la próxima, si tienen página
+  const hay = (n) => jornadasDatos.some((j) => j.numero === n);
+  const enlaces = [];
+  if (hay(clasificacion.jornada)) enlaces.push(`<a class="marcador__enlace" href="jornadas/jornada-${clasificacion.jornada}.html">Partidos de la jornada ${clasificacion.jornada}</a>`);
+  if (proximaNumero && proximaNumero !== clasificacion.jornada && hay(proximaNumero)) enlaces.push(`<a class="marcador__enlace" href="jornadas/jornada-${proximaNumero}.html">Próxima: jornada ${proximaNumero}</a>`);
+  if (jornadasDatos.length) enlaces.push('<a class="marcador__enlace" href="jornadas/index.html">Todas las jornadas</a>');
+  enlaces.push('<a class="marcador__enlace" href="MUSEO/index.html#historico">Histórico del Museo</a>');
   return `        <!-- CLASIFICACION -->
         <section id="clasificacion" class="marcador" aria-labelledby="titulo-clasificacion">
             <div class="container marcador__rejilla">
@@ -346,10 +356,12 @@ function seccionClasificacion() {
                 <div class="marcador__cabeza">
                     <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
                     <p class="marcador__jornada">JORNADA <strong>${clasificacion.jornada}</strong></p>
-                    <div class="marcador__liga">
-                        <h3>LA LIGA NORTEÑA</h3>
-                        <p>CLASIFICACIÓN GENERAL<br>TEMPORADA ${TEMPORADA_CORTA}</p>
-                    </div>
+                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada ${TEMPORADA_CORTA}</p>
+                    <nav class="marcador__enlaces" aria-label="Jornadas y archivo">
+                        <ul>
+${enlaces.map((a) => `                            <li>${a}</li>`).join('\n')}
+                        </ul>
+                    </nav>
                 </div>
 
                 <div class="marcador__tabla">
@@ -359,6 +371,7 @@ function seccionClasificacion() {
                             <tr>
                                 <th scope="col">POS.</th>
                                 <th scope="col">EQUIPO</th>
+                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
                                 <th scope="col">PUNTOS</th>
                             </tr>
                         </thead>
@@ -369,7 +382,7 @@ ${filas}
                     </table>
 
                     <div class="clasificacion-pie">
-                        <p class="clasificacion-pie__lider">LÍDER: ${esc(club(equipos[0].club, 'Clasificación').nombre)}</p>
+                        <p class="clasificacion-pie__lider">LÍDER: ${esc(club(lider.club, 'Clasificación').nombre)}</p>
                         <p class="clasificacion-pie__farolillo">FAROLILLO ROJO: ${esc(club(ultimo.club, 'Clasificación').nombre)}</p>
                     </div>
                 </div>
@@ -387,7 +400,7 @@ async function seccionOrdenDelDia() {
                         <img
                             src="${escAttr(n.imagen.src)}"
                             alt="${escAttr(n.imagen.alt)}"
-                            width="${ancho}" height="${alto}" loading="lazy"
+                            width="${ancho}" height="${alto}" loading="lazy"${n.imagen.encuadre ? ` style="object-position: ${escAttr(n.imagen.encuadre)}"` : ''}
                         >
                         <h3>${esc(n.titular)}</h3>
                         <p class="entradilla">${esc(n.entradilla)}</p>

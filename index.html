@@ -180,7 +180,8 @@
                     <details class="completa">
                         <summary>LEER NOTICIA COMPLETA</summary>
                         <div class="completa__texto">
-                            <p>Imparcial, y si mentiras. La realidad de la LIGA NORTEÑA cruda.</p>
+                            <p>Imparcial y sin mentiras: la realidad de la LIGA NORTEÑA, cruda.</p>
+                            <p>Cada jornada, el diario contará los fichajes, los clausulazos y las polémicas de los diez clubes, con la clasificación al día, los partidos de LaLiga en JORNADAS y la historia de la liga desde 2018 en el MUSEO.</p>
                         </div>
                     </details>
                 </div>
@@ -257,10 +258,15 @@
                 <div class="marcador__cabeza">
                     <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
                     <p class="marcador__jornada">JORNADA <strong>14</strong></p>
-                    <div class="marcador__liga">
-                        <h3>LA LIGA NORTEÑA</h3>
-                        <p>CLASIFICACIÓN GENERAL<br>TEMPORADA 2026/27</p>
-                    </div>
+                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada 2026/27</p>
+                    <nav class="marcador__enlaces" aria-label="Jornadas y archivo">
+                        <ul>
+                            <li><a class="marcador__enlace" href="jornadas/jornada-14.html">Partidos de la jornada 14</a></li>
+                            <li><a class="marcador__enlace" href="jornadas/jornada-17.html">Próxima: jornada 17</a></li>
+                            <li><a class="marcador__enlace" href="jornadas/index.html">Todas las jornadas</a></li>
+                            <li><a class="marcador__enlace" href="MUSEO/index.html#historico">Histórico del Museo</a></li>
+                        </ul>
+                    </nav>
                 </div>
 
                 <div class="marcador__tabla">
@@ -270,6 +276,7 @@
                             <tr>
                                 <th scope="col">POS.</th>
                                 <th scope="col">EQUIPO</th>
+                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
                                 <th scope="col">PUNTOS</th>
                             </tr>
                         </thead>
@@ -277,52 +284,62 @@
                         <tbody>
                             <tr class="es-lider">
                                 <td>1</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span></a></th>
+                                <td class="tabla-clasificacion__dif"></td>
                                 <td>656</td>
                             </tr>
                             <tr>
                                 <td>2</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span></a></th>
+                                <td class="tabla-clasificacion__dif">−34</td>
                                 <td>622</td>
                             </tr>
                             <tr class="cierra-podio">
                                 <td>3</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span></a></th>
+                                <td class="tabla-clasificacion__dif">−47</td>
                                 <td>609</td>
                             </tr>
                             <tr>
                                 <td>4</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></a></th>
+                                <td class="tabla-clasificacion__dif">−71</td>
                                 <td>585</td>
                             </tr>
                             <tr>
                                 <td>5</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/osos.html"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></a></th>
+                                <td class="tabla-clasificacion__dif">−96</td>
                                 <td>560</td>
                             </tr>
                             <tr>
                                 <td>6</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></a></th>
+                                <td class="tabla-clasificacion__dif">−120</td>
                                 <td>536</td>
                             </tr>
                             <tr>
                                 <td>7</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/rajadores-del-futbol.html"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></a></th>
+                                <td class="tabla-clasificacion__dif">−154</td>
                                 <td>502</td>
                             </tr>
                             <tr>
                                 <td>8</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></a></th>
+                                <td class="tabla-clasificacion__dif">−170</td>
                                 <td>486</td>
                             </tr>
                             <tr>
                                 <td>9</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></a></th>
+                                <td class="tabla-clasificacion__dif">−181</td>
                                 <td>475</td>
                             </tr>
                             <tr class="es-farolillo">
                                 <td>10</td>
-                                <th scope="row"><span class="tabla-clasificacion__equipo"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span></span></th>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span></a></th>
+                                <td class="tabla-clasificacion__dif">−266</td>
                                 <td>390</td>
                             </tr>
                         </tbody>
@@ -352,7 +369,7 @@
                         <img
                             src="assets/img/noticias/2026-11-29-kmus-lider.webp"
                             alt="Kmus, de traje, apoya el puño sobre la mesa de un despacho con el escudo del club detrás; abajo, el rótulo KMUS IMPONE SU LEY"
-                            width="747" height="767" loading="lazy"
+                            width="747" height="767" loading="lazy" style="object-position: 50% 100%"
                         >
                         <h3>KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA</h3>
                         <p class="entradilla">Álvaro Camus atraviesa un momento espectacular.</p>
@@ -369,7 +386,7 @@
                         <img
                             src="assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp"
                             alt="Eli, con gafas y los ojos llorosos en un sofá, sostiene un cartel: CALVITOS FC EN PIE DE GUERRA: ELI NO OLVIDA LOS CLAUSULAZOS"
-                            width="864" height="1152" loading="lazy"
+                            width="864" height="1152" loading="lazy" style="object-position: 50% 80%"
                         >
                         <h3>ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA</h3>
                         <p class="entradilla">CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores.</p>
@@ -408,6 +425,7 @@
                                 <summary>LEER NOTICIA COMPLETA</summary>
                                 <div class="completa__texto">
                                     <p>El fichaje sitúa al Bichito en el centro de todas las miradas y refuerza su candidatura a pelear por los puestos de privilegio. La competencia toma nota.</p>
+                                    <p>KING B’CHITTO llega a la jornada 14 en cuarta posición, con 585 puntos, a 71 del líder. Con el centrocampista canario en la plantilla, el campeón de 2022/2023 busca recuperar la regularidad que le dio aquel título y recortar distancias con ALVARO CAMUS, REAL CALVITOS F.C. y BOTAFOGO FC.</p>
                                 </div>
                             </details>
                         </div>
@@ -422,6 +440,7 @@
                                 <summary>LEER NOTICIA COMPLETA</summary>
                                 <div class="completa__texto">
                                     <p>LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden.</p>
+                                    <p>El quinto puesto, en manos de OSOS, está a solo 24 puntos. Subcampeón en 2018/2019 y tercero en 2022/2023, LOSRIZOSDEMICABESA quiere volver a la zona noble, donde terminó cuarto en 2023/2024, su última temporada en el archivo del MUSEO.</p>
                                 </div>
                             </details>
                         </div>
@@ -436,6 +455,7 @@
                                 <summary>LEER NOTICIA COMPLETA</summary>
                                 <div class="completa__texto">
                                     <p>SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes.</p>
+                                    <p>Los números invitan a la calma y a la preocupación a la vez: el campeón de 2020/2021 tiene 85 puntos de margen sobre el último, pero está a 181 del liderato y a 11 de KING IN THE NORTH, el octavo.</p>
                                 </div>
                             </details>
                         </div>
@@ -450,6 +470,7 @@
                                 <summary>LEER NOTICIA COMPLETA</summary>
                                 <div class="completa__texto">
                                     <p>FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar.</p>
+                                    <p>La distancia con el noveno, SEVI BLINDERS, es de 85 puntos, y con el líder, de 266. Subcampeón en 2020/2021, su mejor temporada en el archivo, FLORENTINO DIVERSIÓN necesita recuperar aquella versión antes de que la temporada se le escape.</p>
                                 </div>
                             </details>
                         </div>
