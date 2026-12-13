@@ -504,6 +504,7 @@ img { border-radius: var(--radius-card); }
 .noticia-lista--destacada { grid-template-columns: 216px minmax(0, 1fr); }
 .noticia-lista--destacada .noticia-lista__foto { width: 216px; aspect-ratio: 2 / 3; }
 .noticia-lista--destacada .noticia-lista__titular { font-size: var(--text-3xl); }
+.noticia-lista.noticia-lista--sin-foto { grid-template-columns: minmax(0, 1fr); }
 .noticia-lista__meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
 .noticia-lista__origen { padding: 0 var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); }
 .noticia-lista__origen--real { background: var(--color-highlight); color: var(--color-highlight-ink); }

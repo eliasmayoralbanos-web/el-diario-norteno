@@ -419,7 +419,7 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
     foto = `\n    <img class="noticia-lista__foto" src="${p}${escAttr(n.imagen.src)}" alt="${escAttr(n.imagen.alt)}" width="${ancho}" height="${alto}" loading="lazy" decoding="async">`;
   }
   return sangrar(
-    `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}"${atributos}>${foto}
+    `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}${foto ? '' : ' noticia-lista--sin-foto'}"${atributos}>${foto}
     <div class="noticia-lista__texto">
         <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${meta ? `\n        ${meta}` : ''}
         <p class="entradilla">${esc(n.entradilla)}</p>
@@ -480,7 +480,8 @@ ${piezas.join('\n\n')}
 <html lang="es">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="../assets/img/identidad/escudo-liga-nortena.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/identidad/escudo-liga-nortena-48.png">
+    <link rel="apple-touch-icon" href="../assets/img/identidad/escudo-liga-nortena-180.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
@@ -500,7 +501,7 @@ ${og('Hemeroteca | El Diario Norteño', 'Todas las noticias publicadas en El Dia
 
 <body>
     <!-- Página generada por scripts/generar.mjs: no se edita a mano. -->
-    <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="../assets/img/identidad/escudo-liga-nortena.svg" alt="" width="104" height="104" decoding="async"></a>
+    <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="../assets/img/identidad/escudo-liga-nortena-208.webp" alt="" width="104" height="104" decoding="async"></a>
 
 <!-- CABECERA:inicio -->
 ${cabecera('sub')}
