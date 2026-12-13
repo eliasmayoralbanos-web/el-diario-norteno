@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -106,12 +107,20 @@ function proximaJornada() {
   return `\n                <span class="proxima-jornada">Jornada ${j.numero}: <time datetime="${escAttr(j.inicio)}">${esc(fechaHoraJornada(j.inicio))}</time></span>`;
 }
 
+// Logo oficial (portada Nº1), versiones completa y compacta. Medidas = viewBox del SVG.
+const LOGO = { src: 'assets/img/identidad/logo-diario-norteno.svg', ancho: 3926, alto: 702 };
+const LOGO_COMPACTO = { src: 'assets/img/identidad/logo-diario-norteno-compacto.svg', ancho: 3836, alto: 566 };
+
 // nivel: 'raiz' (index.html), 'sub' (clubes/ y hemeroteca/) o 'museo' (MUSEO/index.html)
-function cabecera(nivel) {
+// actual: id del club de la página, para marcarlo en el desplegable
+function cabecera(nivel, actual = null) {
   const p = nivel === 'raiz' ? '' : '../';
   const ancla = (a) => (nivel === 'raiz' ? `#${a}` : `${p}index.html#${a}`);
   const inicio = nivel === 'raiz' ? '<a href="index.html" aria-current="page">INICIO</a>' : `<a href="${p}index.html">INICIO</a>`;
-  const opciones = clubes.map((c) => `<li><a href="${p}clubes/${c.id}.html">${esc(c.nombre)}</a></li>`).join('');
+  const museo = nivel === 'museo' ? '<a href="index.html" aria-current="page">MUSEO</a>' : `<a href="${p}MUSEO/index.html">MUSEO</a>`;
+  const opciones = clubes
+    .map((c) => `<li><a href="${p}clubes/${c.id}.html"${c.id === actual ? ' aria-current="page"' : ''}>${esc(c.nombre)}</a></li>`)
+    .join('');
   const carrusel = clubes
     .map(
       (c) => `                    <li class="clubes-carrusel__item">
@@ -132,24 +141,32 @@ function cabecera(nivel) {
                 <span>Temporada ${TEMPORADA}</span>${proximaJornada()}
             </div>
 
-            <div class="cabecera">
-                <h1>EL DIARIO NORTEÑO</h1>
-                <p>EL PERIÓDICO OFICIAL DE LA LIGA</p>
-            </div>
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="${p}index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="${p}${LOGO_COMPACTO.src}" width="${LOGO_COMPACTO.ancho}" height="${LOGO_COMPACTO.alto}">
+                        <img class="cabecera__logo" src="${p}${LOGO.src}" alt="El Diario Norteño. El periódico oficial de la liga" width="${LOGO.ancho}" height="${LOGO.alto}" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
 
         </div>
     </header>
 
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="menu" aria-label="Secciones">
-        <ul class="container">
-            <li>${inicio}</li>
-            <li><a href="${ancla('actualidad')}">ACTUALIDAD</a></li>
-            <li><a href="${ancla('clasificacion')}">CLASIFICACIÓN</a></li>
-        <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span aria-hidden="true">▾</span></summary><ul class="menu__opciones">${opciones}</ul></details></li>
-        <li>${nivel === 'museo' ? '<a href="index.html" aria-current="page">MUSEO</a>' : `<a href="${p}MUSEO/index.html">MUSEO</a>`}</li>
-        </ul>
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="${p}index.html"><img src="${p}${LOGO_COMPACTO.src}" alt="El Diario Norteño, portada" width="${LOGO_COMPACTO.ancho}" height="${LOGO_COMPACTO.alto}"></a>
+            <ul class="menu__lista">
+                <li>${inicio}</li>
+                <li><a href="${ancla('clasificacion')}">CLASIFICACIÓN</a></li>
+                <li><a href="${ancla('actualidad')}">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones">${opciones}</ul></details></li>
+                <li>${museo}</li>
+            </ul>
+        </div>
     </nav>
 
 
@@ -160,7 +177,51 @@ function cabecera(nivel) {
 ${carrusel}
             </ul>
         </div>
-    </section>`;
+    </section>
+    <script defer src="${p}js/cabecera.js"></script>`;
+}
+
+// ---------- Open Graph (vista previa de WhatsApp) ----------
+// WhatsApp necesita URL absolutas: la web se publica en GitHub Pages (docs/proyecto/02).
+const URL_WEB = 'https://eliasmayoralbanos-web.github.io/el-diario-norteno/';
+const OG_IMAGEN = 'assets/img/identidad/og-diario-norteno.jpg';
+function og(titulo, descripcion, ruta) {
+  return `    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="${escAttr(titulo)}">
+    <meta property="og:description" content="${escAttr(descripcion)}">
+    <meta property="og:url" content="${URL_WEB}${ruta}">
+    <meta property="og:image" content="${URL_WEB}${OG_IMAGEN}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">`;
+}
+// Toma el título y la descripción que ya tiene la página
+function ogDe(rel, ruta) {
+  const t = fs.readFileSync(path.join(RAIZ, rel), 'utf8');
+  const titulo = (t.match(/<title>([^<]*)<\/title>/) || [])[1] || 'El Diario Norteño';
+  const descripcion = (t.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  return og(titulo.replace(/&amp;/g, '&'), descripcion.replace(/&amp;/g, '&'), ruta);
+}
+
+// ---------- pie común ----------
+function pie(nivel) {
+  const p = nivel === 'raiz' ? '' : '../';
+  return `    <!-- PIE DE PAGINA -->
+    <footer class="pie">
+        <div class="container pie__rejilla">
+
+            <h2 class="pie__marca"><img src="${p}${LOGO_COMPACTO.src}" alt="El Diario Norteño" width="${LOGO_COMPACTO.ancho}" height="${LOGO_COMPACTO.alto}" loading="lazy" decoding="async"></h2>
+
+            <div class="pie__texto">
+                <p>El periódico oficial de la liga.</p>
+                <p>Diario satírico entre amigos. Las imágenes están generadas con IA.</p>
+                <p>© 2026 EL DIARIO NORTEÑO</p>
+            </div>
+
+        </div>
+    </footer>`;
 }
 
 // ---------- secciones de portada ----------
@@ -291,25 +352,30 @@ ${completa(n.cuerpo, 24)}
 ${piezas.join('\n\n')}
 
                 </div>
+${verMas('orden-del-dia', 'En el orden del día', '')}
 
             </div>
         </section>`;
 }
 
-async function fila(n, base) {
-  const img = n.imagen;
-  let imgHtml = '';
-  if (img) {
-    const { ancho, alto } = await medir(img.src);
-    imgHtml = `\n    <img src="${escAttr(img.src)}"\n        alt="${escAttr(img.alt)}"\n        width="${ancho}" height="${alto}" loading="lazy">`;
+// «Ver más…»: lleva a la hemeroteca con el filtro de la sección (sin JavaScript, al listado completo)
+const verMas = (seccion, nombre, p) =>
+  `                <p class="ver-mas"><a href="${p}hemeroteca/index.html?seccion=${seccion}">Ver más<span class="visually-hidden"> noticias de ${esc(nombre)}</span>…</a></p>`;
+
+// Noticia en lista ligera (ACTUALIDAD y hemeroteca): foto pequeña, titular, entradilla y texto completo plegado
+async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = '' }) {
+  let foto = '';
+  if (n.imagen) {
+    const { ancho, alto } = await medir(n.imagen.src);
+    foto = `\n    <img class="noticia-lista__foto" src="${p}${escAttr(n.imagen.src)}" alt="${escAttr(n.imagen.alt)}" width="${ancho}" height="${alto}" loading="lazy" decoding="async">`;
   }
   return sangrar(
-    `<article class="fila">
-    <h3>${esc(n.titular)}</h3>
-    <div class="fila__texto">
+    `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}"${atributos}>${foto}
+    <div class="noticia-lista__texto">${meta ? `\n        ${meta}` : ''}
+        <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>
         <p class="entradilla">${esc(n.entradilla)}</p>
 ${completa(n.cuerpo, 8)}
-    </div>${imgHtml}
+    </div>
 </article>`,
     base
   );
@@ -317,18 +383,19 @@ ${completa(n.cuerpo, 8)}
 
 async function seccionActualidad() {
   const filas = [];
-  for (const id of edicion.actualidad || []) filas.push(await fila(noticia(id, 'Actualidad'), 20));
+  for (const id of edicion.actualidad || []) filas.push(await noticiaLista(noticia(id, 'Actualidad'), { base: 20 }));
   return `        <!-- ACTUALIDAD -->
         <section id="actualidad" class="actualidad">
             <div class="container">
 
                 <h2>ACTUALIDAD</h2>
 
-                <div class="actualidad__filas">
+                <div class="actualidad__lista">
 
 ${filas.join('\n\n')}
 
                 </div>
+${verMas('actualidad', 'Actualidad', '')}
 
             </div>
         </section>`;
@@ -338,25 +405,28 @@ ${filas.join('\n\n')}
 const ordenHemeroteca = [...noticias].sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.importancia - b.importancia));
 
 async function paginaHemeroteca() {
-  const piezas = [];
+  // Días, del más reciente al más antiguo; dentro de cada día, por importancia
+  const dias = [];
   for (const n of ordenHemeroteca) {
-    const img = n.imagen
-      ? `\n    <img src="../${escAttr(n.imagen.src)}"\n        alt="${escAttr(n.imagen.alt)}"\n        width="${(await medir(n.imagen.src)).ancho}" height="${(await medir(n.imagen.src)).alto}" loading="lazy" decoding="async">`
-      : '';
-    piezas.push(
-      sangrar(
-        `<article class="fila" id="${escAttr(n.id)}" data-seccion="${escAttr(n.seccion)}" data-clubes="${escAttr((n.clubes || []).join(' '))}" data-importancia="${n.importancia}">
-    <h3>${esc(n.titular)}</h3>
-    <div class="fila__texto">
-        <p><time datetime="${escAttr(n.fecha)}">${esc(fechaLarga(n.fecha))}</time>, ${esc(NOMBRE_SECCION[n.seccion] || n.seccion)}</p>
-        <p class="entradilla">${esc(n.entradilla)}</p>
-${completa(n.cuerpo, 8)}
-    </div>${img}
-</article>`,
-        20
-      )
-    );
+    if (!dias.length || dias[dias.length - 1].fecha !== n.fecha) dias.push({ fecha: n.fecha, noticias: [] });
+    dias[dias.length - 1].noticias.push(n);
   }
+  const bloques = [];
+  for (const d of dias) {
+    const piezas = [];
+    for (const n of d.noticias) {
+      const meta = `<p class="noticia-lista__meta"><span>${esc(NOMBRE_SECCION[n.seccion] || n.seccion)}</span><span class="noticia-lista__origen">Liga Norteña</span></p>`;
+      const atributos = ` id="${escAttr(n.id)}" data-seccion="${escAttr(n.seccion)}" data-clubes="${escAttr((n.clubes || []).join(' '))}"`;
+      piezas.push(await noticiaLista(n, { base: 20, p: '../', h: 'h4', meta, atributos }));
+    }
+    bloques.push(`                <section class="hemeroteca__dia" aria-labelledby="dia-${d.fecha}">
+                    <h3 class="hemeroteca__fecha" id="dia-${d.fecha}"><time datetime="${d.fecha}">${esc(fechaLarga(d.fecha))}</time></h3>
+${piezas.join('\n\n')}
+                </section>`);
+  }
+  const seccionesUsadas = [...new Set(noticias.map((n) => n.seccion))];
+  const opcionesSeccion = seccionesUsadas.map((s) => `<option value="${escAttr(s)}">${esc(NOMBRE_SECCION[s] || s)}</option>`).join('');
+  const opcionesClub = clubes.map((c) => `<option value="${escAttr(c.id)}">${esc(c.nombre)}</option>`).join('');
   return `<!DOCTYPE html>
 <html lang="es">
 
@@ -374,6 +444,9 @@ ${completa(n.cuerpo, 8)}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
+<!-- OG:inicio -->
+${og('Hemeroteca | El Diario Norteño', 'Todas las noticias publicadas en El Diario Norteño.', 'hemeroteca/')}
+<!-- OG:fin -->
 </head>
 
 <body>
@@ -385,37 +458,47 @@ ${cabecera('sub')}
 <!-- CABECERA:fin -->
 
     <main>
-        <section id="hemeroteca" class="actualidad">
+        <section id="hemeroteca" class="hemeroteca" aria-labelledby="titulo-hemeroteca">
             <div class="container">
 
-                <h2>HEMEROTECA</h2>
-
-                <div class="actualidad__filas">
-
-${piezas.join('\n\n')}
-
+                <div class="hemeroteca__cabeza">
+                    <h2 id="titulo-hemeroteca">HEMEROTECA</h2>
+                    <p class="lead">Todo lo publicado en El Diario Norteño, de lo más reciente a lo más antiguo.</p>
                 </div>
+
+                <form class="hemeroteca__filtros" role="search" data-filtros hidden>
+                    <div class="campo campo--buscar">
+                        <label for="buscar">Buscar noticias</label>
+                        <input id="buscar" name="q" type="search" autocomplete="off" placeholder="Un club, un presidente, un jugador">
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-seccion">Sección</label>
+                        <select id="filtro-seccion" name="seccion"><option value="">Todas</option>${opcionesSeccion}</select>
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-club">Club</label>
+                        <select id="filtro-club" name="club"><option value="">Todos</option>${opcionesClub}</select>
+                    </div>
+                </form>
+                <p class="hemeroteca__resumen" data-resumen aria-live="polite">${noticias.length} noticias publicadas.</p>
+
+                <div class="hemeroteca__archivo" data-archivo data-indice="../data/indice-busqueda.json?v=${versionIndice}">
+${bloques.join('\n\n')}
+                </div>
+
+                <section class="hemeroteca__reales" data-reales aria-labelledby="titulo-reales" hidden>
+                    <h3 class="hemeroteca__fecha" id="titulo-reales">Fútbol real</h3>
+                    <ul class="hemeroteca__reales-lista" data-reales-lista></ul>
+                </section>
 
             </div>
         </section>
     </main>
 
 
-    <!-- PIE DE PAGINA -->
-    <footer class="pie">
-        <div class="container pie__rejilla">
+${pie('sub')}
 
-            <h2>EL DIARIO NORTEÑO</h2>
-
-            <div class="pie__texto">
-                <p>El periódico oficial de la liga.</p>
-                <p>Diario satírico entre amigos. Las imágenes están generadas con IA.</p>
-                <p>© 2026 EL DIARIO NORTEÑO</p>
-            </div>
-
-        </div>
-    </footer>
-
+    <script defer src="../js/hemeroteca.js"></script>
 </body>
 
 </html>
@@ -481,18 +564,26 @@ const anotar = (rel, cambiado) => informe.push(`${cambiado ? 'actualizado' : 'si
 anotar(
   'index.html',
   inyectar('index.html', {
+    OG: ogDe('index.html', ''),
     CABECERA: cabecera('raiz'),
     PORTADA: await seccionPortada(),
     'ULTIMA-HORA': seccionUltimaHora(),
     CLASIFICACION: seccionClasificacion(),
     'ORDEN-DEL-DIA': await seccionOrdenDelDia(),
     ACTUALIDAD: await seccionActualidad(),
+    PIE: pie('raiz'),
   })
 );
-for (const c of clubes) anotar(`clubes/${c.id}.html`, inyectar(`clubes/${c.id}.html`, { CABECERA: cabecera('sub') }));
-anotar('MUSEO/index.html', inyectar('MUSEO/index.html', { CABECERA: cabecera('museo') }));
+for (const c of clubes) {
+  const rel = `clubes/${c.id}.html`;
+  anotar(rel, inyectar(rel, { OG: ogDe(rel, rel), CABECERA: cabecera('sub', c.id), PIE: pie('sub') }));
+}
+anotar('MUSEO/index.html', inyectar('MUSEO/index.html', { OG: ogDe('MUSEO/index.html', 'MUSEO/'), CABECERA: cabecera('museo'), PIE: pie('sub') }));
+// El índice se pide con una huella de su contenido: tras publicar una edición nadie ve el índice viejo de la caché
+const indiceTexto = JSON.stringify(indiceBusqueda(), null, 2) + '\n';
+const versionIndice = createHash('sha1').update(indiceTexto).digest('hex').slice(0, 8);
 anotar('hemeroteca/index.html', escribir('hemeroteca/index.html', await paginaHemeroteca()));
-anotar('data/indice-busqueda.json', escribir('data/indice-busqueda.json', JSON.stringify(indiceBusqueda(), null, 2) + '\n'));
+anotar('data/indice-busqueda.json', escribir('data/indice-busqueda.json', indiceTexto));
 
 console.log(informe.join('\n'));
 console.log(`Edición Nº ${edicion.numero}, jornada ${edicion.jornada}. ${noticias.length} noticias, ${(reales.items || []).length} reales.`);

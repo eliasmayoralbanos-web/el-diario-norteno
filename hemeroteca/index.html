@@ -15,6 +15,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
+<!-- OG:inicio -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Hemeroteca | El Diario Norteño">
+    <meta property="og:description" content="Todas las noticias publicadas en El Diario Norteño.">
+    <meta property="og:url" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/hemeroteca/">
+    <meta property="og:image" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/assets/img/identidad/og-diario-norteno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">
+<!-- OG:fin -->
 </head>
 
 <body>
@@ -33,24 +45,32 @@
                 <span>Temporada 2026/2027</span>
             </div>
 
-            <div class="cabecera">
-                <h1>EL DIARIO NORTEÑO</h1>
-                <p>EL PERIÓDICO OFICIAL DE LA LIGA</p>
-            </div>
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="../index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="../assets/img/identidad/logo-diario-norteno-compacto.svg" width="3836" height="566">
+                        <img class="cabecera__logo" src="../assets/img/identidad/logo-diario-norteno.svg" alt="El Diario Norteño. El periódico oficial de la liga" width="3926" height="702" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
 
         </div>
     </header>
 
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="menu" aria-label="Secciones">
-        <ul class="container">
-            <li><a href="../index.html">INICIO</a></li>
-            <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
-            <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
-        <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
-        <li><a href="../MUSEO/index.html">MUSEO</a></li>
-        </ul>
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="../index.html"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
+            <ul class="menu__lista">
+                <li><a href="../index.html">INICIO</a></li>
+                <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
+                <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
+                <li><a href="../MUSEO/index.html">MUSEO</a></li>
+            </ul>
+        </div>
     </nav>
 
 
@@ -111,20 +131,42 @@
             </ul>
         </div>
     </section>
+    <script defer src="../js/cabecera.js"></script>
 <!-- CABECERA:fin -->
 
     <main>
-        <section id="hemeroteca" class="actualidad">
+        <section id="hemeroteca" class="hemeroteca" aria-labelledby="titulo-hemeroteca">
             <div class="container">
 
-                <h2>HEMEROTECA</h2>
+                <div class="hemeroteca__cabeza">
+                    <h2 id="titulo-hemeroteca">HEMEROTECA</h2>
+                    <p class="lead">Todo lo publicado en El Diario Norteño, de lo más reciente a lo más antiguo.</p>
+                </div>
 
-                <div class="actualidad__filas">
+                <form class="hemeroteca__filtros" role="search" data-filtros hidden>
+                    <div class="campo campo--buscar">
+                        <label for="buscar">Buscar noticias</label>
+                        <input id="buscar" name="q" type="search" autocomplete="off" placeholder="Un club, un presidente, un jugador">
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-seccion">Sección</label>
+                        <select id="filtro-seccion" name="seccion"><option value="">Todas</option><option value="portada">Portada</option><option value="ultima-hora">Última hora</option><option value="orden-del-dia">En el orden del día</option><option value="actualidad">Actualidad</option></select>
+                    </div>
+                    <div class="campo">
+                        <label for="filtro-club">Club</label>
+                        <select id="filtro-club" name="club"><option value="">Todos</option><option value="king-bchitto">KING B’CHITTO</option><option value="florentino-diversion">FLORENTINO DIVERSIÓN</option><option value="botafogo-fc">BOTAFOGO FC</option><option value="alvaro-camus">ALVARO CAMUS</option><option value="king-in-the-north">KING IN THE NORTH</option><option value="real-calvitos-fc">REAL CALVITOS F.C.</option><option value="rajadores-del-futbol">RAJADORES DEL FÚTBOL</option><option value="osos">OSOS</option><option value="losrizosdemicabesa">LOSRIZOSDEMICABESA</option><option value="sevi-blinders">SEVI BLINDERS</option></select>
+                    </div>
+                </form>
+                <p class="hemeroteca__resumen" data-resumen aria-live="polite">8 noticias publicadas.</p>
 
-                    <article class="fila" id="2026-11-29-el-comienzo-de-algo-bonito" data-seccion="portada" data-clubes="" data-importancia="1">
-                        <h3>EL COMIENZO DE ALGO BONITO</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Portada</p>
+                <div class="hemeroteca__archivo" data-archivo data-indice="../data/indice-busqueda.json?v=95c2bde4">
+                <section class="hemeroteca__dia" aria-labelledby="dia-2026-11-29">
+                    <h3 class="hemeroteca__fecha" id="dia-2026-11-29"><time datetime="2026-11-29">29 de noviembre de 2026</time></h3>
+                    <article class="noticia-lista noticia-lista--destacada" id="2026-11-29-el-comienzo-de-algo-bonito" data-seccion="portada" data-clubes="">
+                        <img class="noticia-lista__foto" src="../assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp" alt="Primera portada de El Diario Norteño" width="1024" height="1536" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Portada</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">EL COMIENZO DE ALGO BONITO</h4>
                             <p class="entradilla">Un periódico del norte para todos.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -133,24 +175,22 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp"
-                            alt="Primera portada de El Diario Norteño"
-                            width="1024" height="1536" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-arranca-el-diario-norteno" data-seccion="ultima-hora" data-clubes="" data-importancia="1">
-                        <h3>ARRANCA EL DIARIO NORTEÑO</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Última hora</p>
+                    <article class="noticia-lista noticia-lista--destacada" id="2026-11-29-arranca-el-diario-norteno" data-seccion="ultima-hora" data-clubes="">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Última hora</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">ARRANCA EL DIARIO NORTEÑO</h4>
                             <p class="entradilla">Nace EL DIARIO NORTEÑO, el nuevo periódico oficial de la liga. Sus puertas quedan abiertas para informar de fichajes, polémicas y toda la actualidad.</p>
 
                         </div>
                     </article>
 
-                    <article class="fila" id="2026-11-29-kmus-impone-su-ley" data-seccion="orden-del-dia" data-clubes="alvaro-camus real-calvitos-fc botafogo-fc" data-importancia="2">
-                        <h3>KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, En el orden del día</p>
+                    <article class="noticia-lista" id="2026-11-29-kmus-impone-su-ley" data-seccion="orden-del-dia" data-clubes="alvaro-camus real-calvitos-fc botafogo-fc">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-kmus-lider.webp" alt="Kmus, de traje, apoya el puño sobre la mesa de un despacho con el escudo del club detrás; abajo, el rótulo KMUS IMPONE SU LEY" width="747" height="767" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>En el orden del día</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">KMUS IMPONE SU LEY: EL LÍDER NO DA TREGUA</h4>
                             <p class="entradilla">Álvaro Camus atraviesa un momento espectacular.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -160,15 +200,13 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-kmus-lider.webp"
-                            alt="Kmus, de traje, apoya el puño sobre la mesa de un despacho con el escudo del club detrás; abajo, el rótulo KMUS IMPONE SU LEY"
-                            width="747" height="767" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-eli-en-pie-de-guerra" data-seccion="orden-del-dia" data-clubes="real-calvitos-fc sevi-blinders king-bchitto" data-importancia="2">
-                        <h3>ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, En el orden del día</p>
+                    <article class="noticia-lista" id="2026-11-29-eli-en-pie-de-guerra" data-seccion="orden-del-dia" data-clubes="real-calvitos-fc sevi-blinders king-bchitto">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp" alt="Eli, con gafas y los ojos llorosos en un sofá, sostiene un cartel: CALVITOS FC EN PIE DE GUERRA: ELI NO OLVIDA LOS CLAUSULAZOS" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>En el orden del día</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">ELI, EN PIE DE GUERRA: LOS CLAUSULAZOS ENCIENDEN LA LIGA</h4>
                             <p class="entradilla">CALVITOS FC atraviesa días de tensión después de sufrir numerosos clausulazos sobre sus jugadores.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -178,15 +216,13 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp"
-                            alt="Eli, con gafas y los ojos llorosos en un sofá, sostiene un cartel: CALVITOS FC EN PIE DE GUERRA: ELI NO OLVIDA LOS CLAUSULAZOS"
-                            width="864" height="1152" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-el-bichito-ficha-a-pedri" data-seccion="actualidad" data-clubes="king-bchitto" data-importancia="3">
-                        <h3>BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Actualidad</p>
+                    <article class="noticia-lista" id="2026-11-29-el-bichito-ficha-a-pedri" data-seccion="actualidad" data-clubes="king-bchitto">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp" alt="El Bichito, presidente de KING B'CHITTO" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Actualidad</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h4>
                             <p class="entradilla">Adrián Presa, presidente de KING B'CHITTO, protagoniza uno de los movimientos más destacados del mercado con la incorporación de Pedri.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -195,15 +231,13 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp"
-                            alt="El Bichito, presidente de KING B'CHITTO"
-                            width="864" height="1152" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-el-pelas-vuelve-a-creer" data-seccion="actualidad" data-clubes="losrizosdemicabesa" data-importancia="3">
-                        <h3>LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Actualidad</p>
+                    <article class="noticia-lista" id="2026-11-29-el-pelas-vuelve-a-creer" data-seccion="actualidad" data-clubes="losrizosdemicabesa">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-pelas-horizonte.webp" alt="El Pelas, presidente de LOSRIZOSDEMICABESA" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Actualidad</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h4>
                             <p class="entradilla">Pablo Angulo está protagonizando una de las grandes remontadas de la temporada.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -212,15 +246,13 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-pelas-horizonte.webp"
-                            alt="El Pelas, presidente de LOSRIZOSDEMICABESA"
-                            width="864" height="1152" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-sevi-blinders-no-levanta-cabeza" data-seccion="actualidad" data-clubes="sevi-blinders real-calvitos-fc" data-importancia="3">
-                        <h3>SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Actualidad</p>
+                    <article class="noticia-lista" id="2026-11-29-sevi-blinders-no-levanta-cabeza" data-seccion="actualidad" data-clubes="sevi-blinders real-calvitos-fc">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-sevi-desesperado.webp" alt="Sevi, presidente de SEVI BLINDERS" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Actualidad</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h4>
                             <p class="entradilla">Sergio Calvo no atraviesa su mejor momento.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -229,15 +261,13 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-sevi-desesperado.webp"
-                            alt="Sevi, presidente de SEVI BLINDERS"
-                            width="864" height="1152" loading="lazy" decoding="async">
                     </article>
 
-                    <article class="fila" id="2026-11-29-ferro-cierra-la-tabla" data-seccion="actualidad" data-clubes="florentino-diversion" data-importancia="3">
-                        <h3>FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h3>
-                        <div class="fila__texto">
-                            <p><time datetime="2026-11-29">29 de noviembre de 2026</time>, Actualidad</p>
+                    <article class="noticia-lista" id="2026-11-29-ferro-cierra-la-tabla" data-seccion="actualidad" data-clubes="florentino-diversion">
+                        <img class="noticia-lista__foto" src="../assets/img/noticias/2026-11-29-ferro-cuerda.webp" alt="Ferro, presidente de FLORENTINO DIVERSIÓN" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <p class="noticia-lista__meta"><span>Actualidad</span><span class="noticia-lista__origen">Liga Norteña</span></p>
+                            <h4 class="noticia-lista__titular">FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h4>
                             <p class="entradilla">La temporada se complica para Borja Velasco.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -246,12 +276,14 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="../assets/img/noticias/2026-11-29-ferro-cuerda.webp"
-                            alt="Ferro, presidente de FLORENTINO DIVERSIÓN"
-                            width="864" height="1152" loading="lazy" decoding="async">
                     </article>
-
+                </section>
                 </div>
+
+                <section class="hemeroteca__reales" data-reales aria-labelledby="titulo-reales" hidden>
+                    <h3 class="hemeroteca__fecha" id="titulo-reales">Fútbol real</h3>
+                    <ul class="hemeroteca__reales-lista" data-reales-lista></ul>
+                </section>
 
             </div>
         </section>
@@ -262,7 +294,7 @@
     <footer class="pie">
         <div class="container pie__rejilla">
 
-            <h2>EL DIARIO NORTEÑO</h2>
+            <h2 class="pie__marca"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño" width="3836" height="566" loading="lazy" decoding="async"></h2>
 
             <div class="pie__texto">
                 <p>El periódico oficial de la liga.</p>
@@ -273,6 +305,7 @@
         </div>
     </footer>
 
+    <script defer src="../js/hemeroteca.js"></script>
 </body>
 
 </html>

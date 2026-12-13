@@ -12,6 +12,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="clubes.css">
+<!-- OG:inicio -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="SEVI BLINDERS | El Diario Norteño">
+    <meta property="og:description" content="Página oficial de SEVI BLINDERS en El Diario Norteño.">
+    <meta property="og:url" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/clubes/sevi-blinders.html">
+    <meta property="og:image" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/assets/img/identidad/og-diario-norteno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">
+<!-- OG:fin -->
 </head>
 <body>
     <a class="liga-flotante" href="#" aria-label="Volver al inicio de la página" title="Volver arriba"><img src="../assets/img/identidad/escudo-liga-nortena.svg" alt="" width="104" height="104" decoding="async"></a>
@@ -27,24 +39,32 @@
                 <span>Temporada 2026/2027</span>
             </div>
 
-            <div class="cabecera">
-                <h1>EL DIARIO NORTEÑO</h1>
-                <p>EL PERIÓDICO OFICIAL DE LA LIGA</p>
-            </div>
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="../index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="../assets/img/identidad/logo-diario-norteno-compacto.svg" width="3836" height="566">
+                        <img class="cabecera__logo" src="../assets/img/identidad/logo-diario-norteno.svg" alt="El Diario Norteño. El periódico oficial de la liga" width="3926" height="702" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
 
         </div>
     </header>
 
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="menu" aria-label="Secciones">
-        <ul class="container">
-            <li><a href="../index.html">INICIO</a></li>
-            <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
-            <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
-        <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
-        <li><a href="../MUSEO/index.html">MUSEO</a></li>
-        </ul>
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="../index.html"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
+            <ul class="menu__lista">
+                <li><a href="../index.html">INICIO</a></li>
+                <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
+                <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html" aria-current="page">SEVI BLINDERS</a></li></ul></details></li>
+                <li><a href="../MUSEO/index.html">MUSEO</a></li>
+            </ul>
+        </div>
     </nav>
 
 
@@ -105,15 +125,17 @@
             </ul>
         </div>
     </section>
+    <script defer src="../js/cabecera.js"></script>
 <!-- CABECERA:fin -->
 
 
     <main id="contenido-club" class="club-ficha tema-industrial" style="--club-bg:#352016;--club-accent:#ffab60"><div class="club-ficha__hero"><div class="club-ficha__marca" aria-hidden="true">⚙</div><div class="club-ficha__hero-inner"><div><p class="club-ficha__kicker">LIGA NORTEÑA · CLUB FUNDADOR</p><h2>SEVI BLINDERS</h2><p class="club-ficha__lema">Carácter de otra época</p></div><img src="../assets/img/escudos/escudo_sevi.webp" alt="Escudo de SEVI BLINDERS" width="520" height="520"></div></div><div class="club-ficha__contenido"><section class="club-panel"><span class="club-ficha__kicker">01 / TRAYECTORIA</span><h3>HISTORIA</h3><p>Sevi Blinders combina una identidad naranja de fuerte personalidad con una actitud desafiante. Su momento de mayor gloria llegó en 2020/2021, cuando se proclamó campeón de la Liga Norteña. Además, cuenta con tres terceros puestos históricos, prueba de su habilidad para instalarse entre los aspirantes. Con una estética de época y un espíritu moderno, el club no pasa desapercibido.</p><small>Relato editorial provisional.</small></section><section class="club-panel club-estrella"><span class="club-ficha__kicker">02 / PROTAGONISTA</span><h3>JUGADOR ESTRELLA</h3><figure><img id="jugador-vineta" src="../assets/img/jugadores/sevi-blinders.webp" alt="Camello con león" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Camello</strong><span>El León Indomable</span></figcaption></figure></section><section class="club-panel club-palmares"><span class="club-ficha__kicker">03 / LEGADO</span><h3>PALMARÉS</h3><div class="club-medallas"><div><strong>1</strong><h4>LIGAS</h4><p>2020/2021</p></div><div><strong>0</strong><h4>SUBCAMPEONATOS</h4><p>Sin registros</p></div><div><strong>3</strong><h4>TERCEROS</h4><p>2019/2020 · 2021/2022 · 2023/2024</p></div></div><p class="club-ficha__fuente">Archivo histórico · 2018–2026 · <a href="../MUSEO/index.html">Consultar Museo</a></p></section></div></main>
+<!-- PIE:inicio -->
     <!-- PIE DE PAGINA -->
     <footer class="pie">
         <div class="container pie__rejilla">
 
-            <h2>EL DIARIO NORTEÑO</h2>
+            <h2 class="pie__marca"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño" width="3836" height="566" loading="lazy" decoding="async"></h2>
 
             <div class="pie__texto">
                 <p>El periódico oficial de la liga.</p>
@@ -123,5 +145,6 @@
 
         </div>
     </footer>
+<!-- PIE:fin -->
 </body>
 </html>

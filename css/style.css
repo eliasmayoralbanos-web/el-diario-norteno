@@ -126,56 +126,109 @@ img { border-radius: var(--radius-card); }
   font-weight: 500;
 }
 
+/* Mancheta: el logo oficial de la portada Nº1 (completo; compacto en móvil, con el eslogan en texto) */
 .cabecera {
-  padding-block: var(--space-sm) var(--space-md);
-  text-align: center;
-}
-
-.cabecera h1 {
   max-width: none;
-  color: var(--color-accent);
-  font-size: clamp(2.75rem, 11.5vw, 8.5rem);
-  line-height: 1;
-  letter-spacing: 0;
-  white-space: nowrap;
+  margin: 0;
+  padding-block: var(--space-md) var(--space-lg);
+  line-height: 0;
 }
+.cabecera__enlace { display: block; width: min(100%, 1080px); margin-inline: auto; border-radius: var(--radius-card); }
+.cabecera__enlace:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.cabecera__logo { width: 100%; height: auto; border-radius: 0; }
+.cabecera__eslogan { display: none; }
 
-.cabecera p {
-  max-width: none;
-  margin-top: var(--space-2xs);
-  font: var(--display-weight) clamp(1rem, 0.6vw + 0.85rem, 1.5rem)/1.1 var(--font-display);
-}
-
-/* ---------- Menú ---------- */
+/* ---------- Menú: fijo arriba; con la mancheta fuera de pantalla muestra el logo compacto ---------- */
 
 .menu {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
   background: var(--color-ink);
   border-bottom: 4px solid var(--color-accent);
+  transition: transform var(--dur-short) var(--ease-out);
 }
 
-.menu ul {
+.menu__barra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.menu__marca {
+  grid-column: 1;
+  justify-self: start;
+  display: block;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short);
+}
+.menu__marca img { width: auto; height: 22px; border-radius: 0; }
+.menu__marca:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: 2px; }
+.menu.es-compacta .menu__marca { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.menu__lista {
+  grid-column: 2;
   display: flex;
   justify-content: center;
-  margin: 0 auto;
-  padding-block: 0;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.menu a {
+.menu__lista a,
+.menu__desplegable > summary {
   display: flex;
   align-items: center;
+  gap: var(--space-2xs);
   min-height: 48px;
   padding: 0 var(--space-lg);
   color: var(--color-paper);
   font: var(--display-weight) var(--text-lg)/1 var(--font-display);
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out);
 }
-.menu a:hover { background: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
-.menu a:active { background: var(--color-accent-deep); }
-.menu a:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: -4px; }
-.menu a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--color-highlight); }
+.menu__lista a:hover, .menu__desplegable > summary:hover { background: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.menu__lista a:active, .menu__desplegable > summary:active { background: var(--color-accent-deep); }
+.menu__lista a:focus-visible, .menu__desplegable > summary:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: -4px; }
+.menu__lista a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--color-highlight); }
+
+/* Desplegable CLUBES: nace de su botón y se cierra al pulsar fuera o con Escape (js/cabecera.js) */
+.menu__clubes, .menu__desplegable { position: relative; }
+.menu__desplegable > summary { list-style: none; }
+.menu__desplegable > summary::-webkit-details-marker { display: none; }
+.menu__desplegable[open] > summary { background: var(--color-ink-2); }
+.menu__flecha { display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
+.menu__desplegable[open] .menu__flecha { transform: rotate(180deg); }
+.menu .menu__opciones {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: 100%;
+  right: 0;
+  width: max-content;
+  min-width: 13.5rem;
+  max-width: 18rem;
+  max-height: 65vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-2xs) 0;
+  list-style: none;
+  background: var(--color-ink);
+  border-top: 4px solid var(--color-accent);
+  scrollbar-width: none;
+  transform-origin: top right;
+  animation: desplegar var(--dur-short) var(--ease-out);
+}
+.menu .menu__opciones::-webkit-scrollbar { display: none; }
+.menu__desplegable:not([open]) > .menu__opciones { display: none; }
+.menu .menu__opciones a { min-height: 44px; padding: var(--space-sm) var(--space-md); font-size: var(--text-md); line-height: 1.15; white-space: normal; }
+@keyframes desplegar { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 
 /* ---------- Noticia principal ---------- */
 
@@ -324,9 +377,10 @@ img { border-radius: var(--radius-card); }
 
 .orden-dia { padding-block: var(--section-gap) var(--section-gap-s); }
 
+/* Foto media: hasta tres piezas por fila en escritorio, la portada sigue dominando */
 .orden-dia__rejilla {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2xl) var(--gap-columns);
   margin-top: var(--space-2xl);
   padding-top: var(--space-lg);
@@ -336,32 +390,68 @@ img { border-radius: var(--radius-card); }
 .pieza { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
 .pieza img { width: 100%; height: auto; }
 .pieza h3 { font-size: var(--text-2xl); }
-.pieza--lider h3 { font-size: var(--text-display-s); }
+.pieza--lider h3 { font-size: var(--text-3xl); }
 
-/* ---------- Actualidad ---------- */
+/* «Ver más…»: al final de EN EL ORDEN DEL DÍA y ACTUALIDAD, lleva a la hemeroteca filtrada */
+.ver-mas { display: flex; justify-content: flex-start; margin-top: var(--space-xl); }
+.ver-mas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  font: var(--display-weight) var(--text-md)/1 var(--font-display);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.ver-mas a:hover { background: var(--color-ink); color: var(--color-paper); }
+.ver-mas a:active { transform: translateY(1px); }
+.ver-mas a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Actualidad: lista ligera con foto pequeña (también en la hemeroteca) ---------- */
 
 .actualidad {
   padding-block: var(--section-gap-s) var(--section-gap);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.actualidad__filas {
+.actualidad__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
   margin-top: var(--space-2xl);
   border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
-.fila {
+.noticia-lista {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
-  gap: var(--space-lg) var(--gap-columns);
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: var(--space-md) var(--space-lg);
   align-items: start;
-  padding-block: var(--space-xl);
+  padding-block: var(--space-lg);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
-
-.fila h3 { font-size: var(--text-2xl); }
-.fila .entradilla { font-size: var(--text-md); line-height: 1.55; }
-.fila img { width: 100%; height: auto; }
+.noticia-lista__foto { width: 136px; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+.noticia-lista__texto { display: grid; gap: var(--space-xs); min-width: 0; }
+.noticia-lista__titular {
+  margin: 0;
+  max-width: none;
+  font: var(--display-weight) var(--text-xl)/1.08 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.noticia-lista .entradilla { font-size: var(--text-md); line-height: 1.55; }
+.noticia-lista details.completa { margin-top: var(--space-2xs); }
+.noticia-lista--destacada { grid-template-columns: 216px minmax(0, 1fr); }
+.noticia-lista--destacada .noticia-lista__foto { width: 216px; aspect-ratio: 2 / 3; }
+.noticia-lista--destacada .noticia-lista__titular { font-size: var(--text-3xl); }
+.noticia-lista__meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.noticia-lista__origen { padding: 0 var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); }
+.noticia-lista__origen--real { background: var(--color-highlight); color: var(--color-highlight-ink); }
 
 /* ---------- Crónicas ---------- */
 
@@ -388,15 +478,61 @@ img { border-radius: var(--radius-card); }
 
 .pie__rejilla { display: grid; gap: var(--space-lg); }
 
-.pie h2 {
-  max-width: none;
-  color: var(--color-accent);
-  font-size: clamp(2.5rem, 9vw, 7.5rem);
-  line-height: 1;
-  white-space: nowrap;
-}
+.pie__marca { max-width: none; line-height: 0; }
+.pie__marca img { width: min(100%, 720px); height: auto; border-radius: 0; }
 
 .pie__texto { display: grid; gap: var(--space-2xs); color: var(--color-muted); }
+
+/* ---------- Hemeroteca ---------- */
+
+.hemeroteca { padding-block: var(--section-gap-s) var(--section-gap); }
+.hemeroteca__cabeza { display: grid; gap: var(--space-md); }
+
+.hemeroteca__filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md) var(--gap-columns);
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+}
+.hemeroteca__filtros[hidden] { display: none; }
+.campo { display: grid; gap: var(--space-2xs); min-width: 0; }
+.campo label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.campo input::placeholder { color: var(--color-muted); }
+.campo input:hover, .campo select:hover { border-color: var(--color-accent-deep); }
+.campo input:focus-visible, .campo select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.campo input:disabled, .campo select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hemeroteca__resumen { margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
+
+.hemeroteca__dia { margin-top: var(--space-xl); }
+.hemeroteca__dia[hidden], .hemeroteca__reales[hidden], .noticia-lista[hidden] { display: none; }
+.hemeroteca__fecha {
+  max-width: none;
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  font-size: var(--text-2xl);
+}
+
+.hemeroteca__reales { margin-top: var(--space-2xl); }
+.hemeroteca__reales-lista { margin: 0; padding: 0; list-style: none; }
+.hemeroteca__real { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.hemeroteca__real-enlace { font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); text-transform: uppercase; }
+.hemeroteca__real-enlace:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- Tablet y móvil ---------- */
 
@@ -414,26 +550,63 @@ img { border-radius: var(--radius-card); }
 
   .ultima-hora__rejilla,
   .marcador__rejilla,
-  .orden-dia__rejilla,
-  .cronicas__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .cronicas__rejilla,
+  .actualidad__lista { grid-template-columns: minmax(0, 1fr); }
+  .orden-dia__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .marcador { padding-block: var(--section-gap-s); }
   .marcador__cabeza { gap: var(--space-lg); }
 
+  .hemeroteca__filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .campo--buscar { grid-column: 1 / -1; }
+}
 
-  .fila { grid-template-columns: minmax(0, 1fr) 112px; }
-  .fila h3 { grid-column: 1; grid-row: 1; }
-  .fila img { grid-column: 2; grid-row: 1; }
-  .fila__texto { grid-column: 1 / -1; }
+/* Menú en tablet y móvil: el logo compacto entra como franja sobre la barra, sin mover el contenido */
+@media (max-width: 48rem) {
+  .menu__barra { display: block; }
+  .menu__marca {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    justify-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    padding: 0;
+    border-radius: 0;
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    transform: none;
+  }
+  .menu__marca img { height: 20px; }
+  .menu.es-compacta { transform: translateY(40px); }
+  .menu.es-compacta .menu__marca { transform: none; }
+  .menu__lista { justify-content: space-between; }
+  .menu__lista a, .menu__desplegable > summary { padding: 0 var(--space-sm); font-size: var(--text-md); }
 }
 
 @media (max-width: 40rem) {
   .cabecera-diario { padding-top: var(--space-sm); }
   .informacion-edicion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: var(--text-xs); }
   .informacion-edicion span:nth-child(even) { text-align: right; }
-  .cabecera { padding-block: var(--space-xs) var(--space-sm); }
+  .cabecera { padding-block: var(--space-sm) var(--space-2xs); }
+  .cabecera__eslogan {
+    display: block;
+    padding-bottom: var(--space-sm);
+    text-align: center;
+    font: var(--display-weight) var(--text-sm)/1.1 var(--font-display);
+  }
 
-  .menu a { padding: 0 var(--space-sm); font-size: var(--text-md); }
+  .menu__lista a, .menu__desplegable > summary { padding: 0 var(--space-xs); font-size: var(--text-sm); }
+  .orden-dia__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .ver-mas { justify-content: stretch; }
+  .ver-mas a { flex: 1; justify-content: center; }
+
+  .noticia-lista, .noticia-lista--destacada { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-sm) var(--space-md); }
+  .noticia-lista__foto, .noticia-lista--destacada .noticia-lista__foto { width: 96px; aspect-ratio: 1; }
+  .noticia-lista__titular, .noticia-lista--destacada .noticia-lista__titular { font-size: var(--text-lg); }
+  .hemeroteca__filtros { grid-template-columns: minmax(0, 1fr); padding: var(--space-md); }
 
   .titular-principal { font-size: clamp(2.5rem, 11vw, 3.25rem); }
 
@@ -449,13 +622,12 @@ img { border-radius: var(--radius-card); }
   .clasificacion-pie { grid-template-columns: minmax(0, 1fr); }
   .clasificacion-pie__farolillo { text-align: left; }
 
-  .fila { grid-template-columns: minmax(0, 1fr) 96px; }
-  .fila h3 { font-size: var(--text-xl); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   details.completa > summary,
-  .menu a { transition: none; }
+  .menu, .menu__lista a, .menu__marca, .menu__flecha, .ver-mas a, .campo input, .campo select { transition: none; }
+  .menu .menu__opciones { animation: none; }
 }
 
 /* ---------- Carrusel de clubes ---------- */
@@ -525,18 +697,6 @@ img { border-radius: var(--radius-card); }
   overflow-wrap: anywhere;
 }
 
-/* Menú desplegable CLUBES */
-.menu > ul { flex-wrap: wrap; }
-.menu__clubes, .menu__desplegable { position: relative; }
-.menu__desplegable > summary { display:flex; align-items:center; gap:8px; min-height:48px; padding:0 var(--space-lg); color:var(--color-paper); font:var(--display-weight) var(--text-lg)/1 var(--font-display); cursor:pointer; list-style:none; }
-.menu__desplegable > summary::-webkit-details-marker { display:none; }
-.menu__desplegable > summary:hover, .menu__desplegable[open] > summary { background:var(--color-ink-2); }
-.menu__desplegable > summary:focus-visible { outline:2px solid var(--color-focus-on-ink); outline-offset:-4px; }
-.menu .menu__opciones { position:absolute; z-index:100; top:100%; right:0; display:block; width:max-content; min-width:215px; max-width:calc(100vw - 24px); max-height:65vh; overflow-y:auto; margin:0; padding:5px 0; background:var(--color-ink); box-shadow:0 12px 24px #0003; }
-.menu__desplegable:not([open]) > .menu__opciones { display:none; }
-.menu .menu__opciones a { display:block; min-height:42px; padding:12px 18px; font-size:var(--text-md); line-height:1.15; white-space:normal; }
-@media(max-width:40rem){ .menu__desplegable > summary { padding-inline:var(--space-sm); font-size:var(--text-md); } }
-
 /* Escudos en clasificación */
 .tabla-clasificacion__equipo {
   display: flex;
@@ -562,13 +722,6 @@ img { border-radius: var(--radius-card); }
     height: 27px;
   }
 }
-
-/* Ocultar la barra vertical del desplegable CLUBES sin perder desplazamiento. */
-.menu .menu__opciones {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.menu .menu__opciones::-webkit-scrollbar { display: none; }
 
 /* Identidad visual de cada club: nombre y escudo a la misma altura. */
 .pagina-club__identidad {
@@ -638,18 +791,3 @@ html {scroll-behavior:smooth;}
 }
 @media(max-width:40rem){.portada__titular .titular-principal{font-size:clamp(2.6rem,10.8vw,4.6rem);}}
 
-/* Actualidad · un titular sobre una composición de texto 50 % e imagen 50 % */
-.actualidad__filas .fila {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(12px,1.8vw,28px) clamp(15px,3vw,42px);
-  align-items:start;
-}
-.actualidad__filas .fila > h3 {grid-column:1/-1;grid-row:1;width:100%;max-width:none;}
-.actualidad__filas .fila > .fila__texto {grid-column:1;grid-row:2;min-width:0;}
-.actualidad__filas .fila > img {grid-column:2;grid-row:2;align-self:start;justify-self:stretch;width:100%;height:auto;}
-@media(max-width:40rem){
-  .actualidad__filas .fila {grid-template-columns:repeat(2,minmax(0,1fr));}
-  .actualidad__filas .fila > h3{grid-column:1/-1;grid-row:1;}
-  .actualidad__filas .fila > .fila__texto{grid-column:1;grid-row:2;}
-  .actualidad__filas .fila > img{grid-column:2;grid-row:2;}
-}

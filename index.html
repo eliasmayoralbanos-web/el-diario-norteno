@@ -15,6 +15,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+<!-- OG:inicio -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="El Diario Norteño">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El Diario Norteño | El periódico oficial de la liga">
+    <meta property="og:description" content="Toda la actualidad, noticias y polémicas de la liga Biwenger del Diario Norteño.">
+    <meta property="og:url" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/">
+    <meta property="og:image" content="https://eliasmayoralbanos-web.github.io/el-diario-norteno/assets/img/identidad/og-diario-norteno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El Diario Norteño, el periódico oficial de la liga">
+<!-- OG:fin -->
 </head>
 
 <body>
@@ -32,24 +44,32 @@
                 <span>Temporada 2026/2027</span>
             </div>
 
-            <div class="cabecera">
-                <h1>EL DIARIO NORTEÑO</h1>
-                <p>EL PERIÓDICO OFICIAL DE LA LIGA</p>
-            </div>
+            <h1 class="cabecera">
+                <a class="cabecera__enlace" href="index.html">
+                    <picture>
+                        <source media="(max-width: 40rem)" srcset="assets/img/identidad/logo-diario-norteno-compacto.svg" width="3836" height="566">
+                        <img class="cabecera__logo" src="assets/img/identidad/logo-diario-norteno.svg" alt="El Diario Norteño. El periódico oficial de la liga" width="3926" height="702" fetchpriority="high">
+                    </picture>
+                </a>
+            </h1>
+            <p class="cabecera__eslogan" aria-hidden="true">EL PERIÓDICO OFICIAL DE LA LIGA</p>
 
         </div>
     </header>
 
 
-    <!-- MENU DE NAVEGACION -->
-    <nav class="menu" aria-label="Secciones">
-        <ul class="container">
-            <li><a href="index.html" aria-current="page">INICIO</a></li>
-            <li><a href="#actualidad">ACTUALIDAD</a></li>
-            <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
-        <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="clubes/osos.html">OSOS</a></li><li><a href="clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
-        <li><a href="MUSEO/index.html">MUSEO</a></li>
-        </ul>
+    <!-- MENU DE NAVEGACION: fijo arriba; al dejar atrás la mancheta muestra el logo compacto (js/cabecera.js) -->
+    <nav class="menu" aria-label="Secciones" data-menu>
+        <div class="container menu__barra">
+            <a class="menu__marca" href="index.html"><img src="assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
+            <ul class="menu__lista">
+                <li><a href="index.html" aria-current="page">INICIO</a></li>
+                <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
+                <li><a href="#actualidad">ACTUALIDAD</a></li>
+                <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="clubes/osos.html">OSOS</a></li><li><a href="clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
+                <li><a href="MUSEO/index.html">MUSEO</a></li>
+            </ul>
+        </div>
     </nav>
 
 
@@ -110,6 +130,7 @@
             </ul>
         </div>
     </section>
+    <script defer src="js/cabecera.js"></script>
 <!-- CABECERA:fin -->
 
     <!-- CONTENIDO PRINCIPAL -->
@@ -298,6 +319,7 @@
                     </article>
 
                 </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=orden-del-dia">Ver más<span class="visually-hidden"> noticias de En el orden del día</span>…</a></p>
 
             </div>
         </section>
@@ -311,11 +333,12 @@
 
                 <h2>ACTUALIDAD</h2>
 
-                <div class="actualidad__filas">
+                <div class="actualidad__lista">
 
-                    <article class="fila">
-                        <h3>BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h3>
-                        <div class="fila__texto">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp" alt="El Bichito, presidente de KING B'CHITTO" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">BOMBAZO EN EL MERCADO: EL BICHITO FICHA A PEDRI</h3>
                             <p class="entradilla">Adrián Presa, presidente de KING B'CHITTO, protagoniza uno de los movimientos más destacados del mercado con la incorporación de Pedri.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -324,14 +347,12 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp"
-                            alt="El Bichito, presidente de KING B'CHITTO"
-                            width="864" height="1152" loading="lazy">
                     </article>
 
-                    <article class="fila">
-                        <h3>LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h3>
-                        <div class="fila__texto">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-pelas-horizonte.webp" alt="El Pelas, presidente de LOSRIZOSDEMICABESA" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">LOSRIZOSDEMICABESA RESUCITA: EL PELAS VUELVE A CREER</h3>
                             <p class="entradilla">Pablo Angulo está protagonizando una de las grandes remontadas de la temporada.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -340,14 +361,12 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="assets/img/noticias/2026-11-29-pelas-horizonte.webp"
-                            alt="El Pelas, presidente de LOSRIZOSDEMICABESA"
-                            width="864" height="1152" loading="lazy">
                     </article>
 
-                    <article class="fila">
-                        <h3>SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h3>
-                        <div class="fila__texto">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-sevi-desesperado.webp" alt="Sevi, presidente de SEVI BLINDERS" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">SEVI BLINDERS NO LEVANTA CABEZA: CRISIS EN EL NOVENO PUESTO</h3>
                             <p class="entradilla">Sergio Calvo no atraviesa su mejor momento.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -356,14 +375,12 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="assets/img/noticias/2026-11-29-sevi-desesperado.webp"
-                            alt="Sevi, presidente de SEVI BLINDERS"
-                            width="864" height="1152" loading="lazy">
                     </article>
 
-                    <article class="fila">
-                        <h3>FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h3>
-                        <div class="fila__texto">
+                    <article class="noticia-lista">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-11-29-ferro-cuerda.webp" alt="Ferro, presidente de FLORENTINO DIVERSIÓN" width="864" height="1152" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">FLORENTINO DIVERSIÓN, EN CAÍDA LIBRE: FERRO CIERRA LA TABLA</h3>
                             <p class="entradilla">La temporada se complica para Borja Velasco.</p>
                             <details class="completa">
                                 <summary>LEER NOTICIA COMPLETA</summary>
@@ -372,12 +389,10 @@
                                 </div>
                             </details>
                         </div>
-                        <img src="assets/img/noticias/2026-11-29-ferro-cuerda.webp"
-                            alt="Ferro, presidente de FLORENTINO DIVERSIÓN"
-                            width="864" height="1152" loading="lazy">
                     </article>
 
                 </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=actualidad">Ver más<span class="visually-hidden"> noticias de Actualidad</span>…</a></p>
 
             </div>
         </section>
@@ -401,11 +416,12 @@
     </main>
 
 
+<!-- PIE:inicio -->
     <!-- PIE DE PAGINA -->
     <footer class="pie">
         <div class="container pie__rejilla">
 
-            <h2>EL DIARIO NORTEÑO</h2>
+            <h2 class="pie__marca"><img src="assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño" width="3836" height="566" loading="lazy" decoding="async"></h2>
 
             <div class="pie__texto">
                 <p>El periódico oficial de la liga.</p>
@@ -415,6 +431,7 @@
 
         </div>
     </footer>
+<!-- PIE:fin -->
 
 
 </body>
