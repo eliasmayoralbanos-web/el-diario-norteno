@@ -487,7 +487,7 @@ async function paginaHemeroteca() {
       piezas.push(await noticiaLista(n, { base: 20, p: '../', h: 'h4', meta, atributos }));
     }
     bloques.push(`                <section class="hemeroteca__dia" aria-labelledby="dia-${d.fecha}">
-                    <h3 class="hemeroteca__fecha" id="dia-${d.fecha}"><time datetime="${d.fecha}">${esc(fechaLarga(d.fecha))}</time></h3>
+                    <h3 class="hemeroteca__fecha" id="dia-${d.fecha}">${d.fecha === "2026-11-29" ? "Edición Nº 1 — " : ""}<time datetime="${d.fecha}">${esc(fechaLarga(d.fecha))}</time></h3>
 ${piezas.join('\n\n')}
                 </section>`);
   }
