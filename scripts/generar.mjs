@@ -585,15 +585,7 @@ function indiceBusqueda() {
     personas: n.personas || [],
     url: `hemeroteca/index.html#${n.id}`,
   }));
-  const deFuera = (reales.items || []).map((r) => ({
-    origen: 'Fútbol real',
-    titulo: r.titulo,
-    medio: r.medio,
-    fecha: r.fecha,
-    tipo: r.tipo,
-    url: r.url,
-  }));
-  return [...nortenas, ...deFuera];
+  return nortenas;
 }
 
 // ---------- banner de noticias reales (data/noticias-reales.json) ----------

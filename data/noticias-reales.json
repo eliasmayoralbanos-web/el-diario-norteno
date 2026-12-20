@@ -1,12 +1,54 @@
 {
-  "actualizado": "2026-12-13T19:00:00+01:00",
+  "actualizado": "2026-12-20",
   "items": [
-    { "titulo": "El Getafe pierde a Mangala por una lesión muscular y no da plazo de vuelta", "medio": "FútbolFantasy", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://www.futbolfantasy.com/laliga/noticias/157302-el-getafe-confirma-la-baja-de-mangala-por-una-lesion-muscular" },
-    { "titulo": "Aspas no jugará hasta enero por una rotura fibrilar", "medio": "Metropolitano.gal", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" },
-    { "titulo": "Cáceres tampoco llega al Celta–Atlético del 20 de diciembre", "medio": "Metropolitano.gal", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" },
-    { "titulo": "Álvaro Núñez, operado de apendicitis: un mes de baja", "medio": "Metropolitano.gal", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" },
-    { "titulo": "Miguel Román recibe el alta tras once semanas y vuelve a una convocatoria del Celta", "medio": "Metropolitano.gal", "fecha": "2026-12-13", "tipo": "convocatoria", "url": "https://metropolitano.gal/celta-de-vigo/convocatoria-ante-espanyol-24-jugadores-dos-regresos-tres-bajas-por-lesion/" },
-    { "titulo": "Baena, con una lesión muscular en el muslo izquierdo: volverá según evolucione", "medio": "Atlético de Madrid", "fecha": "2026-12-11", "tipo": "lesion", "url": "https://www.atleticodemadrid.com/noticias/alex-baena-sufre-una-lesion-muscular-en-el-muslo-izquierdo" },
-    { "titulo": "Lamine Yamal, fuera de 15 a 20 días por una lesión en el bíceps femoral", "medio": "Récord", "fecha": "2026-12-03", "tipo": "lesion", "url": "https://www.record.com.mx/historia/se-acaba-el-2026-para-la-joya-blaugrana-los-partidos-clave-que-se-perdera-lamine-yamal-con-el-barcelona-2026120315133961400" }
+    {
+      "titulo": "Pedri recibe el alta médica y vuelve a la convocatoria del Barça",
+      "medio": "FútbolFantasy",
+      "fecha": "2026-12-19",
+      "tipo": "convocatoria",
+      "url": "https://www.futbolfantasy.com/laliga/noticias/158008-pedri-y-xavi-espart-reciben-el-alta-y-vuelven-a-la-lista-del-barca"
+    },
+    {
+      "titulo": "Lamine Yamal sigue de baja; Flick espera recuperarlo para el derbi",
+      "medio": "Jornada Perfecta",
+      "fecha": "2026-12-18",
+      "tipo": "lesion",
+      "url": "https://www.jornadaperfecta.com/blog/flick-previa-barcelona-real-sociedad-j17-26-27/"
+    },
+    {
+      "titulo": "Huijsen, descartado para la jornada 17",
+      "medio": "Jornada Perfecta",
+      "fecha": "2026-12-19",
+      "tipo": "lesion",
+      "url": "https://www.jornadaperfecta.com/blog/lesionados-j17-26-27/"
+    },
+    {
+      "titulo": "Álex Baena, baja confirmada en la jornada 17",
+      "medio": "Jornada Perfecta",
+      "fecha": "2026-12-19",
+      "tipo": "lesion",
+      "url": "https://www.jornadaperfecta.com/blog/lesionados-j17-26-27/"
+    },
+    {
+      "titulo": "Lejeune sufre una lesión muscular y se pierde la jornada 17",
+      "medio": "Jornada Perfecta",
+      "fecha": "2026-12-18",
+      "tipo": "lesion",
+      "url": "https://www.jornadaperfecta.com/blog/lejeune-lesion-muscular/"
+    },
+    {
+      "titulo": "Hugo Duro cumple su sanción ante el Espanyol",
+      "medio": "FútbolFantasy",
+      "fecha": "2026-12-19",
+      "tipo": "sancion",
+      "url": "https://www.futbolfantasy.com/laliga/noticias/158060-el-valencia-inicia-el-descanso-navideno-y-preve-volver-el-28-de-diciembre"
+    },
+    {
+      "titulo": "Boselli vuelve a estar disponible tras sanción",
+      "medio": "FútbolFantasy",
+      "fecha": "2026-12-18",
+      "tipo": "general",
+      "url": "https://www.futbolfantasy.com/laliga/noticias/157812-posibles-alineaciones-y-previa-fantasy-del-getafe-levante"
+    }
   ]
 }
