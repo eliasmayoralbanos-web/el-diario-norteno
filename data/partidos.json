@@ -215,14 +215,14 @@
           "local": "Real Madrid",
           "visitante": "CA Osasuna",
           "inicio": "2026-12-13T21:00:00+01:00",
-          "resultado": null,
+          "resultado": "5-0",
           "laliga": "temporada-2026-2027-laliga-ea-sports-real-madrid-ca-osasuna-16"
         },
         {
           "local": "RCD Espanyol de Barcelona",
           "visitante": "Celta",
           "inicio": "2026-12-14T21:00:00+01:00",
-          "resultado": null,
+          "resultado": "1-1",
           "laliga": "temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-rc-celta-16"
         }
       ]
