@@ -46,6 +46,7 @@ const jornadas = leer('jornadas.json', []);
 const clubes = leer('clubes.json');
 const reales = leer('noticias-reales.json', { items: [] });
 const partidos = leer('partidos.json', { jornadas: [] });
+const resultadosFantasy = leer('resultados-fantasy.json', {});
 
 const porId = new Map(noticias.map((n) => [n.id, n]));
 const clubPorId = new Map(clubes.map((c) => [c.id, c]));
@@ -709,6 +710,22 @@ ${pie('sub')}
 `;
 }
 
+function tablaFantasy(n) {
+  const datos = resultadosFantasy[n];
+  if (!datos?.length) return '';
+  return `                <section class="jornada__fuera" aria-labelledby="titulo-fantasy">
+                    <h3 id="titulo-fantasy">RESULTADOS LIGA NORTEÑA</h3>
+                    <table class="tabla-clasificacion">
+                        <caption>Jornada ${n} · Biwenger</caption>
+                        <thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">PUNTOS</th></tr></thead>
+                        <tbody>
+${datos.map(e => `                            <tr><td>${datos.findIndex(x => x.puntos === e.puntos)+1}</td><th scope="row"><a href="../clubes/${escAttr(e.club)}.html">${esc(club(e.club, 'Resultados fantasy').nombre)}</a></th><td>${e.puntos}</td></tr>`).join('\n')}
+                        </tbody>
+                    </table>
+                    <p class="jornada__fuente">Fuente: captura de Biwenger facilitada por el usuario.</p>
+                </section>`;
+}
+
 function paginaJornada(j, i) {
   const ant = jornadasDatos[i - 1], sig = jornadasDatos[i + 1];
   const esProxima = j.numero === proximaNumero;
@@ -741,6 +758,7 @@ ${pasos}
                     <h2 id="titulo-jornada">JORNADA ${j.numero}</h2>
                     <p class="lead">${esc(rangoJornada(j))}. ${estadoJornada(j) === 'Jugada' ? 'Jornada terminada.' : estadoJornada(j) === 'En juego' ? `${jugados(j)} de ${j.partidos.length} partidos jugados.` : 'Por jugar.'}</p>
                 </div>
+${tablaFantasy(j.numero)}
                 <ul class="partidos" aria-label="Partidos de la jornada ${j.numero}">
 ${filas}
                 </ul>
