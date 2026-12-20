@@ -1,17 +1,57 @@
 {
-  "jornada": 14,
-  "actualizado": null,
+  "jornada": 16,
+  "actualizado": "2026-12-20",
   "fuente": "manual",
   "equipos": [
-    { "pos": 1, "club": "alvaro-camus", "puntos": 656 },
-    { "pos": 2, "club": "real-calvitos-fc", "puntos": 622 },
-    { "pos": 3, "club": "botafogo-fc", "puntos": 609 },
-    { "pos": 4, "club": "king-bchitto", "puntos": 585 },
-    { "pos": 5, "club": "osos", "puntos": 560 },
-    { "pos": 6, "club": "losrizosdemicabesa", "puntos": 536 },
-    { "pos": 7, "club": "rajadores-del-futbol", "puntos": 502 },
-    { "pos": 8, "club": "king-in-the-north", "puntos": 486 },
-    { "pos": 9, "club": "sevi-blinders", "puntos": 475 },
-    { "pos": 10, "club": "florentino-diversion", "puntos": 390 }
+    {
+      "pos": 1,
+      "club": "alvaro-camus",
+      "puntos": 819
+    },
+    {
+      "pos": 2,
+      "club": "botafogo-fc",
+      "puntos": 758
+    },
+    {
+      "pos": 3,
+      "club": "real-calvitos-fc",
+      "puntos": 737
+    },
+    {
+      "pos": 4,
+      "club": "osos",
+      "puntos": 715
+    },
+    {
+      "pos": 5,
+      "club": "king-bchitto",
+      "puntos": 703
+    },
+    {
+      "pos": 6,
+      "club": "losrizosdemicabesa",
+      "puntos": 683
+    },
+    {
+      "pos": 7,
+      "club": "rajadores-del-futbol",
+      "puntos": 615
+    },
+    {
+      "pos": 8,
+      "club": "king-in-the-north",
+      "puntos": 611
+    },
+    {
+      "pos": 9,
+      "club": "sevi-blinders",
+      "puntos": 601
+    },
+    {
+      "pos": 10,
+      "club": "florentino-diversion",
+      "puntos": 473
+    }
   ]
 }
