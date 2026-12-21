@@ -88,13 +88,25 @@ const NOMBRE_SECCION = { portada: 'Portada', 'ultima-hora': 'Última hora', 'ord
 // Sangra cada línea de un bloque (las plantillas se escriben sin sangría base)
 const sangrar = (txt, n) => txt.split('\n').map((l) => (l ? ' '.repeat(n) + l : l)).join('\n');
 
-function completa(cuerpo, base) {
-  if (!cuerpo || !cuerpo.length) return '';
+// Texto completo plegado: párrafos de «cuerpo» y, si la noticia es una entrevista, sus preguntas y respuestas
+// («entrevista»: [{ "p": "pregunta", "r": "respuesta" }]). Una respuesta vacía o [PENDIENTE] detiene la generación.
+function completa(n, base) {
+  const cuerpo = n.cuerpo || [];
+  const entrevista = n.entrevista || [];
+  if (!cuerpo.length && !entrevista.length) return '';
+  for (const { p, r } of entrevista) {
+    if (!p || !r || /PENDIENTE/i.test(r)) throw new Error(`${n.id}: la entrevista tiene una pregunta sin respuesta («${(p || '?').slice(0, 50)}…»)`);
+  }
+  const dialogo = entrevista.length
+    ? `\n        <dl class="entrevista">
+${entrevista.map(({ p, r }) => `            <dt>${esc(p)}</dt>\n            <dd>${esc(r)}</dd>`).join('\n')}
+        </dl>`
+    : '';
   return sangrar(
     `<details class="completa">
     <summary>LEER NOTICIA COMPLETA</summary>
     <div class="completa__texto">
-${cuerpo.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
+${cuerpo.map((p) => `        <p>${esc(p)}</p>`).join('\n')}${dialogo}
     </div>
 </details>`,
     base
@@ -302,7 +314,7 @@ async function seccionPortada() {
 
                 <div class="portada__texto">
                     <p class="lead">${esc(n.entradilla)}</p>
-${completa(n.cuerpo, 20)}
+${completa(n, 20)}
                 </div>
 
             </div>
@@ -405,7 +417,7 @@ async function seccionOrdenDelDia() {
                         >
                         <h3>${esc(n.titular)}</h3>
                         <p class="entradilla">${esc(n.entradilla)}</p>
-${completa(n.cuerpo, 24)}
+${completa(n, 24)}
                     </article>`);
   }
   return `        <!-- NOTICIAS SECUNDARIAS -->
@@ -441,7 +453,7 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
     <div class="noticia-lista__texto">
         <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${meta ? `\n        ${meta}` : ''}
         <p class="entradilla">${esc(n.entradilla)}</p>
-${completa(n.cuerpo, 8)}
+${completa(n, 8)}
     </div>
 </article>`,
     base
@@ -469,7 +481,14 @@ ${verMas('actualidad', 'Actualidad', '')}
 }
 
 // ---------- hemeroteca ----------
-const ordenHemeroteca = [...noticias].sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.importancia - b.importancia));
+// Solo entra lo retirado de portada: la edición vigente pasa aquí cuando la sustituye la siguiente
+const vigentes = new Set([edicion.portada, edicion.ultima_hora, ...(edicion.orden_del_dia || []), ...(edicion.actualidad || [])].filter(Boolean));
+const archivadas = noticias.filter((n) => !vigentes.has(n.id));
+// Edición en la que se publicó cada noticia (la primera que la incluye)
+const edicionDe = new Map();
+for (const e of [...ediciones].sort((a, b) => a.numero - b.numero))
+  for (const id of [e.portada, e.ultima_hora, ...(e.orden_del_dia || []), ...(e.actualidad || [])]) if (id && !edicionDe.has(id)) edicionDe.set(id, e.numero);
+const ordenHemeroteca = [...archivadas].sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.importancia - b.importancia));
 
 async function paginaHemeroteca() {
   // Días, del más reciente al más antiguo; dentro de cada día, por importancia
@@ -481,17 +500,19 @@ async function paginaHemeroteca() {
   const bloques = [];
   for (const d of dias) {
     const piezas = [];
+    const numeros = [...new Set(d.noticias.map((n) => edicionDe.get(n.id)).filter(Boolean))];
+    const rotulo = numeros.length === 1 ? `Edición Nº ${numeros[0]} — ` : '';
     for (const n of d.noticias) {
       const meta = `<p class="noticia-lista__meta"><span>${esc(NOMBRE_SECCION[n.seccion] || n.seccion)}</span><span class="noticia-lista__origen">Liga Norteña</span></p>`;
       const atributos = ` id="${escAttr(n.id)}" data-seccion="${escAttr(n.seccion)}" data-clubes="${escAttr((n.clubes || []).join(' '))}"`;
       piezas.push(await noticiaLista(n, { base: 20, p: '../', h: 'h4', meta, atributos }));
     }
     bloques.push(`                <section class="hemeroteca__dia" aria-labelledby="dia-${d.fecha}">
-                    <h3 class="hemeroteca__fecha" id="dia-${d.fecha}">${d.fecha === "2026-11-29" ? "Edición Nº 1 — " : ""}<time datetime="${d.fecha}">${esc(fechaLarga(d.fecha))}</time></h3>
+                    <h3 class="hemeroteca__fecha" id="dia-${d.fecha}">${rotulo}<time datetime="${d.fecha}">${esc(fechaLarga(d.fecha))}</time></h3>
 ${piezas.join('\n\n')}
                 </section>`);
   }
-  const seccionesUsadas = [...new Set(noticias.map((n) => n.seccion))];
+  const seccionesUsadas = [...new Set(archivadas.map((n) => n.seccion))];
   const opcionesSeccion = seccionesUsadas.map((s) => `<option value="${escAttr(s)}">${esc(NOMBRE_SECCION[s] || s)}</option>`).join('');
   const opcionesClub = clubes.map((c) => `<option value="${escAttr(c.id)}">${esc(c.nombre)}</option>`).join('');
   return `<!DOCTYPE html>
@@ -531,7 +552,7 @@ ${cabecera('sub')}
 
                 <div class="hemeroteca__cabeza">
                     <h2 id="titulo-hemeroteca">HEMEROTECA</h2>
-                    <p class="lead">Todo lo publicado en El Diario Norteño, de lo más reciente a lo más antiguo.</p>
+                    <p class="lead">Las ediciones anteriores de El Diario Norteño, de lo más reciente a lo más antiguo.</p>
                 </div>
 
                 <form class="hemeroteca__filtros" role="search" data-filtros hidden>
@@ -548,7 +569,7 @@ ${cabecera('sub')}
                         <select id="filtro-club" name="club"><option value="">Todos</option>${opcionesClub}</select>
                     </div>
                 </form>
-                <p class="hemeroteca__resumen" data-resumen aria-live="polite">${noticias.length} noticias publicadas.</p>
+                <p class="hemeroteca__resumen" data-resumen aria-live="polite">${archivadas.length} noticias publicadas.</p>
 
                 <div class="hemeroteca__archivo" data-archivo data-indice="../data/indice-busqueda.json?v=${versionIndice}">
 ${bloques.join('\n\n')}
@@ -579,7 +600,7 @@ function indiceBusqueda() {
     origen: 'Liga Norteña',
     titulo: n.titular,
     entradilla: n.entradilla,
-    texto: (n.cuerpo || []).join(' '),
+    texto: [...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, r])].join(' '),
     fecha: n.fecha,
     seccion: n.seccion,
     clubes: n.clubes || [],

@@ -109,6 +109,11 @@ details.completa[open] > summary { background: var(--color-ink); color: var(--co
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
+/* Entrevista: pregunta en negrita de titular y respuesta en texto corrido */
+.entrevista { display: grid; gap: var(--space-xs); margin: 0; }
+.entrevista dt { font: var(--display-weight) var(--text-md)/1.25 var(--font-display); }
+.entrevista dd { margin: 0 0 var(--space-md); }
+
 .entradilla { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 
 img { border-radius: var(--radius-card); }
