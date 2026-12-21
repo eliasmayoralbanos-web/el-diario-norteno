@@ -6,6 +6,7 @@
       "medio": "FútbolFantasy",
       "fecha": "2026-12-19",
       "tipo": "convocatoria",
+      "equipo": "FC Barcelona",
       "url": "https://www.futbolfantasy.com/laliga/noticias/158008-pedri-y-xavi-espart-reciben-el-alta-y-vuelven-a-la-lista-del-barca"
     },
     {
@@ -13,6 +14,7 @@
       "medio": "Jornada Perfecta",
       "fecha": "2026-12-18",
       "tipo": "lesion",
+      "equipo": "FC Barcelona",
       "url": "https://www.jornadaperfecta.com/blog/flick-previa-barcelona-real-sociedad-j17-26-27/"
     },
     {
@@ -20,6 +22,7 @@
       "medio": "Jornada Perfecta",
       "fecha": "2026-12-19",
       "tipo": "lesion",
+      "equipo": "Real Madrid",
       "url": "https://www.jornadaperfecta.com/blog/lesionados-j17-26-27/"
     },
     {
@@ -27,6 +30,7 @@
       "medio": "Jornada Perfecta",
       "fecha": "2026-12-19",
       "tipo": "lesion",
+      "equipo": "Atlético de Madrid",
       "url": "https://www.jornadaperfecta.com/blog/lesionados-j17-26-27/"
     },
     {
@@ -34,6 +38,7 @@
       "medio": "Jornada Perfecta",
       "fecha": "2026-12-18",
       "tipo": "lesion",
+      "equipo": "Rayo Vallecano",
       "url": "https://www.jornadaperfecta.com/blog/lejeune-lesion-muscular/"
     },
     {
@@ -41,6 +46,7 @@
       "medio": "FútbolFantasy",
       "fecha": "2026-12-19",
       "tipo": "sancion",
+      "equipo": "Valencia CF",
       "url": "https://www.futbolfantasy.com/laliga/noticias/158060-el-valencia-inicia-el-descanso-navideno-y-preve-volver-el-28-de-diciembre"
     },
     {
@@ -48,6 +54,7 @@
       "medio": "FútbolFantasy",
       "fecha": "2026-12-18",
       "tipo": "general",
+      "equipo": "Getafe CF",
       "url": "https://www.futbolfantasy.com/laliga/noticias/157812-posibles-alineaciones-y-previa-fantasy-del-getafe-levante"
     }
   ]
