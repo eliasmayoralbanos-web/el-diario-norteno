@@ -1148,3 +1148,101 @@ details.completa--entrevista[open] > summary { background: var(--color-ink); bor
   .cuenta-atras__item + .cuenta-atras__item { padding-left: var(--space-xl); }
   .cuenta-atras__partidos { grid-column: auto; justify-self: end; }
 }
+
+/* ======================================================================
+   Edición 2, ajustes del 21/12 (noche): entrevista completa, portada 33/66,
+   rótulos de sección con icono, menos aire entre secciones y enlaces en rojo
+   ====================================================================== */
+
+/* Menos aire entre secciones (antes 120/144 px en escritorio) */
+:root { --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 112px; }
+@media (max-width: 60rem) { :root { --section-gap-s: 48px; --section-gap: 56px; --section-gap-l: 80px; } }
+@media (max-width: 40rem) { :root { --section-gap-s: 40px; --section-gap: 48px; --section-gap-l: 64px; } }
+.cronicas { padding-block: var(--section-gap-s); }
+
+/* Rótulos de sección: más grandes, con icono en bloque rojo y filete grueso */
+h2.rotulo,
+.reales__cabeza h2.rotulo,
+.cronicas h2.rotulo {
+  display: flex; align-items: center; gap: var(--space-sm);
+  max-width: none; margin-bottom: var(--space-lg); padding-bottom: var(--space-xs);
+  border-bottom: 6px solid var(--color-ink);
+  font-size: clamp(2.25rem, 2.2vw + 1.4rem, 3.75rem); line-height: 1;
+}
+.rotulo__icono {
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.05em; height: 1.05em; border-radius: var(--radius-card);
+  background: var(--color-accent); color: var(--color-accent-ink);
+}
+.rotulo__icono svg { width: 62%; height: 62%; fill: currentColor; }
+.reales__cabeza h2.rotulo { margin-bottom: 0; }
+
+/* Enlaces: rojo de marca, no solo subrayado */
+main :where(p, li, dd, td, figcaption) a:not([class]),
+.completa__texto a:not([class]),
+.pie a:not([class]) { color: var(--color-accent-deep); font-weight: 600; text-decoration-color: currentColor; }
+main :where(p, li, dd, td) a:not([class]):hover { color: var(--color-accent); text-decoration-thickness: 2px; }
+.reales__enlace { color: var(--color-accent-deep); }
+.reales__enlace:hover { color: var(--color-accent); }
+.sumario__titular { color: var(--color-accent-deep); }
+.ver-mas a { color: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.ver-mas a:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-accent-ink); }
+details.completa:not(.completa--entrevista) > summary { border-color: var(--color-accent-deep); color: var(--color-accent-deep); }
+details.completa:not(.completa--entrevista) > summary:hover,
+details.completa:not(.completa--entrevista)[open] > summary { background: var(--color-accent-deep); color: var(--color-accent-ink); }
+/* El enlace de la noticia principal manda sobre el resto: botón relleno */
+.portada__texto details.completa > summary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-lg); min-height: 48px; }
+.portada__texto details.completa > summary:hover,
+.portada__texto details.completa[open] > summary { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+
+/* Entrevista completa: destacado, párrafos de respuesta seguidos, acotaciones y firma */
+.entrevista__destacado {
+  margin: 0; padding: var(--space-md) var(--space-lg);
+  border-left: 6px solid var(--color-accent); background: var(--color-paper-2);
+  font: var(--display-weight) var(--text-xl)/1.2 var(--font-display); text-wrap: balance;
+}
+.entrevista__destacado p { margin: 0; }
+.entrevista__par { gap: 0; }
+.entrevista__pregunta { margin-bottom: var(--space-xs); }
+.entrevista__respuesta, .entrevista__acotacion { margin-block: 0; padding-block: 0 var(--space-xs); }
+.entrevista__acotacion { margin-left: calc(2.2ch + var(--space-sm)); padding-left: var(--space-sm); border-left: var(--rule-bar) solid var(--color-ink); color: var(--color-muted); font-style: italic; }
+.entrevista__firma { display: grid; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); text-align: right; }
+.entrevista__firma strong { color: var(--color-ink); font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); }
+
+/* Portada en escritorio: 1/3 titular, entrada y resto de la edición; 2/3 la foto */
+.portada__fondo { display: none; }
+@media (min-width: 60.0625rem) {
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "titular foto" "texto foto" "sumario foto";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-xl); row-gap: var(--space-md);
+  }
+  .portada__titular .titular-principal { font-size: clamp(2.75rem, 3.6vw, 4.25rem); }
+  .portada__texto .lead { font-size: var(--text-lg); font-weight: 500; }
+  .portada__sumario { align-self: start; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 6px solid var(--color-ink); }
+  .portada__sumario .sumario__titulo { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; font-size: var(--text-md); color: var(--color-muted); }
+  .portada__sumario .sumario__enlace { grid-template-columns: 48px minmax(0, 1fr); padding-block: var(--space-xs); }
+  .portada__sumario .sumario__item--sin-foto .sumario__enlace { grid-template-columns: minmax(0, 1fr); }
+  .portada__sumario .sumario__foto { width: 48px; height: 48px; }
+  .portada__sumario .sumario__titular { font-size: var(--text-md); }
+  .portada__foto {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; place-items: center; justify-self: stretch; align-self: stretch;
+    width: 100%; height: calc(100svh - 56px - 2 * var(--space-md)); min-height: 520px; max-height: 980px;
+    border-radius: var(--radius-card); background: var(--color-ink);
+  }
+  .portada__foto img:not(.portada__fondo) { position: relative; width: auto; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; box-shadow: 0 0 48px rgba(0, 0, 0, .45); }
+  .portada__foto .portada__fondo {
+    display: block; position: absolute; inset: -40px; z-index: -1;
+    width: calc(100% + 80px); height: calc(100% + 80px); max-height: none; object-fit: cover;
+    filter: blur(28px) brightness(.55); transform: scale(1.05);
+  }
+}
+@media (min-width: 60.0625rem) and (prefers-reduced-transparency: reduce) { .portada__foto .portada__fondo { display: none; } }
+/* El rótulo ya lleva su filete: la rejilla arranca justo debajo, sin segunda línea ni hueco */
+h2.rotulo + .orden-dia__rejilla,
+h2.rotulo + .actualidad__lista { margin-top: 0; padding-top: 0; border-top: 0; }
+.ver-mas { margin-top: var(--space-lg); }
+.actualidad { padding-bottom: var(--section-gap-s); }
+.cronicas { padding-top: var(--space-xl); }
