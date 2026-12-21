@@ -55,6 +55,7 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 - **`destacado`** (opcional): frase del entrevistado que sale resaltada antes de las preguntas. Se copia literal, sin comillas.
 - **`firma`** (opcional): `{ "nombre", "cargo" }`, firma al pie de la entrevista.
 - **`seccion`: `ultima-hora`**: la noticia de `edicion.ultima_hora`. Con `imagen` o `cuerpo`, la sección ÚLTIMA HORA muestra foto, titular, entradilla y «LEER NOTICIA COMPLETA»; sin ellos, solo titular y entradilla.
+- **`actualizacion`** (opcional): `{ "fecha": "aaaa-mm-dd", "texto": ["párrafo"] }`. Novedad sobre una noticia ya publicada: sale bajo la entradilla con la etiqueta ACTUALIZACIÓN y su fecha, sin tocar el texto original. Vacía o con [PENDIENTE], `generar.mjs` se detiene.
 - **`banda`** (opcional, solo en la noticia de última hora): resumen de la banda ÚLTIMA HORA que sale bajo el menú de la portada, con el titular fijo y este texto en movimiento. Sin `banda`, no hay banda.
 - **ACTUALIDAD** lleva siempre al menos una noticia con `imagen`; si ninguna la tiene, `generar.mjs` se detiene.
 

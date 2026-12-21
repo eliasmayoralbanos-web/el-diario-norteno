@@ -48,6 +48,7 @@ La escala de espaciado (`--space-*`), la tipográfica (`--text-*`), las curvas y
 
 ## Components
 - **Banda ÚLTIMA HORA** (solo portada, bajo el menú y encima de los contadores; sale si la noticia de `ultima_hora` lleva `banda`): barra de tinta con filete rojo inferior. Rótulo «ÚLTIMA HORA» en un bloque `--color-accent`, icono de alerta (SVG propio: círculo claro, triángulo rojo con exclamación) con halo rojo que late cada 1,6 s, titular fijo enlazado a `#ultima-hora` y resumen en desplazamiento continuo a unos 40 px/s (`js/banda.js`). Se para al pasar el ratón, con el foco y con el botón Pausar/Reanudar, que también para el icono. Con reduced motion: sin animación, resumen completo en varias líneas, sin copia ni botón. Sin JavaScript, sin botón. En móvil, dos filas.
+- **Actualización de noticia**: bloque bajo la entradilla con filete izquierdo `--color-accent` sobre `--color-paper-2`, icono de flecha circular y la etiqueta ACTUALIZACIÓN en display con su fecha.
 - **Botón «Abrir Biwenger»** (contadores, en todas las páginas que los llevan): control primario de contorno de tinta, 44 px de alto, icono de la app a 32 px a la izquierda. Enlace normal a `https://biwenger.as.com/`, sin pestaña nueva.
 
 ## Breakpoints
