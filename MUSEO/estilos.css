@@ -173,3 +173,19 @@
 .museo__selector{grid-template-columns:repeat(2,minmax(0,1fr))}
 .museo__selector label{overflow-wrap:anywhere}
 }
+
+/* ESTRELLAS DE LA TEMPORADA (data/clubes.json › estrella, inyectado por scripts/generar.mjs) */
+.museo__estrellas{background:var(--color-paper-2)}
+.estrellas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-md);margin:0;padding:0;list-style:none}
+.estrella{min-width:0}
+.estrella__enlace{display:grid;height:100%;background:var(--color-paper);border-top:4px solid var(--color-ink);color:var(--color-ink);text-decoration:none;transition:border-color var(--dur-short) var(--ease-out)}
+.estrella__enlace:hover{border-top-color:var(--color-accent)}
+.estrella__enlace:hover .estrella__jugador{text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px;text-underline-offset:.15em}
+.estrella__enlace:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.estrella__vineta{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.estrella__texto{display:grid;gap:var(--space-2xs);padding:var(--space-sm) var(--space-md) var(--space-md)}
+.estrella__jugador{font:var(--display-weight) var(--text-xl)/1.05 var(--font-display);text-transform:uppercase}
+.estrella__lema{color:var(--color-accent-deep);font-weight:500}
+.estrella__datos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2xs) var(--space-sm);margin-top:var(--space-2xs);padding-top:var(--space-xs);border-top:var(--rule-hair) solid var(--color-rule);font-size:var(--text-sm)}
+.estrella__puntos{font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--text-md)}
+.estrellas__fuente{margin-top:var(--space-md);color:var(--color-muted);font-size:var(--text-xs)}
