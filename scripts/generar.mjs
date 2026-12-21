@@ -90,23 +90,53 @@ const sangrar = (txt, n) => txt.split('\n').map((l) => (l ? ' '.repeat(n) + l : 
 
 // Texto completo plegado: párrafos de «cuerpo» y, si la noticia es una entrevista, sus preguntas y respuestas
 // («entrevista»: [{ "p": "pregunta", "r": "respuesta" }]). Una respuesta vacía o [PENDIENTE] detiene la generación.
-function completa(n, base) {
+// Con «respuestas»: "pendientes", una pregunta con "r": null se publica como enviada y sin respuesta
+// (nunca se inventa una respuesta). Cualquier otro hueco sigue deteniendo la generación.
+const ICONO_MICRO = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.92V21h-2v-2.08A7 7 0 0 1 5 12z"/></svg>';
+const esEntrevista = (n) => n.formato === 'entrevista' || Boolean(n.entrevista?.length);
+function completa(n, base, p = '') {
   const cuerpo = n.cuerpo || [];
   const entrevista = n.entrevista || [];
   if (!cuerpo.length && !entrevista.length) return '';
-  for (const { p, r } of entrevista) {
-    if (!p || !r || /PENDIENTE/i.test(r)) throw new Error(`${n.id}: la entrevista tiene una pregunta sin respuesta («${(p || '?').slice(0, 50)}…»)`);
+  for (const { p: q, r } of entrevista) {
+    const sinRespuestaPermitida = r === null && n.respuestas === 'pendientes';
+    if (!q || (!r && !sinRespuestaPermitida) || /PENDIENTE/i.test(r || ''))
+      throw new Error(`${n.id}: la entrevista tiene una pregunta sin respuesta («${(q || '?').slice(0, 50)}…»). Si se publica sin respuestas, la noticia necesita "respuestas": "pendientes" y "r": null`);
   }
-  const dialogo = entrevista.length
-    ? `\n        <dl class="entrevista">
-${entrevista.map(({ p, r }) => `            <dt>${esc(p)}</dt>\n            <dd>${esc(r)}</dd>`).join('\n')}
-        </dl>`
-    : '';
-  return sangrar(
-    `<details class="completa">
+  if (!esEntrevista(n)) {
+    return sangrar(
+      `<details class="completa">
     <summary>LEER NOTICIA COMPLETA</summary>
     <div class="completa__texto">
-${cuerpo.map((p) => `        <p>${esc(p)}</p>`).join('\n')}${dialogo}
+${cuerpo.map((x) => `        <p>${esc(x)}</p>`).join('\n')}
+    </div>
+</details>`,
+      base
+    );
+  }
+  const foto = n.imagen_entrevista
+    ? `\n        <figure class="entrevista__foto"><img src="${p}${escAttr(n.imagen_entrevista.src)}" alt="${escAttr(n.imagen_entrevista.alt)}" width="1200" height="800" loading="lazy" decoding="async"></figure>`
+    : '';
+  const sinResp = entrevista.filter((x) => !x.r).length;
+  const estado = sinResp
+    ? `\n        <p class="entrevista__estado">${sinResp === entrevista.length ? `${entrevista.length} preguntas enviadas. Ninguna respuesta al cierre de esta edición.` : `${entrevista.length - sinResp} de ${entrevista.length} preguntas respondidas al cierre de esta edición.`}</p>`
+    : '';
+  const qa = entrevista
+    .map(
+      ({ p: q, r }, i) => `            <li class="entrevista__par">
+                <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="visually-hidden">Pregunta ${i + 1}: </span>${esc(q)}</p>
+                ${r ? `<p class="entrevista__respuesta">${esc(r)}</p>` : '<p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>'}
+            </li>`
+    )
+    .join('\n');
+  return sangrar(
+    `<details class="completa completa--entrevista">
+    <summary>${ICONO_MICRO}<span>LEER LA ENTREVISTA</span></summary>
+    <div class="completa__texto entrevista">${foto}
+${cuerpo.map((x) => `        <p class="entrevista__intro">${esc(x)}</p>`).join('\n')}${estado}
+        <ol class="entrevista__lista">
+${qa}
+        </ol>
     </div>
 </details>`,
     base
@@ -118,6 +148,8 @@ ${cuerpo.map((p) => `        <p>${esc(p)}</p>`).join('\n')}${dialogo}
 // Una jornada se da por «en juego» durante EN_JUEGO_H horas desde su inicio (de viernes o sábado a lunes caben en 72 h);
 // pasado ese plazo, los contadores pasan a la siguiente jornada de data/jornadas.json. Mismo valor en js/cuenta-atras.js.
 const EN_JUEGO_H = 72;
+// Distintivo LIVE: js/cuenta-atras.js lo muestra u oculta según la jornada esté en juego en ese momento
+const LIVE = (numero, visible) => `<span class="live" data-live data-jornada="${numero}"${visible ? '' : ' hidden'}><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada ${numero} en juego</span></span>`;
 const HORA = 3600 * 1000;
 const isoMadrid = (ms) => {
   // ISO con el desfase de Madrid de ese instante (+01:00 en invierno, +02:00 en verano)
@@ -155,7 +187,7 @@ function cuentaAtras() {
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
                 <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>${j.numero}</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj${enJuego ? '' : ' hidden'}>${enJuego ? 'Jornada en juego' : ''}</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj${enJuego ? '' : ' hidden'}>${enJuego ? `${LIVE(j.numero, true)}<span data-reloj-texto>Jornada en juego</span>` : ''}</p>
                 <p class="cuenta-atras__fecha"><time datetime="${escAttr(j.inicio)}" data-fecha>${esc(fechaHoraJornada(j.inicio))}</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
@@ -226,8 +258,8 @@ function cabecera(nivel, actual = null) {
             <a class="menu__marca" href="${p}index.html"><img src="${p}${LOGO_COMPACTO.src}" alt="El Diario Norteño, portada" width="${LOGO_COMPACTO.ancho}" height="${LOGO_COMPACTO.alto}"></a>
             <ul class="menu__lista">
                 <li>${inicio}</li>
-                <li><a href="${ancla('clasificacion')}">CLASIFICACIÓN</a></li>
                 <li><a href="${ancla('actualidad')}">ACTUALIDAD</a></li>
+                <li><a href="${ancla('clasificacion')}">CLASIFICACIÓN</a></li>
                 <li>${jornadasMenu}</li>
                 <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones">${opciones}</ul></details></li>
                 <li>${museo}</li>
@@ -295,6 +327,23 @@ async function seccionPortada() {
   const n = noticia(edicion.portada, 'Portada');
   const src = edicion.imagen_portada || n.imagen.src;
   const { ancho, alto } = await medir(src);
+  // Sumario: el resto de la edición a un clic, con titulares más pequeños que el principal
+  const resto = [
+    ...(edicion.ultima_hora ? [{ n: noticia(edicion.ultima_hora, 'Última hora'), seccion: 'Última hora', ancla: 'ultima-hora' }] : []),
+    ...(edicion.orden_del_dia || []).map((id) => ({ n: noticia(id, 'En el orden del día'), seccion: 'En el orden del día' })),
+    ...(edicion.actualidad || []).map((id) => ({ n: noticia(id, 'Actualidad'), seccion: 'Actualidad' })),
+  ];
+  const sumario = resto
+    .map(({ n: x, seccion, ancla }) => {
+      const etiqueta = esEntrevista(x) ? 'Entrevista' : seccion;
+      const miniatura = x.imagen
+        ? `<img class="sumario__foto" src="${escAttr(x.imagen.src)}" alt="" width="64" height="64" loading="lazy" decoding="async"${x.imagen.encuadre ? ` style="object-position: ${escAttr(x.imagen.encuadre)}"` : ''}>`
+        : '';
+      return `                        <li class="sumario__item${miniatura ? '' : ' sumario__item--sin-foto'}">
+                            <a class="sumario__enlace" href="#${escAttr(ancla || x.id)}">${miniatura}<span class="sumario__texto"><span class="sumario__seccion">${esc(etiqueta)}</span><span class="sumario__titular">${esc(x.titular)}</span></span></a>
+                        </li>`;
+    })
+    .join('\n');
   return `        <!-- NOTICIA PRINCIPAL -->
         <section id="noticia-principal" class="portada" aria-labelledby="titulo-destacada">
             <div class="container portada__rejilla">
@@ -316,6 +365,13 @@ async function seccionPortada() {
                     <p class="lead">${esc(n.entradilla)}</p>
 ${completa(n, 20)}
                 </div>
+
+                <nav class="portada__sumario sumario" aria-labelledby="titulo-sumario">
+                    <h3 id="titulo-sumario" class="sumario__titulo">TAMBIÉN EN ESTA EDICIÓN</h3>
+                    <ul class="sumario__lista">
+${sumario}
+                    </ul>
+                </nav>
 
             </div>
         </section>`;
@@ -343,6 +399,10 @@ function seccionClasificacion() {
   const ultimo = equipos[equipos.length - 1];
   const lider = equipos[0];
   const clase = (e) => (e.pos === 1 ? ' class="es-lider"' : e === ultimo ? ' class="es-farolillo"' : e.pos === 3 ? ' class="cierra-podio"' : '');
+  // Clasificación en directo: "estado": "provisional", "nota" y los puntos de la jornada de cada club ("jornada_puntos")
+  const provisional = clasificacion.estado === 'provisional';
+  const conJornada = equipos.some((e) => Number.isInteger(e.jornada_puntos));
+  if (provisional && !clasificacion.nota) throw new Error('data/clasificacion.json: una clasificación provisional necesita "nota" (a falta de qué partidos)');
   const filas = equipos
     .map((e) => {
       const c = club(e.club, 'Clasificación');
@@ -350,7 +410,7 @@ function seccionClasificacion() {
       return `                            <tr${clase(e)}>
                                 <td>${e.pos}</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/${escAttr(e.club)}.html"><img src="${c.escudo}" alt="" width="34" height="34" loading="lazy" decoding="async"><span>${esc(c.nombre)}</span></a></th>
-                                <td class="tabla-clasificacion__dif">${dif}</td>
+                                <td class="tabla-clasificacion__dif">${dif}</td>${conJornada ? `\n                                <td class="tabla-clasificacion__jornada">${Number.isInteger(e.jornada_puntos) ? e.jornada_puntos : '–'}</td>` : ''}
                                 <td>${e.puntos}</td>
                             </tr>`;
     })
@@ -367,9 +427,9 @@ function seccionClasificacion() {
             <div class="container marcador__rejilla">
 
                 <div class="marcador__cabeza">
-                    <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
-                    <p class="marcador__jornada">JORNADA <strong>${clasificacion.jornada}</strong></p>
-                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada ${TEMPORADA_CORTA}</p>
+                    <h2 id="titulo-clasificacion">${provisional ? 'CLASIFICACIÓN EN DIRECTO' : 'CLASIFICACIÓN DE LA LIGA'}</h2>
+                    <p class="marcador__jornada">JORNADA <strong>${clasificacion.jornada}</strong>${provisional ? ` ${LIVE(clasificacion.jornada, true)}` : ''}</p>
+                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada ${TEMPORADA_CORTA}${provisional ? `. <strong class="marcador__provisional">Provisional: ${esc(clasificacion.nota)}</strong>` : ''}</p>
                     <nav class="marcador__enlaces" aria-label="Jornadas y archivo">
                         <ul>
 ${enlaces.map((a) => `                            <li>${a}</li>`).join('\n')}
@@ -379,12 +439,12 @@ ${enlaces.map((a) => `                            <li>${a}</li>`).join('\n')}
 
                 <div class="marcador__tabla">
                     <table class="tabla-clasificacion">
-                        <caption class="visually-hidden">Clasificación general de la Liga Norteña tras la jornada ${clasificacion.jornada}</caption>
+                        <caption class="visually-hidden">Clasificación general de la Liga Norteña ${provisional ? `durante la jornada ${clasificacion.jornada}, provisional` : `tras la jornada ${clasificacion.jornada}`}</caption>
                         <thead>
                             <tr>
                                 <th scope="col">POS.</th>
                                 <th scope="col">EQUIPO</th>
-                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
+                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>${conJornada ? `\n                                <th scope="col"><abbr title="Puntos en la jornada ${clasificacion.jornada}">J${clasificacion.jornada}</abbr></th>` : ''}
                                 <th scope="col">PUNTOS</th>
                             </tr>
                         </thead>
@@ -404,18 +464,45 @@ ${filas}
         </section>`;
 }
 
+// Cinta de la jornada: ocupa el sitio que tenía la clasificación (que pasa al final de la portada)
+function seccionCinta() {
+  const ahora = Date.now();
+  const j = jornadasOrdenadas.find((x) => Date.parse(x.inicio) + EN_JUEGO_H * HORA > ahora);
+  const enJuego = Boolean(j && Date.parse(j.inicio) <= ahora);
+  const actual = enJuego ? j.numero : clasificacion.jornada;
+  const sig = enJuego ? jornadasOrdenadas.find((x) => x.numero > j.numero)?.numero : j?.numero;
+  const pagina = (n) => (jornadasDatos.some((x) => x.numero === n) ? `jornadas/jornada-${n}.html` : 'jornadas/index.html');
+  const enlaces = [
+    `<a class="cinta__enlace" href="#clasificacion">${clasificacion.estado === 'provisional' ? 'Clasificación en directo' : 'Clasificación'}</a>`,
+    `<a class="cinta__enlace" href="${pagina(actual)}">Partidos jornada ${actual}</a>`,
+    ...(sig ? [`<a class="cinta__enlace" href="${pagina(sig)}">Próxima jornada ${sig}</a>`] : []),
+  ];
+  return `        <!-- CINTA DE LA JORNADA -->
+        <nav class="cinta" aria-label="Jornada ${actual}">
+            <div class="container cinta__barra">
+                <p class="cinta__jornada">JORNADA ${actual} ${LIVE(actual, enJuego)}</p>
+                <ul class="cinta__enlaces">
+${enlaces.map((a) => `                    <li>${a}</li>`).join('\n')}
+                </ul>
+            </div>
+        </nav>`;
+}
+
 async function seccionOrdenDelDia() {
   const piezas = [];
   for (const [i, id] of (edicion.orden_del_dia || []).entries()) {
     const n = noticia(id, 'En el orden del día');
     const { ancho, alto } = await medir(n.imagen.src);
-    piezas.push(`                    <article class="pieza${i === 0 ? ' pieza--lider' : ''}">
-                        <img
-                            src="${escAttr(n.imagen.src)}"
-                            alt="${escAttr(n.imagen.alt)}"
-                            width="${ancho}" height="${alto}" loading="lazy"${n.imagen.encuadre ? ` style="object-position: ${escAttr(n.imagen.encuadre)}"` : ''}
-                        >
-                        <h3>${esc(n.titular)}</h3>
+    const entrevistaPieza = esEntrevista(n);
+    piezas.push(`                    <article id="${escAttr(n.id)}" class="pieza${i === 0 ? ' pieza--lider' : ''}${entrevistaPieza ? ' pieza--entrevista' : ''}">
+                        <div class="pieza__foto">
+                            <img
+                                src="${escAttr(n.imagen.src)}"
+                                alt="${escAttr(n.imagen.alt)}"
+                                width="${ancho}" height="${alto}" loading="lazy"${n.imagen.encuadre ? ` style="object-position: ${escAttr(n.imagen.encuadre)}"` : ''}
+                            >${entrevistaPieza ? `\n                            <p class="sello-entrevista">${ICONO_MICRO}<span>ENTREVISTA</span></p>` : ''}
+                        </div>
+                        <h3>${esc(n.titular)}</h3>${n.subtitulo ? `\n                        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}
                         <p class="entradilla">${esc(n.entradilla)}</p>
 ${completa(n, 24)}
                     </article>`);
@@ -451,9 +538,9 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
   return sangrar(
     `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}${foto ? '' : ' noticia-lista--sin-foto'}"${atributos}>${foto}
     <div class="noticia-lista__texto">
-        <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${meta ? `\n        ${meta}` : ''}
+        <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${n.subtitulo ? `\n        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}${meta ? `\n        ${meta}` : ''}
         <p class="entradilla">${esc(n.entradilla)}</p>
-${completa(n, 8)}
+${completa(n, 8, p)}
     </div>
 </article>`,
     base
@@ -461,8 +548,11 @@ ${completa(n, 8)}
 }
 
 async function seccionActualidad() {
+  const lista = (edicion.actualidad || []).map((id) => noticia(id, 'Actualidad'));
+  // ACTUALIDAD lleva siempre al menos una foto (las noticias con foto generada la muestran)
+  if (lista.length && !lista.some((n) => n.imagen)) throw new Error('ACTUALIDAD: al menos una noticia de la edición tiene que llevar foto (imagen)');
   const filas = [];
-  for (const id of edicion.actualidad || []) filas.push(await noticiaLista(noticia(id, 'Actualidad'), { base: 20 }));
+  for (const n of lista) filas.push(await noticiaLista(n, { base: 20, atributos: ` id="${escAttr(n.id)}"` }));
   return `        <!-- ACTUALIDAD -->
         <section id="actualidad" class="actualidad">
             <div class="container">
@@ -754,18 +844,45 @@ ${datos.map(e => `                            <tr><td>${datos.findIndex(x => x.p
 function paginaJornada(j, i) {
   const ant = jornadasDatos[i - 1], sig = jornadasDatos[i + 1];
   const esProxima = j.numero === proximaNumero;
-  const filas = j.partidos
-    .map((x) => {
-      const marcador = x.resultado
-        ? `<span class="partido__marcador" aria-label="Resultado ${x.resultado.replace('-', ' a ')}">${x.resultado.replace('-', '–')}</span>`
-        : '<span class="partido__marcador partido__marcador--pendiente">por jugar</span>';
-      const ficha = x.resultado ? 'Ficha, alineaciones y crónica' : 'Ficha del partido';
-      return `                    <li class="partido${x.resultado ? ' partido--jugado' : ''}">
-                        <p class="partido__cuando">${x.inicio ? `<time datetime="${escAttr(x.inicio)}">${esc(cuandoPartido(x))}</time>` : `<time datetime="${x.dia}">${esc(cuandoPartido(x))}</time>`}</p>
-                        <p class="partido__equipos"><span class="partido__local">${esc(x.local)}</span>${marcador}<span class="partido__visitante">${esc(x.visitante)}</span></p>
-                        <p class="partido__enlace">${enlaceFuera({ url: LALIGA_PARTIDO + x.laliga, texto: ficha }, `<span class="visually-hidden">: ${esc(x.local)} contra ${esc(x.visitante)}, en LaLiga</span>`)}</p>
-                    </li>`;
-    })
+  // Partidos agrupados por día, como en una app de resultados: estado u hora, equipos con sus goles y enlace a la ficha
+  const ICONO_FUERA = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg>';
+  const hora = (x) => (x.inicio ? fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(x.inicio)) : 'Por confirmar');
+  const grupos = [];
+  for (const x of [...j.partidos].sort((m, n) => diaDe(m) - diaDe(n))) {
+    const clave = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' }).format(diaDe(x));
+    if (!grupos.length || grupos[grupos.length - 1].clave !== clave) grupos.push({ clave, dia: fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(diaDe(x)), partidos: [] });
+    grupos[grupos.length - 1].partidos.push(x);
+  }
+  const fila = (x) => {
+    const [gl, gv] = x.resultado ? x.resultado.split('-').map(Number) : [null, null];
+    const equipo = (nombre, goles, rival) => {
+      const clase = goles === null ? '' : goles > rival ? ' partido__equipo--gana' : goles < rival ? ' partido__equipo--pierde' : '';
+      return `<p class="partido__equipo${clase}"><span class="partido__nombre">${esc(nombre)}</span><span class="partido__goles">${goles === null ? '' : goles}</span></p>`;
+    };
+    const estado = x.resultado
+      ? '<span class="partido__chip partido__chip--final">Final</span>'
+      : `<time class="partido__hora" datetime="${escAttr(x.inicio || x.dia)}">${esc(hora(x))}</time>`;
+    const ficha = x.laliga
+      ? `<a class="partido__ficha" href="${escAttr(LALIGA_PARTIDO + x.laliga)}" target="_blank" rel="noopener"><span>${x.resultado ? 'Crónica' : 'Ficha'}</span>${ICONO_FUERA}<span class="visually-hidden">: ${esc(x.local)} contra ${esc(x.visitante)}, en LaLiga (se abre en otra pestaña)</span></a>`
+      : '';
+    return `                            <li class="partido${x.resultado ? ' partido--final' : ''}"${x.inicio && !x.resultado ? ` data-inicio="${escAttr(x.inicio)}"` : ''}>
+                                <p class="partido__estado" data-estado>${estado}</p>
+                                <div class="partido__equipos" aria-label="${escAttr(`${x.local} ${x.resultado ? gl + ', ' + x.visitante + ' ' + gv : 'contra ' + x.visitante}`)}">
+                                    ${equipo(x.local, gl, gv)}
+                                    ${equipo(x.visitante, gv, gl)}
+                                </div>
+                                ${ficha}
+                            </li>`;
+  };
+  const filas = grupos
+    .map(
+      (g) => `                    <section class="dia-partidos" aria-label="${escAttr(g.dia)}">
+                        <h3 class="dia-partidos__fecha">${esc(g.dia)}</h3>
+                        <ul class="partidos">
+${g.partidos.map(fila).join('\n')}
+                        </ul>
+                    </section>`
+    )
     .join('\n');
   const previa = estadoJornada(j) === 'Jugada' ? [EXTERNOS.jpPuntos] : esProxima ? [EXTERNOS.ffOnces, EXTERNOS.jpOnces, EXTERNOS.jpPuntos] : [EXTERNOS.jpPuntos];
   const fuera = [...previa, { url: laligaJornada(j.numero), texto: `Jornada ${j.numero} en LaLiga` }]
@@ -780,13 +897,14 @@ function paginaJornada(j, i) {
             <div class="container">
 ${pasos}
                 <div class="jornada__cabeza">
-                    <h2 id="titulo-jornada">JORNADA ${j.numero}</h2>
+                    <h2 id="titulo-jornada">JORNADA ${j.numero} ${LIVE(j.numero, estadoJornada(j) === 'En juego')}</h2>
                     <p class="lead">${esc(rangoJornada(j))}. ${estadoJornada(j) === 'Jugada' ? 'Jornada terminada.' : estadoJornada(j) === 'En juego' ? `${jugados(j)} de ${j.partidos.length} partidos jugados.` : 'Por jugar.'}</p>
                 </div>
 ${tablaFantasy(j.numero)}
-                <ul class="partidos" aria-label="Partidos de la jornada ${j.numero}">
+                <div class="partidos-jornada" aria-label="Partidos de la jornada ${j.numero}">
 ${filas}
-                </ul>
+                </div>
+                <script defer src="../js/jornada.js"></script>
                 <section class="jornada__fuera" aria-labelledby="titulo-fuera">
                     <h3 id="titulo-fuera">${esProxima ? 'PARA ALINEAR' : 'PARA REPASAR'}</h3>
                     <ul class="jornada__enlaces">
@@ -805,7 +923,7 @@ function paginaJornadasIndice() {
     .map((j) => {
       const proxima = j.numero === proximaNumero;
       return `                    <li class="jornadas__item${proxima ? ' jornadas__item--proxima' : ''}">
-                        <a href="jornada-${j.numero}.html"><span class="jornadas__numero">JORNADA ${j.numero}</span><span class="jornadas__fechas">${esc(rangoJornada(j))}</span><span class="jornadas__estado">${proxima ? 'Próxima' : estadoJornada(j)}</span></a>
+                        <a href="jornada-${j.numero}.html"><span class="jornadas__numero">JORNADA ${j.numero}</span><span class="jornadas__fechas">${esc(rangoJornada(j))}</span><span class="jornadas__estado">${proxima ? 'Próxima' : estadoJornada(j)}</span>${LIVE(j.numero, estadoJornada(j) === 'En juego')}</a>
                     </li>`;
     })
     .join('\n');
@@ -864,6 +982,7 @@ anotar(
     PORTADA: await seccionPortada(),
     'ULTIMA-HORA': seccionUltimaHora(),
     REALES: seccionReales(),
+    CINTA: seccionCinta(),
     CLASIFICACION: seccionClasificacion(),
     'ORDEN-DEL-DIA': await seccionOrdenDelDia(),
     ACTUALIDAD: await seccionActualidad(),

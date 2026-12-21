@@ -67,8 +67,8 @@
             <a class="menu__marca" href="index.html"><img src="assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
             <ul class="menu__lista">
                 <li><a href="index.html" aria-current="page">INICIO</a></li>
-                <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
                 <li><a href="#actualidad">ACTUALIDAD</a></li>
+                <li><a href="#clasificacion">CLASIFICACIÓN</a></li>
                 <li><a href="jornadas/index.html">JORNADAS</a></li>
                 <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="clubes/osos.html">OSOS</a></li><li><a href="clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
                 <li><a href="MUSEO/index.html">MUSEO</a></li>
@@ -82,7 +82,7 @@
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
                 <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Jornada en juego</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
                 <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
@@ -189,6 +189,27 @@
                     </details>
                 </div>
 
+                <nav class="portada__sumario sumario" aria-labelledby="titulo-sumario">
+                    <h3 id="titulo-sumario" class="sumario__titulo">TAMBIÉN EN ESTA EDICIÓN</h3>
+                    <ul class="sumario__lista">
+                        <li class="sumario__item sumario__item--sin-foto">
+                            <a class="sumario__enlace" href="#ultima-hora"><span class="sumario__texto"><span class="sumario__seccion">Última hora</span><span class="sumario__titular">EL PRÓXIMO CIERRE DE CLAUSULAZOS, EN PLENA RESACA DE AÑO NUEVO</span></span></a>
+                        </li>
+                        <li class="sumario__item">
+                            <a class="sumario__enlace" href="#2026-12-21-king-in-the-north-clausula-a-galarreta"><img class="sumario__foto" src="assets/img/noticias/2026-12-21-coque-galarreta.webp" alt="" width="64" height="64" loading="lazy" decoding="async" style="object-position: 50% 20%"><span class="sumario__texto"><span class="sumario__seccion">En el orden del día</span><span class="sumario__titular">EFECTO DOMINÓ: KING IN THE NORTH CLAUSULA A GALARRETA</span></span></a>
+                        </li>
+                        <li class="sumario__item">
+                            <a class="sumario__enlace" href="#2026-12-21-juan-en-el-divan"><img class="sumario__foto" src="assets/img/noticias/2026-12-21-juan-divan.webp" alt="" width="64" height="64" loading="lazy" decoding="async" style="object-position: 50% 45%"><span class="sumario__texto"><span class="sumario__seccion">Entrevista</span><span class="sumario__titular">JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA</span></span></a>
+                        </li>
+                        <li class="sumario__item">
+                            <a class="sumario__enlace" href="#2026-12-21-rajadores-impasible-y-calculador"><img class="sumario__foto" src="assets/img/noticias/2026-12-21-ferrin-hucha.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="sumario__texto"><span class="sumario__seccion">Actualidad</span><span class="sumario__titular">RAJADORES, IMPASIBLE Y CALCULADOR</span></span></a>
+                        </li>
+                        <li class="sumario__item sumario__item--sin-foto">
+                            <a class="sumario__enlace" href="#2026-12-21-flipao-asalta-la-segunda-plaza"><span class="sumario__texto"><span class="sumario__seccion">Actualidad</span><span class="sumario__titular">FLIPAO ASALTA LA SEGUNDA PLAZA Y ELI CAE AL TERCER ESCALÓN</span></span></a>
+                        </li>
+                    </ul>
+                </nav>
+
             </div>
         </section>
 <!-- PORTADA:fin -->
@@ -251,6 +272,185 @@
             </div>
         </section>
 <!-- REALES:fin -->
+
+
+<!-- CINTA:inicio -->
+        <!-- CINTA DE LA JORNADA -->
+        <nav class="cinta" aria-label="Jornada 17">
+            <div class="container cinta__barra">
+                <p class="cinta__jornada">JORNADA 17 <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
+                <ul class="cinta__enlaces">
+                    <li><a class="cinta__enlace" href="#clasificacion">Clasificación</a></li>
+                    <li><a class="cinta__enlace" href="jornadas/jornada-17.html">Partidos jornada 17</a></li>
+                    <li><a class="cinta__enlace" href="jornadas/jornada-18.html">Próxima jornada 18</a></li>
+                </ul>
+            </div>
+        </nav>
+<!-- CINTA:fin -->
+
+
+<!-- ORDEN-DEL-DIA:inicio -->
+        <!-- NOTICIAS SECUNDARIAS -->
+        <section id="noticias-secundarias" class="orden-dia">
+            <div class="container">
+
+                <h2>EN EL ORDEN DEL DÍA</h2>
+
+                <div class="orden-dia__rejilla">
+
+                    <article id="2026-12-21-king-in-the-north-clausula-a-galarreta" class="pieza pieza--lider">
+                        <div class="pieza__foto">
+                            <img
+                                src="assets/img/noticias/2026-12-21-coque-galarreta.webp"
+                                alt="Coque, presidente de KING IN THE NORTH, con traje y gafas, muestra una camiseta blanca con el nombre de Galarreta"
+                                width="256" height="350" loading="lazy" style="object-position: 50% 20%"
+                            >
+                        </div>
+                        <h3>EFECTO DOMINÓ: KING IN THE NORTH CLAUSULA A GALARRETA</h3>
+                        <p class="entradilla">Coque paga 5,2 millones a RAJADORES DEL FÚTBOL y se lleva a Ruiz de Galarreta tras el terremoto Raphinha.</p>
+                        <details class="completa">
+                            <summary>LEER NOTICIA COMPLETA</summary>
+                            <div class="completa__texto">
+                                <p>Cayó Raphinha y empezaron a caer las fichas. Con la liga todavía mirando hacia la pecera, KING IN THE NORTH ha pagado los 5,2 millones de la cláusula de Ruiz de Galarreta y se lo ha llevado de RAJADORES DEL FÚTBOL. No es el cheque más grande del mercado, pero sí uno de los mejor dirigidos.</p>
+                                <p>Porque la víctima no es un rival cualquiera: es el vecino de arriba. Tras la jornada 16, RAJADORES es séptimo con 615 puntos y KING IN THE NORTH, octavo con 611. Cuatro puntos de distancia y un centrocampista que cambia de acera. Coque no ha fichado solo a un jugador: ha fichado también el hueco que deja.</p>
+                                <p>En la liga ya nadie pregunta si habrá otro clausulazo, sino a quién le toca. El invierno ha llegado al norte y viene con chequera.</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <article id="2026-12-21-juan-en-el-divan" class="pieza pieza--entrevista">
+                        <div class="pieza__foto">
+                            <img
+                                src="assets/img/noticias/2026-12-21-juan-divan.webp"
+                                alt="Juan, presidente de OSOS, en batín granate en un sofá de cuero, con una cabeza de oso en la pared"
+                                width="256" height="358" loading="lazy" style="object-position: 50% 45%"
+                            >
+                            <p class="sello-entrevista"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.92V21h-2v-2.08A7 7 0 0 1 5 12z"/></svg><span>ENTREVISTA</span></p>
+                        </div>
+                        <h3>JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA</h3>
+                        <p class="subtitulo">Entrevista al presidente de OSOS tras el clausulazo de Raphinha</p>
+                        <p class="entradilla">El Diario Norteño envió diez preguntas al presidente de OSOS. Al cierre de esta edición, no ha contestado.</p>
+                        <details class="completa completa--entrevista">
+                            <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.92V21h-2v-2.08A7 7 0 0 1 5 12z"/></svg><span>LEER LA ENTREVISTA</span></summary>
+                            <div class="completa__texto entrevista">
+                                <figure class="entrevista__foto"><img src="assets/img/noticias/2026-12-21-juan-entrevista.webp" alt="Juan, presidente de OSOS, se lleva la mano a la frente ante el micrófono de El Diario Norteño, con el escudo de OSOS al fondo" width="1200" height="800" loading="lazy" decoding="async"></figure>
+                                <p class="entrevista__intro">Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Son algunas de las diez preguntas que esperan en la mesa de Juan Hervella, presidente, director general y propietario de OSOS.</p>
+                                <p class="entrevista__intro">El diván está reservado y la grabadora, encendida. Si el oso sale de la hibernación, sus respuestas se publicarán íntegras.</p>
+                                <p class="entrevista__estado">10 preguntas enviadas. Ninguna respuesta al cierre de esta edición.</p>
+                                <ol class="entrevista__lista">
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">01</span><span class="visually-hidden">Pregunta 1: </span>Señor Hervella, la marcha de Raphinha ha supuesto uno de los movimientos más sonados del mercado norteño. ¿Cómo recibió la noticia del clausulazo y qué sintió al perder a una de las grandes estrellas de Osos?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">02</span><span class="visually-hidden">Pregunta 2: </span>Más allá del impacto emocional, ¿qué supone deportivamente la pérdida de Raphinha para Osos? ¿Considera que el equipo tiene recursos suficientes para cubrir su ausencia?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">03</span><span class="visually-hidden">Pregunta 3: </span>Usted conoce mejor que nadie el funcionamiento de su institución. ¿Qué mensaje de tranquilidad trasladaría a los aficionados que temen que la salida de Raphinha debilite las aspiraciones del club?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">04</span><span class="visually-hidden">Pregunta 4: </span>Un clausulazo es una operación perfectamente legítima dentro del reglamento, pero no siempre resulta agradable entre competidores. ¿Considera que Los Rizos actuó con elegancia institucional o cree que existen ciertos códigos no escritos que deberían respetarse?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">05</span><span class="visually-hidden">Pregunta 5: </span>Algunos podrían interpretar que perder a una estrella mediante su cláusula evidencia una falta de previsión de la directiva. ¿Asume alguna responsabilidad personal por no haber blindado suficientemente a Raphinha?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">06</span><span class="visually-hidden">Pregunta 6: </span>Los Rizos no se ha llevado simplemente a un gran futbolista: ha reforzado su plantilla debilitando simultáneamente a un rival. ¿Cree que fue una oportunidad de mercado o una operación calculada específicamente para perjudicar a Osos?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">07</span><span class="visually-hidden">Pregunta 7: </span>Señor Hervella, ¿considera que Los Rizos ha demostrado una mayor ambición deportiva con esta operación, o simplemente una forma de competir que usted jamás estaría dispuesto a reproducir?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">08</span><span class="visually-hidden">Pregunta 8: </span>Si mañana tuviera la oportunidad de ejecutar un clausulazo sobre la principal estrella de Los Rizos, ¿lo haría sin dudarlo o considera que Osos debe mantenerse fiel a unos principios institucionales diferentes?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">09</span><span class="visually-hidden">Pregunta 9: </span>Después de lo ocurrido con Raphinha, ¿sigue considerando a Los Rizos un rival respetable con el que mantener relaciones cordiales, o este movimiento ha marcado un antes y un después entre ambas directivas?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                    <li class="entrevista__par">
+                                        <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">10</span><span class="visually-hidden">Pregunta 10: </span>Señor Hervella, permítame plantearle una reflexión incómoda. Si Los Rizos necesitaba incorporar precisamente a la gran estrella de Osos para fortalecer su proyecto, ¿no podría interpretarse que este clausulazo, lejos de demostrar la superioridad de su institución, constituye un reconocimiento implícito de que necesitan recurrir al talento construido por sus rivales para competir con ellos? Y, si comparte esa interpretación, ¿qué mensaje enviaría a una directiva que pretende exhibir como un triunfo propio lo que otros podrían considerar una confesión de inferioridad deportiva?</p>
+                                        <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+                    </article>
+
+                </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=orden-del-dia">Ver más<span class="visually-hidden"> noticias de En el orden del día</span>…</a></p>
+
+            </div>
+        </section>
+<!-- ORDEN-DEL-DIA:fin -->
+
+
+<!-- ACTUALIDAD:inicio -->
+        <!-- ACTUALIDAD -->
+        <section id="actualidad" class="actualidad">
+            <div class="container">
+
+                <h2>ACTUALIDAD</h2>
+
+                <div class="actualidad__lista">
+
+                    <article class="noticia-lista" id="2026-12-21-rajadores-impasible-y-calculador">
+                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-12-21-ferrin-hucha.webp" alt="Ferrin, presidente de RAJADORES DEL FÚTBOL, de brazos cruzados ante una hucha, fajos de billetes y una calculadora" width="256" height="350" loading="lazy" decoding="async">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">RAJADORES, IMPASIBLE Y CALCULADOR</h3>
+                            <p class="entradilla">Ferrin pierde a Galarreta y ni se inmuta. La liga se pregunta qué prepara.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>A otros presidentes un clausulazo les cuesta el sueño. A Ferrin le ha supuesto un ingreso. RAJADORES DEL FÚTBOL ha visto salir a Ruiz de Galarreta rumbo a KING IN THE NORTH, ha sumado 5,2 millones a la hucha y ha seguido a lo suyo, que desde hace mucho tiempo es ahorrar.</p>
+                                    <p>El club lleva tiempo guardando mientras los demás gastan, y esa calma empieza a poner nerviosa a la competencia. ¿Paciencia, estrategia o simple alergia al mercado? La clasificación no ayuda a resolver el misterio: séptimo con 615 puntos y solo cuatro de ventaja sobre el equipo que acaba de llevarse a su centrocampista.</p>
+                                    <p>Con la liga en plena fiebre de cláusulas, solo hay algo más inquietante que un presidente que gasta: uno que no gasta y sonríe.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="noticia-lista noticia-lista--sin-foto" id="2026-12-21-flipao-asalta-la-segunda-plaza">
+                        <div class="noticia-lista__texto">
+                            <h3 class="noticia-lista__titular">FLIPAO ASALTA LA SEGUNDA PLAZA Y ELI CAE AL TERCER ESCALÓN</h3>
+                            <p class="entradilla">BOTAFOGO FC adelanta a REAL CALVITOS F.C. mientras Kmus sigue mandando.</p>
+                            <details class="completa">
+                                <summary>LEER NOTICIA COMPLETA</summary>
+                                <div class="completa__texto">
+                                    <p>La jornada 16 ha movido el podio. BOTAFOGO FC ya es segundo con 758 puntos y deja a REAL CALVITOS F.C. tercero, con 737. A Eli se le juntó todo: sumó 24 puntos, la peor puntuación de la jornada, y su club ya figura en el MUSEO con siete clausulazos recibidos, récord de la liga.</p>
+                                    <p>Por delante, ALVARO CAMUS mira el paisaje: 819 puntos y 61 de ventaja. Por detrás, OSOS es cuarto a solo 22 puntos del podio, aunque ahora tendrá que intentarlo sin Raphinha.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                </div>
+                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=actualidad">Ver más<span class="visually-hidden"> noticias de Actualidad</span>…</a></p>
+
+            </div>
+        </section>
+<!-- ACTUALIDAD:fin -->
+
+
+        <!-- CRONICAS -->
+        <section id="cronicas" class="cronicas">
+            <div class="container cronicas__rejilla">
+
+                <h2>CRÓNICAS DE LA JORNADA</h2>
+
+                <p class="lead">
+                    Aquí publicaremos los resúmenes y análisis
+                    de las jornadas de Biwenger.
+                </p>
+
+            </div>
+        </section>
 
 
 <!-- CLASIFICACION:inicio -->
@@ -357,120 +557,6 @@
             </div>
         </section>
 <!-- CLASIFICACION:fin -->
-
-
-<!-- ORDEN-DEL-DIA:inicio -->
-        <!-- NOTICIAS SECUNDARIAS -->
-        <section id="noticias-secundarias" class="orden-dia">
-            <div class="container">
-
-                <h2>EN EL ORDEN DEL DÍA</h2>
-
-                <div class="orden-dia__rejilla">
-
-                    <article class="pieza pieza--lider">
-                        <img
-                            src="assets/img/noticias/2026-12-21-coque-galarreta.webp"
-                            alt="Coque, presidente de KING IN THE NORTH, con traje y gafas, muestra una camiseta blanca con el nombre de Galarreta"
-                            width="256" height="350" loading="lazy" style="object-position: 50% 20%"
-                        >
-                        <h3>EFECTO DOMINÓ: KING IN THE NORTH CLAUSULA A GALARRETA</h3>
-                        <p class="entradilla">Coque paga 5,2 millones a RAJADORES DEL FÚTBOL y se lleva a Ruiz de Galarreta tras el terremoto Raphinha.</p>
-                        <details class="completa">
-                            <summary>LEER NOTICIA COMPLETA</summary>
-                            <div class="completa__texto">
-                                <p>Cayó Raphinha y empezaron a caer las fichas. Con la liga todavía mirando hacia la pecera, KING IN THE NORTH ha pagado los 5,2 millones de la cláusula de Ruiz de Galarreta y se lo ha llevado de RAJADORES DEL FÚTBOL. No es el cheque más grande del mercado, pero sí uno de los mejor dirigidos.</p>
-                                <p>Porque la víctima no es un rival cualquiera: es el vecino de arriba. Tras la jornada 16, RAJADORES es séptimo con 615 puntos y KING IN THE NORTH, octavo con 611. Cuatro puntos de distancia y un centrocampista que cambia de acera. Coque no ha fichado solo a un jugador: ha fichado también el hueco que deja.</p>
-                                <p>En la liga ya nadie pregunta si habrá otro clausulazo, sino a quién le toca. El invierno ha llegado al norte y viene con chequera.</p>
-                            </div>
-                        </details>
-                    </article>
-
-                    <article class="pieza">
-                        <img
-                            src="assets/img/noticias/2026-12-21-juan-divan.webp"
-                            alt="Juan, presidente de OSOS, en batín granate en un sofá de cuero, con una cabeza de oso en la pared"
-                            width="256" height="358" loading="lazy" style="object-position: 50% 45%"
-                        >
-                        <h3>JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA</h3>
-                        <p class="entradilla">El Diario Norteño envió diez preguntas al presidente de OSOS. Al cierre de esta edición, no ha contestado.</p>
-                        <details class="completa">
-                            <summary>LEER NOTICIA COMPLETA</summary>
-                            <div class="completa__texto">
-                                <p>Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Son algunas de las diez preguntas que esperan en la mesa de Juan Hervella, presidente, director general y propietario de OSOS.</p>
-                                <p>El diván está reservado y la grabadora, encendida. Si el oso sale de la hibernación, sus respuestas se publicarán íntegras.</p>
-                            </div>
-                        </details>
-                    </article>
-
-                </div>
-                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=orden-del-dia">Ver más<span class="visually-hidden"> noticias de En el orden del día</span>…</a></p>
-
-            </div>
-        </section>
-<!-- ORDEN-DEL-DIA:fin -->
-
-
-<!-- ACTUALIDAD:inicio -->
-        <!-- ACTUALIDAD -->
-        <section id="actualidad" class="actualidad">
-            <div class="container">
-
-                <h2>ACTUALIDAD</h2>
-
-                <div class="actualidad__lista">
-
-                    <article class="noticia-lista">
-                        <img class="noticia-lista__foto" src="assets/img/noticias/2026-12-21-ferrin-hucha.webp" alt="Ferrin, presidente de RAJADORES DEL FÚTBOL, de brazos cruzados ante una hucha, fajos de billetes y una calculadora" width="256" height="350" loading="lazy" decoding="async">
-                        <div class="noticia-lista__texto">
-                            <h3 class="noticia-lista__titular">RAJADORES, IMPASIBLE Y CALCULADOR</h3>
-                            <p class="entradilla">Ferrin pierde a Galarreta y ni se inmuta. La liga se pregunta qué prepara.</p>
-                            <details class="completa">
-                                <summary>LEER NOTICIA COMPLETA</summary>
-                                <div class="completa__texto">
-                                    <p>A otros presidentes un clausulazo les cuesta el sueño. A Ferrin le ha supuesto un ingreso. RAJADORES DEL FÚTBOL ha visto salir a Ruiz de Galarreta rumbo a KING IN THE NORTH, ha sumado 5,2 millones a la hucha y ha seguido a lo suyo, que desde hace mucho tiempo es ahorrar.</p>
-                                    <p>El club lleva tiempo guardando mientras los demás gastan, y esa calma empieza a poner nerviosa a la competencia. ¿Paciencia, estrategia o simple alergia al mercado? La clasificación no ayuda a resolver el misterio: séptimo con 615 puntos y solo cuatro de ventaja sobre el equipo que acaba de llevarse a su centrocampista.</p>
-                                    <p>Con la liga en plena fiebre de cláusulas, solo hay algo más inquietante que un presidente que gasta: uno que no gasta y sonríe.</p>
-                                </div>
-                            </details>
-                        </div>
-                    </article>
-
-                    <article class="noticia-lista noticia-lista--sin-foto">
-                        <div class="noticia-lista__texto">
-                            <h3 class="noticia-lista__titular">FLIPAO ASALTA LA SEGUNDA PLAZA Y ELI CAE AL TERCER ESCALÓN</h3>
-                            <p class="entradilla">BOTAFOGO FC adelanta a REAL CALVITOS F.C. mientras Kmus sigue mandando.</p>
-                            <details class="completa">
-                                <summary>LEER NOTICIA COMPLETA</summary>
-                                <div class="completa__texto">
-                                    <p>La jornada 16 ha movido el podio. BOTAFOGO FC ya es segundo con 758 puntos y deja a REAL CALVITOS F.C. tercero, con 737. A Eli se le juntó todo: sumó 24 puntos, la peor puntuación de la jornada, y su club ya figura en el MUSEO con siete clausulazos recibidos, récord de la liga.</p>
-                                    <p>Por delante, ALVARO CAMUS mira el paisaje: 819 puntos y 61 de ventaja. Por detrás, OSOS es cuarto a solo 22 puntos del podio, aunque ahora tendrá que intentarlo sin Raphinha.</p>
-                                </div>
-                            </details>
-                        </div>
-                    </article>
-
-                </div>
-                <p class="ver-mas"><a href="hemeroteca/index.html?seccion=actualidad">Ver más<span class="visually-hidden"> noticias de Actualidad</span>…</a></p>
-
-            </div>
-        </section>
-<!-- ACTUALIDAD:fin -->
-
-
-        <!-- CRONICAS -->
-        <section id="cronicas" class="cronicas">
-            <div class="container cronicas__rejilla">
-
-                <h2>CRÓNICAS DE LA JORNADA</h2>
-
-                <p class="lead">
-                    Aquí publicaremos los resúmenes y análisis
-                    de las jornadas de Biwenger.
-                </p>
-
-            </div>
-        </section>
 
     </main>
 
