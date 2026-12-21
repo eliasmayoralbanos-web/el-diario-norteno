@@ -2,7 +2,8 @@
   {
     "numero": 17,
     "inicio": "2026-12-19T14:00:00+01:00",
-    "fuente": "laliga.com, comprobado el 13/12/2026"
+    "fuente": "laliga.com, comprobado el 13/12/2026",
+    "cerrada": true
   },
   {
     "numero": 18,

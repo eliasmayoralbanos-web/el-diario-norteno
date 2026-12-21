@@ -82,5 +82,47 @@
       "club": "real-calvitos-fc",
       "puntos": 24
     }
+  ],
+  "17": [
+    {
+      "club": "alvaro-camus",
+      "puntos": 67
+    },
+    {
+      "club": "rajadores-del-futbol",
+      "puntos": 67
+    },
+    {
+      "club": "sevi-blinders",
+      "puntos": 59
+    },
+    {
+      "club": "botafogo-fc",
+      "puntos": 57
+    },
+    {
+      "club": "losrizosdemicabesa",
+      "puntos": 55
+    },
+    {
+      "club": "real-calvitos-fc",
+      "puntos": 41
+    },
+    {
+      "club": "osos",
+      "puntos": 39
+    },
+    {
+      "club": "king-bchitto",
+      "puntos": 32
+    },
+    {
+      "club": "florentino-diversion",
+      "puntos": 29
+    },
+    {
+      "club": "king-in-the-north",
+      "puntos": 24
+    }
   ]
 }

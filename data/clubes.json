@@ -1,12 +1,142 @@
 [
-  { "id": "king-bchitto", "nombre": "KING B’CHITTO", "presidente": "El Bichito", "escudo": "assets/img/escudos/escudo_bichito.webp" },
-  { "id": "florentino-diversion", "nombre": "FLORENTINO DIVERSIÓN", "presidente": "Ferro", "escudo": "assets/img/escudos/escudo_borja.webp" },
-  { "id": "botafogo-fc", "nombre": "BOTAFOGO FC", "presidente": "Flipao", "escudo": "assets/img/escudos/escudo_botafogo.webp" },
-  { "id": "alvaro-camus", "nombre": "ALVARO CAMUS", "presidente": "Kmus", "escudo": "assets/img/escudos/escudo_camus.webp" },
-  { "id": "king-in-the-north", "nombre": "KING IN THE NORTH", "presidente": "Coque", "escudo": "assets/img/escudos/escudo_coque.webp" },
-  { "id": "real-calvitos-fc", "nombre": "REAL CALVITOS F.C.", "presidente": "Eli", "escudo": "assets/img/escudos/escudo_eli.webp" },
-  { "id": "rajadores-del-futbol", "nombre": "RAJADORES DEL FÚTBOL", "presidente": "Ferrin", "escudo": "assets/img/escudos/escudo_ferrin.webp" },
-  { "id": "osos", "nombre": "OSOS", "presidente": "Juanyi", "escudo": "assets/img/escudos/escudo_juan.webp" },
-  { "id": "losrizosdemicabesa", "nombre": "LOSRIZOSDEMICABESA", "presidente": "El Pelas", "escudo": "assets/img/escudos/escudo_pelas.webp" },
-  { "id": "sevi-blinders", "nombre": "SEVI BLINDERS", "presidente": "Sevi", "escudo": "assets/img/escudos/escudo_sevi.webp" }
+  {
+    "id": "king-bchitto",
+    "nombre": "KING B’CHITTO",
+    "presidente": "El Bichito",
+    "escudo": "assets/img/escudos/escudo_bichito.webp",
+    "estrella": {
+      "jugador": "Fermín",
+      "lema": "La Pantera Imparable",
+      "texto": "Caza en el centro del campo junto a Pedri.",
+      "puntos": 146,
+      "imagen": "assets/img/jugadores/king-bchitto.webp",
+      "alt": "Fermín con pantera negra"
+    }
+  },
+  {
+    "id": "florentino-diversion",
+    "nombre": "FLORENTINO DIVERSIÓN",
+    "presidente": "Ferro",
+    "escudo": "assets/img/escudos/escudo_borja.webp",
+    "estrella": {
+      "jugador": "Budimir",
+      "lema": "El Gorila del Área",
+      "texto": "Sostiene al equipo mientras su presidente no aparece.",
+      "puntos": 117,
+      "imagen": "assets/img/jugadores/florentino-diversion.webp",
+      "alt": "Budimir con gorila espalda plateada"
+    }
+  },
+  {
+    "id": "botafogo-fc",
+    "nombre": "BOTAFOGO FC",
+    "presidente": "Flipao",
+    "escudo": "assets/img/escudos/escudo_botafogo.webp",
+    "estrella": {
+      "jugador": "Lamine Yamal",
+      "lema": "El Águila del Regate",
+      "texto": "No salió en el once de la jornada 17, pero sigue volando por encima de Moleiro y De Frutos.",
+      "puntos": 177,
+      "imagen": "assets/img/jugadores/botafogo-fc.webp",
+      "alt": "Lamine Yamal con águila"
+    }
+  },
+  {
+    "id": "alvaro-camus",
+    "nombre": "ALVARO CAMUS",
+    "presidente": "Kmus",
+    "escudo": "assets/img/escudos/escudo_camus.webp",
+    "estrella": {
+      "jugador": "Íñigo Vicente",
+      "lema": "El Jabalí Furioso",
+      "texto": "Embiste en un once con Courtois, Barrios y Ángel Pérez.",
+      "puntos": 105,
+      "imagen": "assets/img/jugadores/alvaro-camus.webp",
+      "alt": "Íñigo Vicente con jabalí"
+    }
+  },
+  {
+    "id": "king-in-the-north",
+    "nombre": "KING IN THE NORTH",
+    "presidente": "Coque",
+    "escudo": "assets/img/escudos/escudo_coque.webp",
+    "estrella": {
+      "jugador": "Gerard Martín",
+      "lema": "El Lobo de Hielo",
+      "texto": "Lidera una defensa con Cubarsí y Pubill.",
+      "puntos": 90,
+      "imagen": "assets/img/jugadores/king-in-the-north.webp",
+      "alt": "Gerard Martín con lobo blanco"
+    }
+  },
+  {
+    "id": "real-calvitos-fc",
+    "nombre": "REAL CALVITOS F.C.",
+    "presidente": "Eli",
+    "escudo": "assets/img/escudos/escudo_eli.webp",
+    "estrella": {
+      "jugador": "Diomandé",
+      "lema": "El Rinoceronte Explosivo",
+      "texto": "Abre camino en un ataque que completan Óskarsson y Larrubia.",
+      "puntos": 110,
+      "imagen": "assets/img/jugadores/real-calvitos-fc.webp",
+      "alt": "Diomandé con rinoceronte"
+    }
+  },
+  {
+    "id": "rajadores-del-futbol",
+    "nombre": "RAJADORES DEL FÚTBOL",
+    "presidente": "Ferrin",
+    "escudo": "assets/img/escudos/escudo_ferrin.webp",
+    "estrella": {
+      "jugador": "Arda Güler",
+      "lema": "El Gallo de Oro",
+      "texto": "Recién llegado por clausulazo, canta por delante de Mikautadze.",
+      "puntos": 157,
+      "imagen": "assets/img/jugadores/rajadores-del-futbol-guler.webp",
+      "alt": "Arda Güler con gallo"
+    }
+  },
+  {
+    "id": "osos",
+    "nombre": "OSOS",
+    "presidente": "Juanyi",
+    "escudo": "assets/img/escudos/escudo_juan.webp",
+    "estrella": {
+      "jugador": "Kang-in Lee",
+      "lema": "El Oso de Seda",
+      "texto": "Hereda la guarida tras la marcha de Raphinha, con Kike Salas guardando la puerta.",
+      "puntos": 97,
+      "imagen": "assets/img/jugadores/osos-kang-in-lee.webp",
+      "alt": "Kang-in Lee con oso"
+    }
+  },
+  {
+    "id": "losrizosdemicabesa",
+    "nombre": "LOSRIZOSDEMICABESA",
+    "presidente": "El Pelas",
+    "escudo": "assets/img/escudos/escudo_pelas.webp",
+    "estrella": {
+      "jugador": "Raphinha",
+      "lema": "El Pulpo Insaciable",
+      "texto": "Costó más de 50 millones y ya es el tentáculo principal de la pecera.",
+      "puntos": 224,
+      "imagen": "assets/img/jugadores/losrizosdemicabesa-raphinha.webp",
+      "alt": "Raphinha con pulpo gigante"
+    }
+  },
+  {
+    "id": "sevi-blinders",
+    "nombre": "SEVI BLINDERS",
+    "presidente": "Sevi",
+    "escudo": "assets/img/escudos/escudo_sevi.webp",
+    "estrella": {
+      "jugador": "Camello",
+      "lema": "El León Indomable",
+      "texto": "Ruge en la delantera junto a Gordon.",
+      "puntos": 113,
+      "imagen": "assets/img/jugadores/sevi-blinders.webp",
+      "alt": "Camello con león"
+    }
+  }
 ]
