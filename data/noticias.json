@@ -283,7 +283,7 @@
     "seccion": "orden-del-dia",
     "importancia": 2,
     "titular": "JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA",
-    "subtitulo": "",
+    "subtitulo": "Entrevista al presidente de OSOS tras el clausulazo de Raphinha",
     "entradilla": "El Diario Norteño envió diez preguntas al presidente de OSOS. Al cierre de esta edición, no ha contestado.",
     "cuerpo": [
       "Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Son algunas de las diez preguntas que esperan en la mesa de Juan Hervella, presidente, director general y propietario de OSOS.",
@@ -304,7 +304,56 @@
       "alt": "Juan, presidente de OSOS, en batín granate en un sofá de cuero, con una cabeza de oso en la pared"
     },
     "tipo": "satira",
-    "jornada": 16
+    "jornada": 16,
+    "formato": "entrevista",
+    "respuestas": "pendientes",
+    "entrevista": [
+      {
+        "p": "Señor Hervella, la marcha de Raphinha ha supuesto uno de los movimientos más sonados del mercado norteño. ¿Cómo recibió la noticia del clausulazo y qué sintió al perder a una de las grandes estrellas de Osos?",
+        "r": null
+      },
+      {
+        "p": "Más allá del impacto emocional, ¿qué supone deportivamente la pérdida de Raphinha para Osos? ¿Considera que el equipo tiene recursos suficientes para cubrir su ausencia?",
+        "r": null
+      },
+      {
+        "p": "Usted conoce mejor que nadie el funcionamiento de su institución. ¿Qué mensaje de tranquilidad trasladaría a los aficionados que temen que la salida de Raphinha debilite las aspiraciones del club?",
+        "r": null
+      },
+      {
+        "p": "Un clausulazo es una operación perfectamente legítima dentro del reglamento, pero no siempre resulta agradable entre competidores. ¿Considera que Los Rizos actuó con elegancia institucional o cree que existen ciertos códigos no escritos que deberían respetarse?",
+        "r": null
+      },
+      {
+        "p": "Algunos podrían interpretar que perder a una estrella mediante su cláusula evidencia una falta de previsión de la directiva. ¿Asume alguna responsabilidad personal por no haber blindado suficientemente a Raphinha?",
+        "r": null
+      },
+      {
+        "p": "Los Rizos no se ha llevado simplemente a un gran futbolista: ha reforzado su plantilla debilitando simultáneamente a un rival. ¿Cree que fue una oportunidad de mercado o una operación calculada específicamente para perjudicar a Osos?",
+        "r": null
+      },
+      {
+        "p": "Señor Hervella, ¿considera que Los Rizos ha demostrado una mayor ambición deportiva con esta operación, o simplemente una forma de competir que usted jamás estaría dispuesto a reproducir?",
+        "r": null
+      },
+      {
+        "p": "Si mañana tuviera la oportunidad de ejecutar un clausulazo sobre la principal estrella de Los Rizos, ¿lo haría sin dudarlo o considera que Osos debe mantenerse fiel a unos principios institucionales diferentes?",
+        "r": null
+      },
+      {
+        "p": "Después de lo ocurrido con Raphinha, ¿sigue considerando a Los Rizos un rival respetable con el que mantener relaciones cordiales, o este movimiento ha marcado un antes y un después entre ambas directivas?",
+        "r": null
+      },
+      {
+        "p": "Señor Hervella, permítame plantearle una reflexión incómoda. Si Los Rizos necesitaba incorporar precisamente a la gran estrella de Osos para fortalecer su proyecto, ¿no podría interpretarse que este clausulazo, lejos de demostrar la superioridad de su institución, constituye un reconocimiento implícito de que necesitan recurrir al talento construido por sus rivales para competir con ellos? Y, si comparte esa interpretación, ¿qué mensaje enviaría a una directiva que pretende exhibir como un triunfo propio lo que otros podrían considerar una confesión de inferioridad deportiva?",
+        "r": null
+      }
+    ],
+    "imagen_entrevista": {
+      "src": "assets/img/noticias/2026-12-21-juan-entrevista.webp",
+      "og": "assets/img/noticias/2026-12-21-juan-entrevista-og.webp",
+      "alt": "Juan, presidente de OSOS, se lleva la mano a la frente ante el micrófono de El Diario Norteño, con el escudo de OSOS al fondo"
+    }
   },
   {
     "id": "2026-12-21-rajadores-impasible-y-calculador",
