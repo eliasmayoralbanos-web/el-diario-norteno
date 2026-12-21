@@ -47,6 +47,11 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 - **`imagen.encuadre`** (opcional): punto de interés del recorte cuadrado de EN EL ORDEN DEL DÍA, como `object-position` (por ejemplo `"50% 80%"`). Sin él, se usa `50% 30%`.
 - **`tipo`:** siempre `satira` en las noticias norteñas.
 - **`entrevista`** (opcional): `[{ "p": "Pregunta", "r": "Respuesta recibida" }]`. Se muestra después de `cuerpo`.
+- **`formato`** (opcional): `"entrevista"` da a la noticia el formato de entrevista: sello ENTREVISTA en la foto, botón «LEER LA ENTREVISTA» y preguntas numeradas con su respuesta.
+- **`subtitulo`** (opcional): se muestra bajo el titular. En las entrevistas, la referencia a la entrevista.
+- **`respuestas`** (opcional): `"pendientes"` permite publicar preguntas enviadas con `"r": null`, que salen como «Sin respuesta al cierre de esta edición». Nunca se inventa una respuesta; `[PENDIENTE]` sigue deteniendo la generación.
+- **`imagen_entrevista`** (opcional): `{ "src", "og", "alt" }`, foto de cabecera dentro de la entrevista desplegada (3:2).
+- **ACTUALIDAD** lleva siempre al menos una noticia con `imagen`; si ninguna la tiene, `generar.mjs` se detiene.
 
 ### data/ediciones.json
 ```json
@@ -95,6 +100,7 @@ La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarl
 }
 ```
 - **`fuente`:** `manual` o `biwenger`.
+- **Clasificación en directo** (opcional): `"estado": "provisional"`, `"nota": "a falta del Athletic-Betis de esta noche"` y, en cada equipo, `"jornada_puntos"` (puntos de la jornada en curso). La tabla pasa a «CLASIFICACIÓN EN DIRECTO», con LIVE y una columna con los puntos de la jornada. Al cerrar la jornada: `"estado": "final"`.
 
 ### data/noticias-reales.json
 ```json

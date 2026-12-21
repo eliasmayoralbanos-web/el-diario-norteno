@@ -19,7 +19,7 @@ Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bic
 - La sátira se señala: aviso fijo en el pie ("Diario satírico entre amigos. Las imágenes están generadas con IA").
 - Noticias reales: titular con palabras propias, medio, fecha y enlace. Nunca se copian textos.
 - Hemeroteca: solo lo retirado de portada. La edición vigente entra cuando la sustituye la siguiente. Las noticias reales se sustituyen enteras y no se archivan.
-- Entrevistas: solo respuestas recibidas. generar.mjs se detiene si queda alguna sin respuesta o [PENDIENTE].
+- Entrevistas: solo respuestas recibidas. generar.mjs se detiene si queda alguna sin respuesta o [PENDIENTE], salvo que la noticia lleve "respuestas": "pendientes": entonces las preguntas sin respuesta ("r": null) se publican como «Sin respuesta al cierre de esta edición».
 - Los textos de Elías no se reescriben. Si una regla obliga a cambiar una frase, se anota en versión antes y después en la PR.
 - Repositorio público: nunca selfies originales, claves (GEMINI_API_KEY, Biwenger) ni datos personales. Las claves van en .env.local (ignorado) o en Secrets de Actions.
 
@@ -35,7 +35,8 @@ Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bic
 - design.md y los tokens de css/style.css mandan. Ningún color ni fuente fuera de los tokens.
 - Tema Sport con la marca: rojo #c90016 / #a90012, amarillo #ffd900 solo para destacar, papel #f7f5ef, negro y blanco.
 - Logo oficial: assets/img/identidad/logo-diario-norteno.svg (el de la portada Nº1), en todas las cabeceras, el pie y las imágenes OG. El favicon es el DN (favicon-dn-*.png) y logo-dn.svg es el logo abreviado; el escudo de la liga queda como escudo flotante.
-- Menú: INICIO > CLASIFICACIÓN > ACTUALIDAD > JORNADAS > CLUBES > MUSEO (las anclas de portada en su orden real; JORNADAS, CLUBES y MUSEO son páginas propias), y la cabecera común en todas las páginas.
+- Menú: INICIO > ACTUALIDAD > CLASIFICACIÓN > JORNADAS > CLUBES > MUSEO (las anclas de portada en su orden real; JORNADAS, CLUBES y MUSEO son páginas propias), y la cabecera común en todas las páginas.
+- Orden de la portada: portada (con sumario de la edición), última hora, noticias de LaLiga, cinta de la jornada, en el orden del día, actualidad, crónicas y clasificación.
 - Probar siempre en 390, 768, 1280 y 1440 px.
 
 ## Skills
