@@ -1178,13 +1178,11 @@ h2.rotulo,
 .reales__cabeza h2.rotulo { margin-bottom: 0; }
 
 /* Enlaces: rojo de marca, no solo subrayado */
-main :where(p, li, dd, td, figcaption) a:not([class]),
+main :where(p, dd, figcaption) a:not([class]),
+.jornada__enlaces a,
 .completa__texto a:not([class]),
 .pie a:not([class]) { color: var(--color-accent-deep); font-weight: 600; text-decoration-color: currentColor; }
-main :where(p, li, dd, td) a:not([class]):hover { color: var(--color-accent); text-decoration-thickness: 2px; }
-.reales__enlace { color: var(--color-accent-deep); }
-.reales__enlace:hover { color: var(--color-accent); }
-.sumario__titular { color: var(--color-accent-deep); }
+main :where(p, dd) a:not([class]):hover, .jornada__enlaces a:hover { color: var(--color-accent); text-decoration-thickness: 2px; }
 .ver-mas a { color: var(--color-accent-deep); border-color: var(--color-accent-deep); }
 .ver-mas a:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-accent-ink); }
 details.completa:not(.completa--entrevista) > summary { border-color: var(--color-accent-deep); color: var(--color-accent-deep); }
@@ -1246,3 +1244,22 @@ h2.rotulo + .actualidad__lista { margin-top: 0; padding-top: 0; border-top: 0; }
 .ver-mas { margin-top: var(--space-lg); }
 .actualidad { padding-bottom: var(--section-gap-s); }
 .cronicas { padding-top: var(--space-xl); }
+
+/* ======================================================================
+   Edición 2, ajustes finales del 21/12: titulares de lista en negro (la sección en rojo),
+   escudos en las noticias de LaLiga y jornadas pasadas en gris
+   ====================================================================== */
+/* Sumario y noticias de LaLiga: titular en negro, subrayado rojo al pasar; la sección o el medio dan el color */
+.sumario__titular, .reales__enlace { color: var(--color-ink); }
+.sumario__seccion { color: var(--color-accent-deep); font-weight: 600; }
+.sumario__enlace:hover .sumario__titular,
+.reales__enlace:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.reales__item:has(.reales__escudo) { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--space-sm); align-items: start; }
+.reales__item:has(.reales__escudo) .reales__meta { grid-column: 1 / -1; align-self: end; }
+.reales__escudo { width: 40px; height: auto; }
+
+.jornadas__item--pasada a { background: var(--color-paper-2); border-top-color: var(--color-rule); color: var(--color-muted); }
+.jornadas__item--pasada .jornadas__numero { font-size: var(--text-lg); }
+.jornadas__item--pasada a:hover { color: var(--color-ink); }
+.jornadas__estado { justify-self: start; }
