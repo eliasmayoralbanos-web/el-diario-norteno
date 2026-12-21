@@ -76,21 +76,39 @@
         </div>
     </nav>
 
+
+    <!-- BANDA ULTIMA HORA: titular fijo y resumen en movimiento (js/banda.js) -->
+    <section class="banda" aria-labelledby="banda-rotulo" data-banda>
+        <div class="container banda__barra">
+            <h2 class="banda__rotulo" id="banda-rotulo">ÚLTIMA HORA</h2>
+            <span class="banda__alerta" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="banda__alerta-fondo" cx="12" cy="12" r="12"/><path class="banda__alerta-triangulo" d="M12 4.5 20 18.5H4z"/><path class="banda__alerta-signo" d="M11 9h2v5h-2zm0 6.2h2v2h-2z"/></svg></span>
+            <a class="banda__titular" href="#ultima-hora">EL CAZADOR, CAZADO: FERRIN CLAUSULA A GÜLER Y VACÍA LA PECERA</a>
+            <div class="banda__cinta">
+                <div class="banda__pista" data-banda-pista>
+                    <p class="banda__texto">El mercado está que arde. RAJADORES DEL FÚTBOL ejecuta la cláusula de Arda Güler y deja a LOSRIZOSDEMICABESA sin su pulpo mágico. Los equipos de la liga ya comienzan a proteger a sus jugadores estrella. Los clausulazos se cierran el 1 de enero a las 14:00.</p>
+                    <p class="banda__texto banda__texto--copia" aria-hidden="true">El mercado está que arde. RAJADORES DEL FÚTBOL ejecuta la cláusula de Arda Güler y deja a LOSRIZOSDEMICABESA sin su pulpo mágico. Los equipos de la liga ya comienzan a proteger a sus jugadores estrella. Los clausulazos se cierran el 1 de enero a las 14:00.</p>
+                </div>
+            </div>
+            <button type="button" class="banda__pausa" data-banda-pausa aria-pressed="false" hidden><svg class="banda__pausa-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="banda__icono-pausa" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="banda__icono-seguir" d="M8 5v14l11-7z"/></svg><span data-banda-etiqueta>Pausar</span></button>
+        </div>
+    </section>
+    <script defer src="js/banda.js"></script>
+
     <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
-    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
         <div class="container cuenta-atras__rejilla">
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
-                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>18</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-02T14:00:00+01:00" data-fecha>sábado, 2 de enero, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
                 <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Clausulazos cerrados</p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-01T14:00:00+01:00" data-fecha>viernes, 1 de enero, 14:00</time></p>
             </div>
-            <p class="cuenta-atras__partidos"><a href="jornadas/jornada-17.html" data-enlace-jornada data-base="">Partidos de la jornada <span data-numero>17</span></a></p>
+            <p class="cuenta-atras__partidos"><a href="jornadas/jornada-18.html" data-enlace-jornada data-base="">Partidos de la jornada <span data-numero>18</span></a><a class="boton-biwenger" href="https://biwenger.as.com/" rel="noopener"><span>Abrir Biwenger</span></a></p>
         </div>
     </section>
     <script defer src="js/cuenta-atras.js"></script>
@@ -192,8 +210,8 @@
                 <nav class="portada__sumario sumario" aria-labelledby="titulo-sumario">
                     <h3 id="titulo-sumario" class="sumario__titulo">TAMBIÉN EN ESTA EDICIÓN</h3>
                     <ul class="sumario__lista">
-                        <li class="sumario__item sumario__item--sin-foto">
-                            <a class="sumario__enlace" href="#ultima-hora"><span class="sumario__texto"><span class="sumario__seccion">Última hora</span><span class="sumario__titular">EL PRÓXIMO CIERRE DE CLAUSULAZOS, EN PLENA RESACA DE AÑO NUEVO</span></span></a>
+                        <li class="sumario__item">
+                            <a class="sumario__enlace" href="#ultima-hora"><img class="sumario__foto" src="assets/img/noticias/2026-12-21-ferrin-guler.webp" alt="" width="64" height="64" loading="lazy" decoding="async" style="object-position: 50% 30%"><span class="sumario__texto"><span class="sumario__seccion">Última hora</span><span class="sumario__titular">EL CAZADOR, CAZADO: FERRIN CLAUSULA A GÜLER Y VACÍA LA PECERA</span></span></a>
                         </li>
                         <li class="sumario__item">
                             <a class="sumario__enlace" href="#2026-12-21-king-in-the-north-clausula-a-galarreta"><img class="sumario__foto" src="assets/img/noticias/2026-12-21-coque-galarreta.webp" alt="" width="64" height="64" loading="lazy" decoding="async" style="object-position: 50% 20%"><span class="sumario__texto"><span class="sumario__seccion">En el orden del día</span><span class="sumario__titular">EFECTO DOMINÓ: KING IN THE NORTH CLAUSULA A GALARRETA</span></span></a>
@@ -220,14 +238,25 @@
 
 <!-- ULTIMA-HORA:inicio -->
         <!-- ULTIMA HORA -->
-        <section id="ultima-hora" class="ultima-hora">
+        <section id="ultima-hora" class="ultima-hora ultima-hora--con-foto">
             <div class="container ultima-hora__rejilla">
 
-                <h2>ÚLTIMA HORA: EL PRÓXIMO CIERRE DE CLAUSULAZOS, EN PLENA RESACA DE AÑO NUEVO</h2>
+                <figure class="ultima-hora__foto">
+                    <img src="assets/img/noticias/2026-12-21-ferrin-guler.webp" alt="Ferrin, presidente de RAJADORES DEL FÚTBOL, sonríe con la camiseta de Güler con el 15 mientras El Pelas, presidente de LOSRIZOSDEMICABESA, se lleva las manos a la gorra de capitán" width="1600" height="1600" loading="lazy" decoding="async" style="object-position: 50% 30%">
+                </figure>
 
-                <p class="lead">
-                    La jornada 18 arranca el 2 de enero a las 14:00, así que los clausulazos se cierran el 1 de enero a la misma hora. Se recomienda no firmar cheques con el cava en la mano.
-                </p>
+                <div class="ultima-hora__texto">
+                    <h2>ÚLTIMA HORA: EL CAZADOR, CAZADO: FERRIN CLAUSULA A GÜLER Y VACÍA LA PECERA</h2>
+                    <p class="lead">RAJADORES DEL FÚTBOL rompe la hucha y se lleva a la joya de LOSRIZOSDEMICABESA. El mercado está que arde y los clubes empiezan a proteger a sus estrellas.</p>
+                    <details class="completa">
+                        <summary>LEER NOTICIA COMPLETA</summary>
+                        <div class="completa__texto">
+                            <p>La hucha tenía un plan. Mientras la liga se preguntaba para qué ahorraba tanto Ferrin, RAJADORES DEL FÚTBOL ha respondido con un clausulazo: Arda Güler deja LOSRIZOSDEMICABESA y cambia los tentáculos por la cresta.</p>
+                            <p>El golpe tiene algo de justicia poética. El Pelas acababa de pagar más de 50 millones para arrancar a Raphinha de OSOS y ahora descubre lo que se siente al otro lado del cheque. Conserva al brasileño, pero pierde al futbolista que presidía su ficha de club como «El Pulpo Mágico».</p>
+                            <p>El mercado está que arde. Raphinha, Galarreta y ahora Güler: nadie se siente a salvo, y los equipos ya comienzan a proteger a sus jugadores estrella. Queda tiempo para el siguiente susto: los clausulazos se cierran el 1 de enero a las 14:00.</p>
+                        </div>
+                    </details>
+                </div>
 
             </div>
         </section>
@@ -288,9 +317,9 @@
         <!-- CINTA DE LA JORNADA -->
         <nav class="cinta" aria-label="Jornada 17">
             <div class="container cinta__barra">
-                <p class="cinta__jornada">JORNADA 17 <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
+                <p class="cinta__jornada">JORNADA 17 <span class="live" data-live data-jornada="17" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
                 <ul class="cinta__enlaces">
-                    <li><a class="cinta__enlace" href="#clasificacion">Clasificación en directo</a></li>
+                    <li><a class="cinta__enlace" href="#clasificacion">Clasificación</a></li>
                     <li><a class="cinta__enlace" href="jornadas/jornada-17.html">Partidos jornada 17</a></li>
                     <li><a class="cinta__enlace" href="jornadas/jornada-18.html">Próxima jornada 18</a></li>
                 </ul>
@@ -478,7 +507,7 @@
                                 <summary>LEER NOTICIA COMPLETA</summary>
                                 <div class="completa__texto">
                                     <p>El último rastro de Ferro en la Liga Norteña tiene ya un mes. Desde entonces, ni una entrada en la aplicación, ni una puja, ni un cambio en el once: FLORENTINO DIVERSIÓN compite con el piloto automático puesto.</p>
-                                    <p>El piloto automático firma 27 puntos en la jornada 17, a falta del Athletic Club-Real Betis, y 500 en total. Es último, a 134 puntos del noveno, KING IN THE NORTH, y a 379 del líder, ALVARO CAMUS. Tras la jornada 14, la distancia con la novena plaza era de 85 puntos.</p>
+                                    <p>El piloto automático firma 29 puntos en la jornada 17 y 502 en total. Es último, a 133 puntos del noveno, KING IN THE NORTH, y a 384 del líder, ALVARO CAMUS. Tras la jornada 14, la distancia con la novena plaza era de 85 puntos.</p>
                                     <p>En la redacción se barajan tres hipótesis: retiro espiritual, contraseña olvidada o una estrategia tan avanzada que el resto de la liga todavía no alcanza a entenderla. Mientras tanto, la afición de FLORENTINO DIVERSIÓN solo pide lo único que nadie puede fichar por él: que su presidente vuelva a abrir la aplicación.</p>
                                 </div>
                             </details>
@@ -514,12 +543,13 @@
             <div class="container marcador__rejilla">
 
                 <div class="marcador__cabeza">
-                    <h2 id="titulo-clasificacion">CLASIFICACIÓN EN DIRECTO</h2>
-                    <p class="marcador__jornada">JORNADA <strong>17</strong> <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
-                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada 2026/27. <strong class="marcador__provisional">Provisional: a falta del Athletic Club-Real Betis de esta noche (21:00)</strong></p>
+                    <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
+                    <p class="marcador__jornada">JORNADA <strong>17</strong></p>
+                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada 2026/27</p>
                     <nav class="marcador__enlaces" aria-label="Jornadas y archivo">
                         <ul>
                             <li><a class="marcador__enlace" href="jornadas/jornada-17.html">Partidos de la jornada 17</a></li>
+                            <li><a class="marcador__enlace" href="jornadas/jornada-18.html">Próxima: jornada 18</a></li>
                             <li><a class="marcador__enlace" href="jornadas/index.html">Todas las jornadas</a></li>
                             <li><a class="marcador__enlace" href="MUSEO/index.html#historico">Histórico del Museo</a></li>
                         </ul>
@@ -528,7 +558,7 @@
 
                 <div class="marcador__tabla">
                     <table class="tabla-clasificacion" data-ordenable data-orden="puntos" data-sentido="desc">
-                        <caption class="visually-hidden">Clasificación general de la Liga Norteña durante la jornada 17, provisional</caption>
+                        <caption class="visually-hidden">Clasificación general de la Liga Norteña tras la jornada 17</caption>
                         <thead>
                             <tr>
                                 <th scope="col" class="tabla-clasificacion__pos">POS.</th>
@@ -540,75 +570,75 @@
                         </thead>
 
                         <tbody>
-                            <tr class="es-lider" data-pos="1" data-puntos="879" data-jornada="60">
+                            <tr class="es-lider" data-pos="1" data-puntos="886" data-jornada="67">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">1</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span><svg class="distintivo distintivo--oro" viewBox="0 0 24 24" role="img" aria-label="Medalla de oro" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">1</text></svg></a></th>
-                                <td class="tabla-clasificacion__jornada">60</td>
-                                <td class="tabla-clasificacion__puntos">879</td>
+                                <td class="tabla-clasificacion__jornada">67</td>
+                                <td class="tabla-clasificacion__puntos">886</td>
                                 <td class="tabla-clasificacion__dif"></td>
                             </tr>
-                            <tr data-pos="2" data-puntos="812" data-jornada="54">
+                            <tr data-pos="2" data-puntos="815" data-jornada="57">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">2</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span><svg class="distintivo distintivo--plata" viewBox="0 0 24 24" role="img" aria-label="Medalla de plata" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">2</text></svg></a></th>
-                                <td class="tabla-clasificacion__jornada">54</td>
-                                <td class="tabla-clasificacion__puntos">812</td>
-                                <td class="tabla-clasificacion__dif">−67</td>
+                                <td class="tabla-clasificacion__jornada">57</td>
+                                <td class="tabla-clasificacion__puntos">815</td>
+                                <td class="tabla-clasificacion__dif">−71</td>
                             </tr>
                             <tr class="cierra-podio" data-pos="3" data-puntos="778" data-jornada="41">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">3</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span><svg class="distintivo distintivo--bronce" viewBox="0 0 24 24" role="img" aria-label="Medalla de bronce" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">3</text></svg></a></th>
                                 <td class="tabla-clasificacion__jornada">41</td>
                                 <td class="tabla-clasificacion__puntos">778</td>
-                                <td class="tabla-clasificacion__dif">−101</td>
+                                <td class="tabla-clasificacion__dif">−108</td>
                             </tr>
-                            <tr data-pos="4" data-puntos="748" data-jornada="33">
+                            <tr data-pos="4" data-puntos="754" data-jornada="39">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">4</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/osos.html"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></a></th>
-                                <td class="tabla-clasificacion__jornada">33</td>
-                                <td class="tabla-clasificacion__puntos">748</td>
-                                <td class="tabla-clasificacion__dif">−131</td>
+                                <td class="tabla-clasificacion__jornada">39</td>
+                                <td class="tabla-clasificacion__puntos">754</td>
+                                <td class="tabla-clasificacion__dif">−132</td>
                             </tr>
-                            <tr data-pos="5" data-puntos="730" data-jornada="47">
+                            <tr data-pos="5" data-puntos="738" data-jornada="55">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">5</span><span class="mov mov--sube"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1 11 8H1z"/></svg>1<span class="visually-hidden"> sube 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></a></th>
-                                <td class="tabla-clasificacion__jornada">47</td>
-                                <td class="tabla-clasificacion__puntos">730</td>
-                                <td class="tabla-clasificacion__dif">−149</td>
+                                <td class="tabla-clasificacion__jornada">55</td>
+                                <td class="tabla-clasificacion__puntos">738</td>
+                                <td class="tabla-clasificacion__dif">−148</td>
                             </tr>
-                            <tr data-pos="6" data-puntos="730" data-jornada="27">
+                            <tr data-pos="6" data-puntos="735" data-jornada="32">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">6</span><span class="mov mov--baja"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 11 1 4h10z"/></svg>1<span class="visually-hidden"> baja 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></a></th>
-                                <td class="tabla-clasificacion__jornada">27</td>
-                                <td class="tabla-clasificacion__puntos">730</td>
-                                <td class="tabla-clasificacion__dif">−149</td>
+                                <td class="tabla-clasificacion__jornada">32</td>
+                                <td class="tabla-clasificacion__puntos">735</td>
+                                <td class="tabla-clasificacion__dif">−151</td>
                             </tr>
-                            <tr data-pos="7" data-puntos="674" data-jornada="59">
+                            <tr data-pos="7" data-puntos="682" data-jornada="67">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">7</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/rajadores-del-futbol.html"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></a></th>
-                                <td class="tabla-clasificacion__jornada">59</td>
-                                <td class="tabla-clasificacion__puntos">674</td>
-                                <td class="tabla-clasificacion__dif">−205</td>
+                                <td class="tabla-clasificacion__jornada">67</td>
+                                <td class="tabla-clasificacion__puntos">682</td>
+                                <td class="tabla-clasificacion__dif">−204</td>
                             </tr>
-                            <tr data-pos="8" data-puntos="648" data-jornada="47">
+                            <tr data-pos="8" data-puntos="660" data-jornada="59">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">8</span><span class="mov mov--sube"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1 11 8H1z"/></svg>1<span class="visually-hidden"> sube 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></a></th>
-                                <td class="tabla-clasificacion__jornada">47</td>
-                                <td class="tabla-clasificacion__puntos">648</td>
-                                <td class="tabla-clasificacion__dif">−231</td>
+                                <td class="tabla-clasificacion__jornada">59</td>
+                                <td class="tabla-clasificacion__puntos">660</td>
+                                <td class="tabla-clasificacion__dif">−226</td>
                             </tr>
-                            <tr data-pos="9" data-puntos="634" data-jornada="23">
+                            <tr data-pos="9" data-puntos="635" data-jornada="24">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">9</span><span class="mov mov--baja"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 11 1 4h10z"/></svg>1<span class="visually-hidden"> baja 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></a></th>
-                                <td class="tabla-clasificacion__jornada">23</td>
-                                <td class="tabla-clasificacion__puntos">634</td>
-                                <td class="tabla-clasificacion__dif">−245</td>
+                                <td class="tabla-clasificacion__jornada">24</td>
+                                <td class="tabla-clasificacion__puntos">635</td>
+                                <td class="tabla-clasificacion__dif">−251</td>
                             </tr>
-                            <tr class="es-farolillo" data-pos="10" data-puntos="500" data-jornada="27">
+                            <tr class="es-farolillo" data-pos="10" data-puntos="502" data-jornada="29">
                                 <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">10</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span><svg class="distintivo distintivo--farolillo" viewBox="0 0 24 24" role="img" aria-label="Farolillo rojo" focusable="false"><path d="M10 2h4v2h-4z"/><path d="M8 5h8l1.5 3v8L16 19H8l-1.5-3V8z"/><path d="M9 20h6v2H9z"/><path class="distintivo__luz" d="M12 9c1.6 1.6 1.9 3 1.9 3.9a1.9 1.9 0 0 1-3.8 0c0-.9.3-2.3 1.9-3.9z"/></svg></a></th>
-                                <td class="tabla-clasificacion__jornada">27</td>
-                                <td class="tabla-clasificacion__puntos">500</td>
-                                <td class="tabla-clasificacion__dif">−379</td>
+                                <td class="tabla-clasificacion__jornada">29</td>
+                                <td class="tabla-clasificacion__puntos">502</td>
+                                <td class="tabla-clasificacion__dif">−384</td>
                             </tr>
                         </tbody>
                     </table>

@@ -78,20 +78,20 @@
     </nav>
 
     <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
-    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
         <div class="container cuenta-atras__rejilla">
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
-                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>18</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-02T14:00:00+01:00" data-fecha>sábado, 2 de enero, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
                 <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Clausulazos cerrados</p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-01T14:00:00+01:00" data-fecha>viernes, 1 de enero, 14:00</time></p>
             </div>
-            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-17.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>17</span></a></p>
+            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-18.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>18</span></a><a class="boton-biwenger" href="https://biwenger.as.com/" rel="noopener"><span>Abrir Biwenger</span></a></p>
         </div>
     </section>
     <script defer src="../js/cuenta-atras.js"></script>
@@ -167,13 +167,122 @@
         <div class="museo__datos-cabecera"><span><strong>08</strong> temporadas finalizadas</span><span><strong>04</strong> récords registrados</span><span><strong>2018 a 2026</strong> memoria de la liga</span></div>
     </header>
     <nav class="museo__navegacion" aria-label="Secciones del museo"><div class="container">
-        <a href="#hall-de-la-fama">HALL DE LA FAMA</a><a href="#salon-de-los-records">SALÓN DE LOS RÉCORDS</a><a href="#medallero">MEDALLERO</a><a href="#historico">HISTÓRICO Y CLASIFICACIÓN</a>
+        <a href="#hall-de-la-fama">HALL DE LA FAMA</a><a href="#estrellas">ESTRELLAS</a><a href="#salon-de-los-records">SALÓN DE LOS RÉCORDS</a><a href="#medallero">MEDALLERO</a><a href="#historico">HISTÓRICO Y CLASIFICACIÓN</a>
     </div></nav>
 
     <section class="museo__seccion museo__hall" id="hall-de-la-fama" aria-labelledby="titulo-hall"><div class="container">
         <div class="museo__titulo"><h3 id="titulo-hall">HALL DE LA FAMA</h3><p>Los campeones de siempre: primero, quien más ligas ha ganado. En caso de empate, aparece antes quien conquistó su primer título más pronto.</p></div>
         <ol class="museo__campeones" id="museo-campeones"></ol>
     </div></section>
+
+<!-- ESTRELLAS:inicio -->
+    <section class="museo__seccion museo__estrellas" id="estrellas" aria-labelledby="titulo-estrellas"><div class="container">
+        <div class="museo__titulo"><h3 id="titulo-estrellas">ESTRELLAS DE LA TEMPORADA</h3><p>El jugador estrella de cada club en la temporada 2026/2027, de más a menos puntos. Cada tarjeta lleva a la ficha de su club.</p></div>
+        <ul class="estrellas">
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/losrizosdemicabesa.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/losrizosdemicabesa-raphinha.webp" alt="Raphinha con pulpo gigante" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Raphinha</strong>
+                        <span class="estrella__lema">El Pulpo Insaciable</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">224 puntos</span><span class="estrella__club">LOSRIZOSDEMICABESA</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/botafogo-fc.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/botafogo-fc.webp" alt="Lamine Yamal con águila" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Lamine Yamal</strong>
+                        <span class="estrella__lema">El Águila del Regate</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">177 puntos</span><span class="estrella__club">BOTAFOGO FC</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/rajadores-del-futbol.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/rajadores-del-futbol-guler.webp" alt="Arda Güler con gallo" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Arda Güler</strong>
+                        <span class="estrella__lema">El Gallo de Oro</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">157 puntos</span><span class="estrella__club">RAJADORES DEL FÚTBOL</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/king-bchitto.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/king-bchitto.webp" alt="Fermín con pantera negra" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Fermín</strong>
+                        <span class="estrella__lema">La Pantera Imparable</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">146 puntos</span><span class="estrella__club">KING B’CHITTO</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/florentino-diversion.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/florentino-diversion.webp" alt="Budimir con gorila espalda plateada" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Budimir</strong>
+                        <span class="estrella__lema">El Gorila del Área</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">117 puntos</span><span class="estrella__club">FLORENTINO DIVERSIÓN</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/sevi-blinders.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/sevi-blinders.webp" alt="Camello con león" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Camello</strong>
+                        <span class="estrella__lema">El León Indomable</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">113 puntos</span><span class="estrella__club">SEVI BLINDERS</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/real-calvitos-fc.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/real-calvitos-fc.webp" alt="Diomandé con rinoceronte" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Diomandé</strong>
+                        <span class="estrella__lema">El Rinoceronte Explosivo</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">110 puntos</span><span class="estrella__club">REAL CALVITOS F.C.</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/alvaro-camus.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/alvaro-camus.webp" alt="Íñigo Vicente con jabalí" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Íñigo Vicente</strong>
+                        <span class="estrella__lema">El Jabalí Furioso</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">105 puntos</span><span class="estrella__club">ALVARO CAMUS</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/osos.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/osos-kang-in-lee.webp" alt="Kang-in Lee con oso" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Kang-in Lee</strong>
+                        <span class="estrella__lema">El Oso de Seda</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">97 puntos</span><span class="estrella__club">OSOS</span></span>
+                    </span>
+                </a>
+            </li>
+            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/king-in-the-north.html">
+                    <img class="estrella__vineta" src="../assets/img/jugadores/king-in-the-north.webp" alt="Gerard Martín con lobo blanco" width="1200" height="800" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">Gerard Martín</strong>
+                        <span class="estrella__lema">El Lobo de Hielo</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">90 puntos</span><span class="estrella__club">KING IN THE NORTH</span></span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+        <p class="estrellas__fuente">Puntos de temporada en Biwenger (media AS y SofaScore), según FútbolFantasy, consultado el 21/12/2026.</p>
+    </div></section>
+<!-- ESTRELLAS:fin -->
 
     <section class="museo__seccion museo__records" id="salon-de-los-records" aria-labelledby="titulo-records"><div class="container">
         <div class="museo__titulo"><h3 id="titulo-records">SALÓN DE LOS RÉCORDS</h3><p>Las grandes marcas del archivo. Cada registro conserva su estado: confirmado, provisional o de temporada en curso.</p></div>
