@@ -102,6 +102,20 @@ const ICONOS_ROTULO = {
 };
 const rotulo = (icono, texto, attrs = '') =>
   `<h2 class="rotulo"${attrs}><span class="rotulo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${ICONOS_ROTULO[icono]}</svg></span><span>${texto}</span></h2>`;
+// Actualización de una noticia ya publicada («actualizacion»: { fecha, texto: [párrafos] }).
+// Va visible bajo la entradilla, con su etiqueta, sin tocar el texto original
+const ICONO_ACTUALIZACION = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a8 8 0 0 1 7.7 5.9h-2.1A6 6 0 1 0 18 13h2a8 8 0 1 1-8-9zm7-1v6h-6z"/></svg>';
+function actualizacion(n, base) {
+  const a = n.actualizacion;
+  if (!a) return '';
+  const texto = [].concat(a.texto || []);
+  if (!texto.length || texto.some((x) => !x.trim() || /PENDIENTE/i.test(x))) throw new Error(`${n.id}: la actualización está vacía o tiene [PENDIENTE]`);
+  const fecha = a.fecha ? ` <time datetime="${escAttr(a.fecha)}">${esc(fechaLarga(a.fecha))}</time>` : '';
+  return '\n' + sangrar(`<div class="actualizacion">
+    <p class="actualizacion__etiqueta">${ICONO_ACTUALIZACION}<strong>ACTUALIZACIÓN</strong>${fecha}</p>
+${texto.map((x) => `    <p>${esc(x)}</p>`).join('\n')}
+</div>`, base);
+}
 const esEntrevista = (n) => n.formato === 'entrevista' || Boolean(n.entrevista?.length);
 function completa(n, base, p = '') {
   const cuerpo = n.cuerpo || [];
@@ -180,11 +194,17 @@ const isoMadrid = (ms) => {
   const desfase = `${min < 0 ? '-' : '+'}${String(Math.floor(Math.abs(min) / 60)).padStart(2, '0')}:${String(Math.abs(min) % 60).padStart(2, '0')}`;
   return `${partes.year}-${partes.month}-${partes.day}T${partes.hour}:${partes.minute}:${partes.second}${desfase}`;
 };
-const jornadasOrdenadas = [...jornadas].sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+// "cerrada": true saca la jornada de los contadores, la cinta y LIVE aunque no hayan pasado las EN_JUEGO_H horas
+const jornadasOrdenadas = [...jornadas].filter((j) => !j.cerrada).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
 for (const j of jornadasOrdenadas) {
   if (!Number.isInteger(j.numero) || Number.isNaN(Date.parse(j.inicio)) || !/[+-]\d\d:\d\d$/.test(j.inicio))
     throw new Error(`data/jornadas.json: la jornada ${j.numero} necesita número entero e inicio ISO con zona horaria (+01:00)`);
 }
+
+// Enlace normal a Biwenger: iOS y Android lo abren en la app si está instalada; si no, en la web
+const ICONO_BIWENGER = 'assets/img/identidad/biwenger.webp';
+const botonBiwenger = () =>
+  `<a class="boton-biwenger" href="https://biwenger.as.com/" rel="noopener">${fs.existsSync(path.join(RAIZ, ICONO_BIWENGER)) ? `<img src="{{P}}${ICONO_BIWENGER}" alt="" width="32" height="32" decoding="async">` : ''}<span>Abrir Biwenger</span></a>`;
 
 function cuentaAtras() {
   const ahora = Date.now();
@@ -212,10 +232,40 @@ function cuentaAtras() {
                 <p class="cuenta-atras__reloj" role="timer" data-reloj${cerradas ? '' : ' hidden'}>${cerradas ? 'Clausulazos cerrados' : ''}</p>
                 <p class="cuenta-atras__fecha"><time datetime="${escAttr(clausulas)}" data-fecha>${esc(fechaHoraJornada(clausulas))}</time></p>
             </div>
-            <p class="cuenta-atras__partidos"><a href="{{P}}jornadas/jornada-${j.numero}.html" data-enlace-jornada data-base="{{P}}">Partidos de la jornada <span data-numero>${j.numero}</span></a></p>
+            <p class="cuenta-atras__partidos"><a href="{{P}}jornadas/jornada-${j.numero}.html" data-enlace-jornada data-base="{{P}}">Partidos de la jornada <span data-numero>${j.numero}</span></a>${botonBiwenger()}</p>
         </div>
     </section>
     <script defer src="{{P}}js/cuenta-atras.js"></script>`;
+}
+
+// ---------- banda ÚLTIMA HORA (solo en la portada, bajo el menú) ----------
+// Sale si la noticia de edicion.ultima_hora trae "banda" (resumen). Titular fijo y resumen en desplazamiento continuo;
+// js/banda.js ajusta la velocidad (unos 40 px/s) y muestra el botón de pausa. Sin JavaScript se lee igual.
+const ICONO_ALERTA = '<svg viewBox="0 0 24 24" focusable="false"><circle class="banda__alerta-fondo" cx="12" cy="12" r="12"/><path class="banda__alerta-triangulo" d="M12 4.5 20 18.5H4z"/><path class="banda__alerta-signo" d="M11 9h2v5h-2zm0 6.2h2v2h-2z"/></svg>';
+function bandaUltimaHora() {
+  if (!edicion.ultima_hora) return '';
+  const n = noticia(edicion.ultima_hora, 'Banda de última hora');
+  if (!n.banda) return '';
+  const texto = esc(n.banda);
+  return `
+
+
+    <!-- BANDA ULTIMA HORA: titular fijo y resumen en movimiento (js/banda.js) -->
+    <section class="banda" aria-labelledby="banda-rotulo" data-banda>
+        <div class="container banda__barra">
+            <h2 class="banda__rotulo" id="banda-rotulo">ÚLTIMA HORA</h2>
+            <span class="banda__alerta" aria-hidden="true">${ICONO_ALERTA}</span>
+            <a class="banda__titular" href="#ultima-hora">${esc(n.titular)}</a>
+            <div class="banda__cinta">
+                <div class="banda__pista" data-banda-pista>
+                    <p class="banda__texto">${texto}</p>
+                    <p class="banda__texto banda__texto--copia" aria-hidden="true">${texto}</p>
+                </div>
+            </div>
+            <button type="button" class="banda__pausa" data-banda-pausa aria-pressed="false" hidden><svg class="banda__pausa-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="banda__icono-pausa" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="banda__icono-seguir" d="M8 5v14l11-7z"/></svg><span data-banda-etiqueta>Pausar</span></button>
+        </div>
+    </section>
+    <script defer src="js/banda.js"></script>`;
 }
 
 // ---------- cabecera común ----------
@@ -282,7 +332,7 @@ function cabecera(nivel, actual = null) {
                 <li>${museo}</li>
             </ul>
         </div>
-    </nav>${cuentaAtras().replaceAll('{{P}}', p)}
+    </nav>${nivel === 'raiz' ? bandaUltimaHora() : ''}${cuentaAtras().replaceAll('{{P}}', p)}
 
 
     <!-- ESCUDOS OFICIALES DE LOS DIEZ CLUBES -->
@@ -394,10 +444,12 @@ ${sumario}
         </section>`;
 }
 
-function seccionUltimaHora() {
+async function seccionUltimaHora() {
   if (!edicion.ultima_hora) return '';
   const n = noticia(edicion.ultima_hora, 'Última hora');
-  return `        <!-- ULTIMA HORA -->
+  // Con foto y cuerpo: foto, titular, entradilla y «LEER NOTICIA COMPLETA». Sin ellos, solo titular y entradilla
+  if (!n.imagen && !(n.cuerpo || []).length) {
+    return `        <!-- ULTIMA HORA -->
         <section id="ultima-hora" class="ultima-hora">
             <div class="container ultima-hora__rejilla">
 
@@ -406,6 +458,28 @@ function seccionUltimaHora() {
                 <p class="lead">
                     ${esc(n.entradilla)}
                 </p>
+
+            </div>
+        </section>`;
+  }
+  let foto = '';
+  if (n.imagen) {
+    const { ancho, alto } = await medir(n.imagen.src);
+    foto = `
+                <figure class="ultima-hora__foto">
+                    <img src="${escAttr(n.imagen.src)}" alt="${escAttr(n.imagen.alt)}" width="${ancho}" height="${alto}" loading="lazy" decoding="async"${n.imagen.encuadre ? ` style="object-position: ${escAttr(n.imagen.encuadre)}"` : ''}>
+                </figure>
+`;
+  }
+  return `        <!-- ULTIMA HORA -->
+        <section id="ultima-hora" class="ultima-hora${foto ? ' ultima-hora--con-foto' : ''}">
+            <div class="container ultima-hora__rejilla">
+${foto}
+                <div class="ultima-hora__texto">
+                    <h2>ÚLTIMA HORA: ${esc(n.titular)}</h2>
+                    <p class="lead">${esc(n.entradilla)}</p>
+${completa(n, 20)}
+                </div>
 
             </div>
         </section>`;
@@ -545,7 +619,7 @@ async function seccionOrdenDelDia() {
                             >${entrevistaPieza ? `\n                            <p class="sello-entrevista">${ICONO_MICRO}<span>ENTREVISTA</span></p>` : ''}
                         </div>
                         <h3>${esc(n.titular)}</h3>${n.subtitulo ? `\n                        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}
-                        <p class="entradilla">${esc(n.entradilla)}</p>
+                        <p class="entradilla">${esc(n.entradilla)}</p>${actualizacion(n, 24)}
 ${completa(n, 24)}
                     </article>`);
   }
@@ -581,7 +655,7 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
     `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}${foto ? '' : ' noticia-lista--sin-foto'}"${atributos}>${foto}
     <div class="noticia-lista__texto">
         <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${n.subtitulo ? `\n        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}${meta ? `\n        ${meta}` : ''}
-        <p class="entradilla">${esc(n.entradilla)}</p>
+        <p class="entradilla">${esc(n.entradilla)}</p>${actualizacion(n, 8)}
 ${completa(n, 8, p)}
     </div>
 </article>`,
@@ -619,7 +693,7 @@ const archivadas = noticias.filter((n) => !vigentes.has(n.id));
 // Edición en la que se publicó cada noticia (la primera que la incluye)
 const edicionDe = new Map();
 for (const e of [...ediciones].sort((a, b) => a.numero - b.numero))
-  for (const id of [e.portada, e.ultima_hora, ...(e.orden_del_dia || []), ...(e.actualidad || [])]) if (id && !edicionDe.has(id)) edicionDe.set(id, e.numero);
+  for (const id of [e.portada, e.ultima_hora, ...(e.orden_del_dia || []), ...(e.actualidad || []), ...(e.retiradas || [])]) if (id && !edicionDe.has(id)) edicionDe.set(id, e.numero);
 const ordenHemeroteca = [...archivadas].sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.importancia - b.importancia));
 
 async function paginaHemeroteca() {
@@ -734,7 +808,7 @@ function indiceBusqueda() {
     origen: 'Liga Norteña',
     titulo: n.titular,
     entradilla: n.entradilla,
-    texto: [...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, ...[].concat(r ?? [])]), n.destacado || ''].join(' '),
+    texto: [...[].concat(n.actualizacion?.texto || []), ...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, ...[].concat(r ?? [])]), n.destacado || ''].join(' '),
     fecha: n.fecha,
     seccion: n.seccion,
     clubes: n.clubes || [],
@@ -993,6 +1067,47 @@ ${filas}
   return paginaBase({ titulo: 'Jornadas | El Diario Norteño', descripcion: 'Partidos y resultados de cada jornada de LaLiga EA Sports.', ruta: 'jornadas/', contenido });
 }
 
+// ---------- jugadores estrella (data/clubes.json › estrella) ----------
+// Una sola fuente para la ficha de cada club y para «ESTRELLAS DE LA TEMPORADA» del MUSEO
+const FUENTE_ESTRELLAS = 'Puntos de temporada en Biwenger (media AS y SofaScore), según FútbolFantasy, consultado el 21/12/2026.';
+function datosEstrella(c) {
+  const e = c.estrella;
+  if (!e) throw new Error(`data/clubes.json: el club ${c.id} no tiene "estrella"`);
+  for (const k of ['jugador', 'lema', 'texto', 'imagen', 'alt']) if (!e[k]) throw new Error(`data/clubes.json: a la estrella de ${c.id} le falta "${k}"`);
+  if (!Number.isInteger(e.puntos)) throw new Error(`data/clubes.json: los puntos de la estrella de ${c.id} tienen que ser un número entero`);
+  if (!fs.existsSync(path.join(RAIZ, e.imagen))) throw new Error(`data/clubes.json: falta la viñeta ${e.imagen} (${c.id})`);
+  return e;
+}
+async function estrellaFicha(c) {
+  const e = datosEstrella(c);
+  const { ancho, alto } = await medir(e.imagen);
+  return `<section class="club-panel club-estrella"><h3>JUGADOR ESTRELLA</h3><figure><img id="jugador-vineta" src="../${escAttr(e.imagen)}" alt="${escAttr(e.alt)}" width="${ancho}" height="${alto}" loading="lazy" decoding="async"><figcaption><strong>${esc(e.jugador)}</strong><span>${esc(e.lema)}</span></figcaption></figure><p class="club-estrella__texto">${esc(e.texto)}</p><p class="club-estrella__puntos"><strong>${e.puntos}</strong> puntos esta temporada</p><small>${esc(FUENTE_ESTRELLAS)}</small></section>`;
+}
+async function seccionEstrellasMuseo() {
+  const tarjetas = [];
+  for (const c of [...clubes].sort((a, b) => datosEstrella(b).puntos - datosEstrella(a).puntos)) {
+    const e = datosEstrella(c);
+    const { ancho, alto } = await medir(e.imagen);
+    tarjetas.push(`            <li class="estrella">
+                <a class="estrella__enlace" href="../clubes/${escAttr(c.id)}.html">
+                    <img class="estrella__vineta" src="../${escAttr(e.imagen)}" alt="${escAttr(e.alt)}" width="${ancho}" height="${alto}" loading="lazy" decoding="async">
+                    <span class="estrella__texto">
+                        <strong class="estrella__jugador">${esc(e.jugador)}</strong>
+                        <span class="estrella__lema">${esc(e.lema)}</span>
+                        <span class="estrella__datos"><span class="estrella__puntos">${e.puntos} puntos</span><span class="estrella__club">${esc(c.nombre)}</span></span>
+                    </span>
+                </a>
+            </li>`);
+  }
+  return `    <section class="museo__seccion museo__estrellas" id="estrellas" aria-labelledby="titulo-estrellas"><div class="container">
+        <div class="museo__titulo"><h3 id="titulo-estrellas">ESTRELLAS DE LA TEMPORADA</h3><p>El jugador estrella de cada club en la temporada ${TEMPORADA}, de más a menos puntos. Cada tarjeta lleva a la ficha de su club.</p></div>
+        <ul class="estrellas">
+${tarjetas.join('\n')}
+        </ul>
+        <p class="estrellas__fuente">${esc(FUENTE_ESTRELLAS)}</p>
+    </div></section>`;
+}
+
 // ---------- escritura ----------
 function inyectar(rel, bloques) {
   const p = path.join(RAIZ, rel);
@@ -1031,7 +1146,7 @@ anotar(
     OG: ogDe('index.html', ''),
     CABECERA: cabecera('raiz'),
     PORTADA: await seccionPortada(),
-    'ULTIMA-HORA': seccionUltimaHora(),
+    'ULTIMA-HORA': await seccionUltimaHora(),
     REALES: seccionReales(),
     CINTA: seccionCinta(),
     CLASIFICACION: seccionClasificacion(),
@@ -1042,9 +1157,9 @@ anotar(
 );
 for (const c of clubes) {
   const rel = `clubes/${c.id}.html`;
-  anotar(rel, inyectar(rel, { OG: ogDe(rel, rel), CABECERA: cabecera('sub', c.id), PIE: pie('sub') }));
+  anotar(rel, inyectar(rel, { OG: ogDe(rel, rel), CABECERA: cabecera('sub', c.id), ESTRELLA: await estrellaFicha(c), PIE: pie('sub') }));
 }
-anotar('MUSEO/index.html', inyectar('MUSEO/index.html', { OG: ogDe('MUSEO/index.html', 'MUSEO/'), CABECERA: cabecera('museo'), PIE: pie('sub') }));
+anotar('MUSEO/index.html', inyectar('MUSEO/index.html', { OG: ogDe('MUSEO/index.html', 'MUSEO/'), CABECERA: cabecera('museo'), ESTRELLAS: await seccionEstrellasMuseo(), PIE: pie('sub') }));
 // El índice se pide con una huella de su contenido: tras publicar una edición nadie ve el índice viejo de la caché
 const indiceTexto = JSON.stringify(indiceBusqueda(), null, 2) + '\n';
 const versionIndice = createHash('sha1').update(indiceTexto).digest('hex').slice(0, 8);

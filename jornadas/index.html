@@ -78,20 +78,20 @@
     </nav>
 
     <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
-    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
         <div class="container cuenta-atras__rejilla">
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
-                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>18</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-02T14:00:00+01:00" data-fecha>sábado, 2 de enero, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
                 <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Clausulazos cerrados</p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-01T14:00:00+01:00" data-fecha>viernes, 1 de enero, 14:00</time></p>
             </div>
-            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-17.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>17</span></a></p>
+            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-18.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>18</span></a><a class="boton-biwenger" href="https://biwenger.as.com/" rel="noopener"><img src="../assets/img/identidad/biwenger.webp" alt="" width="32" height="32" decoding="async"><span>Abrir Biwenger</span></a></p>
         </div>
     </section>
     <script defer src="../js/cuenta-atras.js"></script>
@@ -171,11 +171,11 @@
                     <li class="jornadas__item">
                         <a href="jornada-19.html"><span class="jornadas__numero">JORNADA 19</span><span class="jornadas__fechas">El domingo, 10 de enero</span><span class="jornadas__estado">Por jugar</span><span class="live" data-live data-jornada="19" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 19 en juego</span></span></a>
                     </li>
-                    <li class="jornadas__item">
-                        <a href="jornada-18.html"><span class="jornadas__numero">JORNADA 18</span><span class="jornadas__fechas">Del sábado, 2 de enero al lunes, 4 de enero</span><span class="jornadas__estado">Por jugar</span><span class="live" data-live data-jornada="18" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 18 en juego</span></span></a>
-                    </li>
                     <li class="jornadas__item jornadas__item--proxima">
-                        <a href="jornada-17.html"><span class="jornadas__numero">JORNADA 17</span><span class="jornadas__fechas">Del sábado, 19 de diciembre al lunes, 21 de diciembre</span><span class="jornadas__estado">Próxima</span><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></a>
+                        <a href="jornada-18.html"><span class="jornadas__numero">JORNADA 18</span><span class="jornadas__fechas">Del sábado, 2 de enero al lunes, 4 de enero</span><span class="jornadas__estado">Próxima</span><span class="live" data-live data-jornada="18" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 18 en juego</span></span></a>
+                    </li>
+                    <li class="jornadas__item jornadas__item--pasada">
+                        <a href="jornada-17.html"><span class="jornadas__numero">JORNADA 17</span><span class="jornadas__fechas">Del sábado, 19 de diciembre al lunes, 21 de diciembre</span><span class="jornadas__estado">Jugada</span><span class="live" data-live data-jornada="17" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></a>
                     </li>
                     <li class="jornadas__item jornadas__item--pasada">
                         <a href="jornada-16.html"><span class="jornadas__numero">JORNADA 16</span><span class="jornadas__fechas">Del viernes, 11 de diciembre al lunes, 14 de diciembre</span><span class="jornadas__estado">Jugada</span><span class="live" data-live data-jornada="16" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 16 en juego</span></span></a>
@@ -187,7 +187,7 @@
                         <a href="jornada-14.html"><span class="jornadas__numero">JORNADA 14</span><span class="jornadas__fechas">Del viernes, 27 de noviembre al lunes, 30 de noviembre</span><span class="jornadas__estado">Jugada</span><span class="live" data-live data-jornada="14" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 14 en juego</span></span></a>
                     </li>
                 </ul>
-                <p class="jornada__fuente">Datos de laliga.com, actualizados el 21 de diciembre a las 19:00.</p>
+                <p class="jornada__fuente">Datos de laliga.com, actualizados el 21 de diciembre a las 23:00.</p>
             </div>
         </section>
     </main>

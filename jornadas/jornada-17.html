@@ -78,20 +78,20 @@
     </nav>
 
     <!-- CONTADORES DE JORNADA: la fecha y la hora en texto; js/cuenta-atras.js añade la cuenta atrás -->
-    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:17,&quot;inicio&quot;:&quot;2026-12-19T14:00:00+01:00&quot;},{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
+    <section class="cuenta-atras" aria-labelledby="cuenta-atras-titulo" data-cuenta-atras data-jornadas="[{&quot;numero&quot;:18,&quot;inicio&quot;:&quot;2027-01-02T14:00:00+01:00&quot;},{&quot;numero&quot;:19,&quot;inicio&quot;:&quot;2027-01-08T21:00:00+01:00&quot;}]" data-en-juego-h="72">
         <div class="container cuenta-atras__rejilla">
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
-                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>18</span></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-02T14:00:00+01:00" data-fecha>sábado, 2 de enero, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
                 <p class="cuenta-atras__etiqueta">Cierre de clausulazos</p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Clausulazos cerrados</p>
-                <p class="cuenta-atras__fecha"><time datetime="2026-12-18T14:00:00+01:00" data-fecha>viernes, 18 de diciembre, 14:00</time></p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj hidden></p>
+                <p class="cuenta-atras__fecha"><time datetime="2027-01-01T14:00:00+01:00" data-fecha>viernes, 1 de enero, 14:00</time></p>
             </div>
-            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-17.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>17</span></a></p>
+            <p class="cuenta-atras__partidos"><a href="../jornadas/jornada-18.html" data-enlace-jornada data-base="../">Partidos de la jornada <span data-numero>18</span></a><a class="boton-biwenger" href="https://biwenger.as.com/" rel="noopener"><img src="../assets/img/identidad/biwenger.webp" alt="" width="32" height="32" decoding="async"><span>Abrir Biwenger</span></a></p>
         </div>
     </section>
     <script defer src="../js/cuenta-atras.js"></script>
@@ -166,10 +166,29 @@
                     <a href="jornada-18.html" rel="next">Jornada 18</a>
                 </nav>
                 <div class="jornada__cabeza">
-                    <h2 id="titulo-jornada">JORNADA 17 <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></h2>
-                    <p class="lead">Del sábado, 19 de diciembre al lunes, 21 de diciembre. 9 de 10 partidos jugados.</p>
+                    <h2 id="titulo-jornada">JORNADA 17 <span class="live" data-live data-jornada="17" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></h2>
+                    <p class="lead">Del sábado, 19 de diciembre al lunes, 21 de diciembre. Jornada terminada.</p>
                 </div>
-
+                <section class="jornada__fuera" aria-labelledby="titulo-fantasy">
+                    <h3 id="titulo-fantasy">RESULTADOS LIGA NORTEÑA</h3>
+                    <table class="tabla-clasificacion">
+                        <caption>Jornada 17 · Biwenger</caption>
+                        <thead><tr><th scope="col" class="tabla-clasificacion__pos">POS.</th><th scope="col">EQUIPO</th><th scope="col" class="tabla-clasificacion__puntos">PUNTOS</th></tr></thead>
+                        <tbody>
+                            <tr><td class="tabla-clasificacion__pos">1</td><th scope="row"><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></th><td class="tabla-clasificacion__puntos">67</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">1</td><th scope="row"><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></th><td class="tabla-clasificacion__puntos">67</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">3</td><th scope="row"><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></th><td class="tabla-clasificacion__puntos">59</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">4</td><th scope="row"><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></th><td class="tabla-clasificacion__puntos">57</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">5</td><th scope="row"><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></th><td class="tabla-clasificacion__puntos">55</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">6</td><th scope="row"><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></th><td class="tabla-clasificacion__puntos">41</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">7</td><th scope="row"><a href="../clubes/osos.html">OSOS</a></th><td class="tabla-clasificacion__puntos">39</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">8</td><th scope="row"><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></th><td class="tabla-clasificacion__puntos">32</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">9</td><th scope="row"><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></th><td class="tabla-clasificacion__puntos">29</td></tr>
+                            <tr><td class="tabla-clasificacion__pos">10</td><th scope="row"><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></th><td class="tabla-clasificacion__puntos">24</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="jornada__fuente">Fuente: captura de Biwenger facilitada por el usuario.</p>
+                </section>
                 <div class="partidos-jornada" aria-label="Partidos de la jornada 17">
                     <section class="dia-partidos" aria-label="sábado, 19 de diciembre">
                         <h3 class="dia-partidos__fecha">sábado, 19 de diciembre</h3>
@@ -256,27 +275,25 @@
                     <section class="dia-partidos" aria-label="lunes, 21 de diciembre">
                         <h3 class="dia-partidos__fecha">lunes, 21 de diciembre</h3>
                         <ul class="partidos">
-                            <li class="partido" data-inicio="2026-12-21T21:00:00+01:00">
-                                <p class="partido__estado" data-estado><time class="partido__hora" datetime="2026-12-21T21:00:00+01:00">21:00</time></p>
-                                <div class="partido__equipos" aria-label="Athletic Club contra Real Betis">
-                                    <p class="partido__equipo"><span class="partido__nombre">Athletic Club</span><span class="partido__goles"></span></p>
-                                    <p class="partido__equipo"><span class="partido__nombre">Real Betis</span><span class="partido__goles"></span></p>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Athletic Club 2, Real Betis 1">
+                                    <p class="partido__equipo partido__equipo--gana"><span class="partido__nombre">Athletic Club</span><span class="partido__goles">2</span></p>
+                                    <p class="partido__equipo partido__equipo--pierde"><span class="partido__nombre">Real Betis</span><span class="partido__goles">1</span></p>
                                 </div>
-                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-athletic-club-real-betis-17" target="_blank" rel="noopener"><span>Ficha</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Athletic Club contra Real Betis, en LaLiga (se abre en otra pestaña)</span></a>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-athletic-club-real-betis-17" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Athletic Club contra Real Betis, en LaLiga (se abre en otra pestaña)</span></a>
                             </li>
                         </ul>
                     </section>
                 </div>
                 <script defer src="../js/jornada.js"></script>
                 <section class="jornada__fuera" aria-labelledby="titulo-fuera">
-                    <h3 id="titulo-fuera">PARA ALINEAR</h3>
+                    <h3 id="titulo-fuera">PARA REPASAR</h3>
                     <ul class="jornada__enlaces">
-                        <li><a href="https://www.futbolfantasy.com/laliga/posibles-alineaciones" target="_blank" rel="noopener">Alineaciones probables en FútbolFantasy<span class="visually-hidden"> (se abre en otra pestaña)</span></a></li>
-                        <li><a href="https://www.jornadaperfecta.com/onces-posibles/" target="_blank" rel="noopener">Onces posibles en Jornada Perfecta<span class="visually-hidden"> (se abre en otra pestaña)</span></a></li>
                         <li><a href="https://www.jornadaperfecta.com/puntos/" target="_blank" rel="noopener">Puntos fantasy en Jornada Perfecta<span class="visually-hidden"> (se abre en otra pestaña)</span></a></li>
                         <li><a href="https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-17" target="_blank" rel="noopener">Jornada 17 en LaLiga<span class="visually-hidden"> (se abre en otra pestaña)</span></a></li>
                     </ul>
-                    <p class="jornada__fuente">Partidos y resultados de laliga.com, actualizados el 21 de diciembre a las 19:00. Los enlaces llevan a webs externas.</p>
+                    <p class="jornada__fuente">Partidos y resultados de laliga.com, actualizados el 21 de diciembre a las 23:00. Los enlaces llevan a webs externas.</p>
                 </section>
             </div>
         </section>

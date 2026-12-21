@@ -1,19 +1,12 @@
-{
-  "jornada": 17,
-  "actualizado": "2026-12-21",
-  "fuente": "manual",
-  "estado": "provisional",
-  "nota": "a falta del Athletic Club-Real Betis de esta noche (21:00)",
+{ "jornada": 17, "actualizado": "2026-12-21", "fuente": "manual", "estado": "final",
   "equipos": [
-    { "pos": 1, "pos_anterior": 1, "club": "alvaro-camus", "puntos": 879, "jornada_puntos": 60 },
-    { "pos": 2, "pos_anterior": 2, "club": "botafogo-fc", "puntos": 812, "jornada_puntos": 54 },
-    { "pos": 3, "pos_anterior": 3, "club": "real-calvitos-fc", "puntos": 778, "jornada_puntos": 41 },
-    { "pos": 4, "pos_anterior": 4, "club": "osos", "puntos": 748, "jornada_puntos": 33 },
-    { "pos": 5, "pos_anterior": 6, "club": "losrizosdemicabesa", "puntos": 730, "jornada_puntos": 47 },
-    { "pos": 6, "pos_anterior": 5, "club": "king-bchitto", "puntos": 730, "jornada_puntos": 27 },
-    { "pos": 7, "pos_anterior": 7, "club": "rajadores-del-futbol", "puntos": 674, "jornada_puntos": 59 },
-    { "pos": 8, "pos_anterior": 9, "club": "sevi-blinders", "puntos": 648, "jornada_puntos": 47 },
-    { "pos": 9, "pos_anterior": 8, "club": "king-in-the-north", "puntos": 634, "jornada_puntos": 23 },
-    { "pos": 10, "pos_anterior": 10, "club": "florentino-diversion", "puntos": 500, "jornada_puntos": 27 }
-  ]
-}
+    {"pos": 1, "pos_anterior": 1, "club": "alvaro-camus", "puntos": 886, "jornada_puntos": 67},
+    {"pos": 2, "pos_anterior": 2, "club": "botafogo-fc", "puntos": 815, "jornada_puntos": 57},
+    {"pos": 3, "pos_anterior": 3, "club": "real-calvitos-fc", "puntos": 778, "jornada_puntos": 41},
+    {"pos": 4, "pos_anterior": 4, "club": "osos", "puntos": 754, "jornada_puntos": 39},
+    {"pos": 5, "pos_anterior": 6, "club": "losrizosdemicabesa", "puntos": 738, "jornada_puntos": 55},
+    {"pos": 6, "pos_anterior": 5, "club": "king-bchitto", "puntos": 735, "jornada_puntos": 32},
+    {"pos": 7, "pos_anterior": 7, "club": "rajadores-del-futbol", "puntos": 682, "jornada_puntos": 67},
+    {"pos": 8, "pos_anterior": 9, "club": "sevi-blinders", "puntos": 660, "jornada_puntos": 59},
+    {"pos": 9, "pos_anterior": 8, "club": "king-in-the-north", "puntos": 635, "jornada_puntos": 24},
+    {"pos": 10, "pos_anterior": 10, "club": "florentino-diversion", "puntos": 502, "jornada_puntos": 29} ] }

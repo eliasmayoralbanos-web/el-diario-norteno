@@ -233,6 +233,37 @@
     "jornada": 16
   },
   {
+    "id": "2026-12-21-ferrin-clausula-a-guler",
+    "fecha": "2026-12-21",
+    "seccion": "ultima-hora",
+    "importancia": 1,
+    "titular": "EL CAZADOR, CAZADO: FERRIN CLAUSULA A GÜLER Y VACÍA LA PECERA",
+    "subtitulo": "",
+    "entradilla": "RAJADORES DEL FÚTBOL rompe la hucha y se lleva a la joya de LOSRIZOSDEMICABESA. El mercado está que arde y los clubes empiezan a proteger a sus estrellas.",
+    "banda": "El mercado está que arde. RAJADORES DEL FÚTBOL ejecuta la cláusula de Arda Güler y deja a LOSRIZOSDEMICABESA sin su pulpo mágico. Los equipos de la liga ya comienzan a proteger a sus jugadores estrella. Los clausulazos se cierran el 1 de enero a las 14:00.",
+    "cuerpo": [
+      "La hucha tenía un plan. Mientras la liga se preguntaba para qué ahorraba tanto Ferrin, RAJADORES DEL FÚTBOL ha respondido con un clausulazo: Arda Güler deja LOSRIZOSDEMICABESA y cambia los tentáculos por la cresta.",
+      "El golpe tiene algo de justicia poética. El Pelas acababa de pagar más de 50 millones para arrancar a Raphinha de OSOS y ahora descubre lo que se siente al otro lado del cheque. Conserva al brasileño, pero pierde al futbolista que presidía su ficha de club como «El Pulpo Mágico».",
+      "El mercado está que arde. Raphinha, Galarreta y ahora Güler: nadie se siente a salvo, y los equipos ya comienzan a proteger a sus jugadores estrella. Queda tiempo para el siguiente susto: los clausulazos se cierran el 1 de enero a las 14:00."
+    ],
+    "clubes": [
+      "rajadores-del-futbol",
+      "losrizosdemicabesa"
+    ],
+    "personas": [
+      "ferrin",
+      "el-pelas"
+    ],
+    "imagen": {
+      "src": "assets/img/noticias/2026-12-21-ferrin-guler.webp",
+      "og": "assets/img/noticias/2026-12-21-ferrin-guler-og.webp",
+      "encuadre": "50% 30%",
+      "alt": "Ferrin, presidente de RAJADORES DEL FÚTBOL, sonríe con la camiseta de Güler con el 15 mientras El Pelas, presidente de LOSRIZOSDEMICABESA, se lleva las manos a la gorra de capitán"
+    },
+    "tipo": "satira",
+    "jornada": 17
+  },
+  {
     "id": "2026-12-21-clausulazos-hasta-el-1-de-enero",
     "fecha": "2026-12-21",
     "seccion": "ultima-hora",
@@ -269,13 +300,20 @@
       "ferrin"
     ],
     "imagen": {
-      "src": "assets/img/noticias/2026-12-21-coque-galarreta.webp",
-      "og": "assets/img/noticias/2026-12-21-coque-galarreta-og.webp",
+      "src": "assets/img/noticias/2026-12-21-coque-galarreta-lesion.webp",
+      "og": "assets/img/noticias/2026-12-21-coque-galarreta-lesion-og.webp",
       "encuadre": "50% 20%",
-      "alt": "Coque, presidente de KING IN THE NORTH, con traje y gafas, muestra una camiseta blanca con el nombre de Galarreta"
+      "alt": "Coque, presidente de KING IN THE NORTH, llora tras sus gafas mientras sostiene la camiseta de Galarreta, con una fila de fichas de dominó caídas sobre la mesa del despacho"
     },
     "tipo": "satira",
-    "jornada": 16
+    "jornada": 16,
+    "actualizacion": {
+      "fecha": "2026-12-21",
+      "texto": [
+        "El invierno llegó al norte, pero la enfermería llegó antes. Galarreta no aguantó ni la primera parte: se lesionó antes del descanso y dejó a Coque con la camiseta recién estrenada entre las manos y una lágrima detrás de las gafas.",
+        "KING IN THE NORTH firmó 24 puntos, la peor cifra de la jornada 17, y cae al noveno puesto con 635. El vecino de arriba, al que había dejado sin centrocampista, sumó 67 y ya le saca 47. Ferrin cobró 5,2 millones y encima ganó la partida. Moraleja del norte: la cláusula no incluye seguro médico."
+      ]
+    }
   },
   {
     "id": "2026-12-21-juan-en-el-divan",
@@ -474,7 +512,7 @@
     "entradilla": "FLORENTINO DIVERSIÓN sigue último y su presidente no da señales de vida desde hace un mes.",
     "cuerpo": [
       "El último rastro de Ferro en la Liga Norteña tiene ya un mes. Desde entonces, ni una entrada en la aplicación, ni una puja, ni un cambio en el once: FLORENTINO DIVERSIÓN compite con el piloto automático puesto.",
-      "El piloto automático firma 27 puntos en la jornada 17, a falta del Athletic Club-Real Betis, y 500 en total. Es último, a 134 puntos del noveno, KING IN THE NORTH, y a 379 del líder, ALVARO CAMUS. Tras la jornada 14, la distancia con la novena plaza era de 85 puntos.",
+      "El piloto automático firma 29 puntos en la jornada 17 y 502 en total. Es último, a 133 puntos del noveno, KING IN THE NORTH, y a 384 del líder, ALVARO CAMUS. Tras la jornada 14, la distancia con la novena plaza era de 85 puntos.",
       "En la redacción se barajan tres hipótesis: retiro espiritual, contraseña olvidada o una estrategia tan avanzada que el resto de la liga todavía no alcanza a entenderla. Mientras tanto, la afición de FLORENTINO DIVERSIÓN solo pide lo único que nadie puede fichar por él: que su presidente vuelva a abrir la aplicación."
     ],
     "clubes": [

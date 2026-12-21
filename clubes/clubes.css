@@ -78,3 +78,9 @@
   .club-medallas p { font-size: var(--text-xs); }
   .club-ficha__hero h2 { font-size: clamp(2.4rem, 10vw, 4.5rem); }
 }
+
+/* Jugador estrella (data/clubes.json › estrella): texto y puntos bajo la viñeta */
+.club-estrella__texto { margin: var(--space-md) 0 0; }
+.club-estrella__puntos { margin: var(--space-xs) 0 0; font-size: var(--text-sm); }
+.club-estrella__puntos strong { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); color: var(--club-accent); margin-right: var(--space-2xs); }
+.tema-press .club-estrella__puntos strong { color: var(--color-accent-deep); }

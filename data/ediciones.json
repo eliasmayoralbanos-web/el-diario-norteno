@@ -20,10 +20,10 @@
   {
     "numero": 2,
     "fecha": "2026-12-21",
-    "jornada": 16,
+    "jornada": 17,
     "portada": "2026-12-21-pulpo-contra-oso",
     "imagen_portada": "assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso.webp",
-    "ultima_hora": "2026-12-21-clausulazos-hasta-el-1-de-enero",
+    "ultima_hora": "2026-12-21-ferrin-clausula-a-guler",
     "orden_del_dia": [
       "2026-12-21-king-in-the-north-clausula-a-galarreta",
       "2026-12-21-juan-en-el-divan"
@@ -32,6 +32,9 @@
       "2026-12-21-rajadores-impasible-y-calculador",
       "2026-12-21-flipao-asalta-la-segunda-plaza",
       "2026-12-21-ferro-en-paradero-desconocido"
+    ],
+    "retiradas": [
+      "2026-12-21-clausulazos-hasta-el-1-de-enero"
     ]
   }
 ]

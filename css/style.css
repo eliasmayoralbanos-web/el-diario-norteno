@@ -1313,3 +1313,127 @@ th.tabla-clasificacion__jornada, th.tabla-clasificacion__puntos { padding-inline
   .tabla-clasificacion thead th { font-size: var(--text-sm); }
   .tabla-clasificacion__equipo { gap: var(--space-2xs); }
 }
+
+/* ======================================================================
+   Edición 2, cierre de la jornada 17: banda ÚLTIMA HORA (js/banda.js),
+   botón «Abrir Biwenger» en los contadores y última hora con foto
+   ====================================================================== */
+
+/* ---------- Banda ÚLTIMA HORA: bajo el menú, solo en la portada ---------- */
+.banda { background: var(--color-ink); color: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-accent); }
+.banda__barra {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, max-content) minmax(0, 1fr) auto;
+  grid-template-areas: "rotulo alerta titular cinta pausa";
+  align-items: center;
+  column-gap: var(--space-md);
+  min-height: 48px;
+}
+.banda__rotulo {
+  grid-area: rotulo; align-self: stretch; display: flex; align-items: center;
+  margin: 0 0 0 calc(var(--space-sm) * -1); padding: 0 var(--space-sm);
+  background: var(--color-accent); color: var(--color-accent-ink);
+  font: var(--display-weight) var(--text-md)/1 var(--font-display); white-space: nowrap;
+}
+.banda__alerta { grid-area: alerta; position: relative; display: block; width: 1.5rem; height: 1.5rem; flex: none; }
+.banda__alerta svg { position: relative; display: block; width: 100%; height: 100%; }
+.banda__alerta-fondo { fill: var(--color-paper); }
+.banda__alerta-triangulo { fill: var(--color-accent); }
+.banda__alerta-signo { fill: var(--color-accent-ink); }
+/* Halo rojo que late: un ciclo cada 1,6 s (menos de un destello por segundo); solo transform y opacity */
+.banda__alerta::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent);
+  opacity: 0; animation: banda-halo 1.6s var(--ease-out) infinite; pointer-events: none;
+}
+@keyframes banda-halo { 0% { opacity: 0.85; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+.banda__titular {
+  grid-area: titular; color: var(--color-paper); text-decoration: none;
+  font: var(--display-weight) var(--text-md)/1.15 var(--font-display); text-transform: uppercase; text-wrap: balance;
+}
+.banda__titular:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.banda__titular:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: 3px; }
+.banda__cinta {
+  grid-area: cinta; overflow: hidden; min-width: 0;
+  padding-left: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule-on-ink);
+}
+.banda__pista { display: flex; width: max-content; animation: banda-desliza var(--banda-duracion, 40s) linear infinite; }
+.banda__texto { flex: none; margin: 0; padding-right: var(--space-2xl); color: var(--color-muted-on-ink); font-size: var(--text-sm); line-height: 48px; white-space: nowrap; }
+@keyframes banda-desliza { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Se para al pasar el ratón, al recibir el foco o con el botón (que también para el icono) */
+.banda:hover .banda__pista, .banda:focus-within .banda__pista, .banda--pausada .banda__pista { animation-play-state: paused; }
+.banda--pausada .banda__alerta::before { animation-play-state: paused; opacity: 0; }
+.banda__pausa {
+  grid-area: pausa; display: inline-flex; align-items: center; gap: var(--space-2xs);
+  min-height: 44px; margin: 0; padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-on-ink); border-radius: var(--radius-card);
+  background: none; color: var(--color-paper); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.banda__pausa[hidden] { display: none; }
+.banda__pausa:hover { background: var(--color-ink-2); }
+.banda__pausa:active { transform: translateY(1px); }
+.banda__pausa:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: 2px; }
+.banda__pausa-icono { width: 1rem; height: 1rem; fill: currentColor; }
+.banda__icono-seguir, .banda--pausada .banda__icono-pausa { display: none; }
+.banda--pausada .banda__icono-seguir { display: inline; }
+
+/* Movimiento reducido: sin animación, resumen quieto y completo en varias líneas, sin copia ni botón */
+@media (prefers-reduced-motion: reduce) {
+  .banda__alerta::before { animation: none; opacity: 0; }
+  .banda__pista { display: block; animation: none; transform: none; width: auto; }
+  .banda__texto { padding-right: 0; line-height: 1.45; padding-block: var(--space-xs); white-space: normal; }
+  .banda__texto--copia, .banda__pausa { display: none; }
+}
+
+@media (max-width: 60rem) {
+  .banda__barra {
+    /* La cinta abarca la columna flexible: así su ancho no ensancha las columnas del rótulo y el icono */
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "rotulo alerta titular titular" "cinta cinta cinta pausa";
+    column-gap: var(--space-sm);
+  }
+  .banda__rotulo { align-self: start; min-height: 44px; margin-left: 0; }
+  .banda__titular { padding-block: var(--space-xs); }
+  .banda__cinta { padding-left: 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule-on-ink); }
+  /* Sin JavaScript no hay botón: el resumen ocupa toda la fila */
+  .banda__barra:has(.banda__pausa[hidden]) .banda__cinta { grid-column: 1 / -1; }
+  .banda__pausa { border-color: transparent; }
+  .banda__texto { line-height: 44px; }
+}
+@media (max-width: 60rem) and (prefers-reduced-motion: reduce) {
+  .banda__cinta { grid-column: 1 / -1; }
+  .banda__texto { line-height: 1.45; }
+}
+
+/* ---------- Contadores: botón «Abrir Biwenger» junto a los partidos de la jornada ---------- */
+.cuenta-atras__partidos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
+.boton-biwenger {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  min-height: 44px; padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-2xs);
+  border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card);
+  color: var(--color-ink); font: var(--display-weight) var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.boton-biwenger img { width: 32px; height: 32px; border-radius: var(--radius-card); }
+.boton-biwenger:not(:has(img)) { padding-left: var(--space-sm); }
+.boton-biwenger:hover { background: var(--color-ink); color: var(--color-paper); }
+.boton-biwenger:active { transform: translateY(1px); }
+.boton-biwenger:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 40rem) { .boton-biwenger { font-size: var(--text-sm); } }
+
+/* ---------- Última hora con foto: foto a la izquierda, texto y noticia completa a la derecha ---------- */
+.ultima-hora--con-foto .ultima-hora__rejilla { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.ultima-hora__foto { margin: 0; }
+.ultima-hora__foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.ultima-hora__texto { display: grid; gap: var(--space-md); min-width: 0; }
+.ultima-hora__texto h2 { max-width: 20ch; }
+@media (max-width: 60rem) { .ultima-hora--con-foto .ultima-hora__rejilla { grid-template-columns: minmax(0, 1fr); } }
+
+/* Actualización de una noticia ya publicada (noticias.json › actualizacion) */
+.actualizacion { margin: var(--space-sm) 0; padding: var(--space-sm) var(--space-md); border-left: 4px solid var(--color-accent); background: var(--color-paper-2); }
+.actualizacion p { margin: 0; }
+.actualizacion p + p { margin-top: var(--space-xs); }
+.actualizacion__etiqueta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); margin-bottom: var(--space-xs) !important; color: var(--color-accent-deep); font-size: var(--text-sm); }
+.actualizacion__etiqueta strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-md); }
+.actualizacion__etiqueta time { color: var(--color-muted); }
+.actualizacion__etiqueta .icono { width: 1.1em; height: 1.1em; fill: currentColor; }
