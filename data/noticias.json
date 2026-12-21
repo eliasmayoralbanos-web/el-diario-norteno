@@ -282,13 +282,13 @@
     "fecha": "2026-12-21",
     "seccion": "orden-del-dia",
     "importancia": 2,
-    "titular": "JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA",
-    "subtitulo": "Entrevista al presidente de OSOS tras el clausulazo de Raphinha",
-    "entradilla": "El Diario Norteño envió diez preguntas al presidente de OSOS. Al cierre de esta edición, no ha contestado.",
+    "titular": "JUAN, EN EL DIVÁN: «LA VENGANZA ES UN PLATO QUE SE SIRVE FRÍO»",
+    "subtitulo": "Entrevista en exclusiva a D. Juan Hervella, presidente, director general y propietario de OSOS, tras el clausulazo de Raphinha",
+    "entradilla": "El presidente de OSOS responde a las diez preguntas de El Diario Norteño. Sin rencor, sin prisa y con unas condiciones de conservación extraordinarias en la montaña palentina.",
     "cuerpo": [
-      "Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Son algunas de las diez preguntas que esperan en la mesa de Juan Hervella, presidente, director general y propietario de OSOS.",
-      "El diván está reservado y la grabadora, encendida. Si el oso sale de la hibernación, sus respuestas se publicarán íntegras."
+      "Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Juan Hervella, presidente, director general y propietario de OSOS, contesta a las diez preguntas de El Diario Norteño."
     ],
+    "destacado": "Quizá hayan tenido el acierto de encontrarnos en plena hibernación. Conviene recordar, sin embargo, con cuánto apetito despierta un oso en primavera.",
     "clubes": [
       "osos",
       "losrizosdemicabesa"
@@ -306,49 +306,102 @@
     "tipo": "satira",
     "jornada": 16,
     "formato": "entrevista",
-    "respuestas": "pendientes",
     "entrevista": [
       {
         "p": "Señor Hervella, la marcha de Raphinha ha supuesto uno de los movimientos más sonados del mercado norteño. ¿Cómo recibió la noticia del clausulazo y qué sintió al perder a una de las grandes estrellas de Osos?",
-        "r": null
+        "r": [
+          "Curiosamente, me encontraba cenando con el presidente de otra institución de nuestra querida competición, cuya identidad, por elemental discreción, me permitirán reservarme.",
+          "Recibí la noticia con cierta sorpresa. Más por la procedencia de la operación que por la decisión del futbolista.",
+          "En cuanto a Raphinha, hacía tiempo que apreciábamos en él ciertos aires de mercenario, tanto en su estética como, lo que resulta bastante más preocupante, en sus formas.",
+          "Ya sabe usted lo que se dice acerca de quiénes son los primeros en abandonar un barco. Lo verdaderamente curioso es que el nuestro navegaba perfectamente."
+        ]
       },
       {
         "p": "Más allá del impacto emocional, ¿qué supone deportivamente la pérdida de Raphinha para Osos? ¿Considera que el equipo tiene recursos suficientes para cubrir su ausencia?",
-        "r": null
+        "r": [
+          "Sería profundamente necio negar la extraordinaria calidad futbolística de Raphinha. Es una baja importante y así la asumimos.",
+          "Ahora bien, en Osos procuramos que la importancia de un futbolista jamás sea proporcional a nuestra dependencia de él.",
+          "Queremos jugadores comprometidos, satisfechos y orgullosos de vestir esta camiseta. Para quienes alberguen otras aspiraciones, tenemos la saludable costumbre de no entorpecer su salida.",
+          "Disponemos de recursos, criterio y, desde hace unas horas, de una liquidez francamente envidiable."
+        ]
       },
       {
         "p": "Usted conoce mejor que nadie el funcionamiento de su institución. ¿Qué mensaje de tranquilidad trasladaría a los aficionados que temen que la salida de Raphinha debilite las aspiraciones del club?",
-        "r": null
+        "r": [
+          "Les pediría la misma confianza que depositaron en nosotros cuando condujimos a esta institución a conquistar el campeonato.",
+          "Sabemos lo que significa ganar esta competición. Algunos, por fortuna, podemos hablar de ello en pasado y aspirar a repetirlo en el futuro.",
+          "Nuestra filosofía se sustenta en una gestión financiera rigurosa, una plantilla equilibrada y una dirección deportiva con criterio.",
+          "Y permítame una pequeña reflexión de carácter zoológico. Quizá nuestros adversarios hayan tenido el acierto de encontrarnos en plena hibernación. Conviene recordar, sin embargo, que la primavera termina llegando y que los osos despertamos con bastante más hambre de la que teníamos al acostarnos."
+        ]
       },
       {
         "p": "Un clausulazo es una operación perfectamente legítima dentro del reglamento, pero no siempre resulta agradable entre competidores. ¿Considera que Los Rizos actuó con elegancia institucional o cree que existen ciertos códigos no escritos que deberían respetarse?",
-        "r": null
+        "r": [
+          "El reglamento establece lo que uno puede hacer. La educación, lo que uno debería hacer.",
+          "La operación es absolutamente legítima y jamás discutiremos su legalidad. Ahora bien, entre dos presidencias que mantenían una relación de especial confianza, habría agradecido una llamada previa.",
+          "Probablemente habríamos alcanzado un acuerdo considerablemente más beneficioso para ambas partes.",
+          "La elegancia institucional tiene, además, una particularidad maravillosa. Es gratuita. De ahí que me sorprenda tanto que algunas entidades decidan prescindir de ella."
+        ]
       },
       {
         "p": "Algunos podrían interpretar que perder a una estrella mediante su cláusula evidencia una falta de previsión de la directiva. ¿Asume alguna responsabilidad personal por no haber blindado suficientemente a Raphinha?",
-        "r": null
+        "r": [
+          "Naturalmente. La responsabilidad última de cuanto sucede en esta institución recae sobre mi persona, tanto en los éxitos como en los desaciertos.",
+          "Es posible que la cláusula fuese algo ajustada y que debiéramos haber protegido mejor nuestros intereses.",
+          "Aunque, siendo absolutamente sincero, probablemente mi mayor error de cálculo haya consistido en sobrevalorar la caballerosidad de determinados colegas de profesión.",
+          "Ambas cuestiones son perfectamente subsanables."
+        ]
       },
       {
-        "p": "Los Rizos no se ha llevado simplemente a un gran futbolista: ha reforzado su plantilla debilitando simultáneamente a un rival. ¿Cree que fue una oportunidad de mercado o una operación calculada específicamente para perjudicar a Osos?",
-        "r": null
+        "p": "Los Rizos no se ha llevado simplemente a un gran futbolista. Ha reforzado su plantilla debilitando simultáneamente a un rival. ¿Cree que fue una oportunidad de mercado o una operación calculada específicamente para perjudicar a Osos?",
+        "r": [
+          "Prefiero pensar que se trató de una oportunidad de mercado. Atribuirle una operación de semejante complejidad estratégica sería conceder a su dirección deportiva un mérito que, por el momento, carezco de elementos suficientes para reconocerle.",
+          "En cualquier caso, el tiempo determinará quién ha salido realmente fortalecido de esta operación.",
+          "De momento, ellos tienen al futbolista y nosotros, el dinero. Veremos quién administra mejor lo recibido."
+        ]
       },
       {
         "p": "Señor Hervella, ¿considera que Los Rizos ha demostrado una mayor ambición deportiva con esta operación, o simplemente una forma de competir que usted jamás estaría dispuesto a reproducir?",
-        "r": null
+        "r": [
+          "La ambición deportiva se demuestra a lo largo de una temporada y, preferiblemente, se acredita en las vitrinas.",
+          "No tengo absolutamente nada en contra de ejecutar cláusulas de rescisión. Son un instrumento legítimo de nuestra competición y sería absurdo renunciar a ellas.",
+          "Lo que sí considero es que existen determinadas formas de proceder cuando uno mantiene relaciones de confianza con otras instituciones.",
+          "En Osos aspiramos a ganar y, si es posible, a conservar los modales durante el proceso."
+        ]
       },
       {
         "p": "Si mañana tuviera la oportunidad de ejecutar un clausulazo sobre la principal estrella de Los Rizos, ¿lo haría sin dudarlo o considera que Osos debe mantenerse fiel a unos principios institucionales diferentes?",
-        "r": null
+        "r": [
+          "Si la operación resultase deportiva y económicamente interesante para Osos, la ejecutaría con absoluta tranquilidad.",
+          "Jamás comprometería recursos de esta institución para satisfacer una cuestión de índole personal. El revanchismo es un pésimo asesor financiero.",
+          "Por otra parte, siempre he considerado que la venganza es un plato que se sirve frío. Y comprenderá usted que, residiendo en la montaña palentina, disponemos de unas condiciones de conservación extraordinarias."
+        ]
       },
       {
         "p": "Después de lo ocurrido con Raphinha, ¿sigue considerando a Los Rizos un rival respetable con el que mantener relaciones cordiales, o este movimiento ha marcado un antes y un después entre ambas directivas?",
-        "r": null
+        "r": [
+          "Mi afecto personal por su presidente permanece absolutamente intacto. Es una persona a la que aprecio enormemente y con la que espero seguir compartiendo mesa, mantel y excelentes sobremesas durante muchos años.",
+          "En el ámbito institucional, sin embargo, hemos considerado oportuno adoptar ciertas medidas cautelares.",
+          "Seguiremos manteniendo unas relaciones exquisitamente cordiales, aunque en adelante procuraremos leer con algo más de detenimiento la letra pequeña.",
+          "La amistad permanece intacta. La confianza institucional ha sufrido una ligera corrección a la baja."
+        ]
       },
       {
         "p": "Señor Hervella, permítame plantearle una reflexión incómoda. Si Los Rizos necesitaba incorporar precisamente a la gran estrella de Osos para fortalecer su proyecto, ¿no podría interpretarse que este clausulazo, lejos de demostrar la superioridad de su institución, constituye un reconocimiento implícito de que necesitan recurrir al talento construido por sus rivales para competir con ellos? Y, si comparte esa interpretación, ¿qué mensaje enviaría a una directiva que pretende exhibir como un triunfo propio lo que otros podrían considerar una confesión de inferioridad deportiva?",
-        "r": null
+        "r": [
+          "Celebro, en primer lugar, la extraordinaria sutileza y neutralidad con la que ha formulado usted la pregunta.",
+          "(Sonríe).",
+          "No me corresponde emitir juicios acerca de la inferioridad deportiva de otras instituciones. Para esas cuestiones disponemos de una clasificación y, con algo más de perspectiva histórica, de un palmarés.",
+          "Nuestra responsabilidad consiste en construir una plantilla equilibrada, identificar talento, administrar nuestros recursos con inteligencia y dotar al club de una dirección seria, profesional y orientada a la consecución de títulos.",
+          "Si el trabajo que realizamos resulta de utilidad para la planificación deportiva de otras entidades, lo recibiremos como un cumplido.",
+          "Aunque, de persistir esta tendencia, quizá debamos empezar a facturarles también los servicios de scouting."
+        ]
       }
     ],
+    "firma": {
+      "nombre": "D. Juan Hervella",
+      "cargo": "Presidente, Director General y Propietario de Osos."
+    },
     "imagen_entrevista": {
       "src": "assets/img/noticias/2026-12-21-juan-entrevista.webp",
       "og": "assets/img/noticias/2026-12-21-juan-entrevista-og.webp",
