@@ -102,6 +102,20 @@ const ICONOS_ROTULO = {
 };
 const rotulo = (icono, texto, attrs = '') =>
   `<h2 class="rotulo"${attrs}><span class="rotulo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${ICONOS_ROTULO[icono]}</svg></span><span>${texto}</span></h2>`;
+// Actualización de una noticia ya publicada («actualizacion»: { fecha, texto: [párrafos] }).
+// Va visible bajo la entradilla, con su etiqueta, sin tocar el texto original
+const ICONO_ACTUALIZACION = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a8 8 0 0 1 7.7 5.9h-2.1A6 6 0 1 0 18 13h2a8 8 0 1 1-8-9zm7-1v6h-6z"/></svg>';
+function actualizacion(n, base) {
+  const a = n.actualizacion;
+  if (!a) return '';
+  const texto = [].concat(a.texto || []);
+  if (!texto.length || texto.some((x) => !x.trim() || /PENDIENTE/i.test(x))) throw new Error(`${n.id}: la actualización está vacía o tiene [PENDIENTE]`);
+  const fecha = a.fecha ? ` <time datetime="${escAttr(a.fecha)}">${esc(fechaLarga(a.fecha))}</time>` : '';
+  return '\n' + sangrar(`<div class="actualizacion">
+    <p class="actualizacion__etiqueta">${ICONO_ACTUALIZACION}<strong>ACTUALIZACIÓN</strong>${fecha}</p>
+${texto.map((x) => `    <p>${esc(x)}</p>`).join('\n')}
+</div>`, base);
+}
 const esEntrevista = (n) => n.formato === 'entrevista' || Boolean(n.entrevista?.length);
 function completa(n, base, p = '') {
   const cuerpo = n.cuerpo || [];
@@ -605,7 +619,7 @@ async function seccionOrdenDelDia() {
                             >${entrevistaPieza ? `\n                            <p class="sello-entrevista">${ICONO_MICRO}<span>ENTREVISTA</span></p>` : ''}
                         </div>
                         <h3>${esc(n.titular)}</h3>${n.subtitulo ? `\n                        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}
-                        <p class="entradilla">${esc(n.entradilla)}</p>
+                        <p class="entradilla">${esc(n.entradilla)}</p>${actualizacion(n, 24)}
 ${completa(n, 24)}
                     </article>`);
   }
@@ -641,7 +655,7 @@ async function noticiaLista(n, { base, p = '', h = 'h3', meta = '', atributos = 
     `<article class="noticia-lista${n.importancia === 1 ? ' noticia-lista--destacada' : ''}${foto ? '' : ' noticia-lista--sin-foto'}"${atributos}>${foto}
     <div class="noticia-lista__texto">
         <${h} class="noticia-lista__titular">${esc(n.titular)}</${h}>${n.subtitulo ? `\n        <p class="subtitulo">${esc(n.subtitulo)}</p>` : ''}${meta ? `\n        ${meta}` : ''}
-        <p class="entradilla">${esc(n.entradilla)}</p>
+        <p class="entradilla">${esc(n.entradilla)}</p>${actualizacion(n, 8)}
 ${completa(n, 8, p)}
     </div>
 </article>`,
@@ -794,7 +808,7 @@ function indiceBusqueda() {
     origen: 'Liga Norteña',
     titulo: n.titular,
     entradilla: n.entradilla,
-    texto: [...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, ...[].concat(r ?? [])]), n.destacado || ''].join(' '),
+    texto: [...[].concat(n.actualizacion?.texto || []), ...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, ...[].concat(r ?? [])]), n.destacado || ''].join(' '),
     fecha: n.fecha,
     seccion: n.seccion,
     clubes: n.clubes || [],

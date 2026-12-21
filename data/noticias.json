@@ -300,13 +300,20 @@
       "ferrin"
     ],
     "imagen": {
-      "src": "assets/img/noticias/2026-12-21-coque-galarreta.webp",
-      "og": "assets/img/noticias/2026-12-21-coque-galarreta-og.webp",
+      "src": "assets/img/noticias/2026-12-21-coque-galarreta-lesion.webp",
+      "og": "assets/img/noticias/2026-12-21-coque-galarreta-lesion-og.webp",
       "encuadre": "50% 20%",
-      "alt": "Coque, presidente de KING IN THE NORTH, con traje y gafas, muestra una camiseta blanca con el nombre de Galarreta"
+      "alt": "Coque, presidente de KING IN THE NORTH, llora tras sus gafas mientras sostiene la camiseta de Galarreta, con una fila de fichas de dominó caídas sobre la mesa del despacho"
     },
     "tipo": "satira",
-    "jornada": 16
+    "jornada": 16,
+    "actualizacion": {
+      "fecha": "2026-12-21",
+      "texto": [
+        "El invierno llegó al norte, pero la enfermería llegó antes. Galarreta no aguantó ni la primera parte: se lesionó antes del descanso y dejó a Coque con la camiseta recién estrenada entre las manos y una lágrima detrás de las gafas.",
+        "KING IN THE NORTH firmó 24 puntos, la peor cifra de la jornada 17, y cae al noveno puesto con 635. El vecino de arriba, al que había dejado sin centrocampista, sumó 67 y ya le saca 47. Ferrin cobró 5,2 millones y encima ganó la partida. Moraleja del norte: la cláusula no incluye seguro médico."
+      ]
+    }
   },
   {
     "id": "2026-12-21-juan-en-el-divan",
