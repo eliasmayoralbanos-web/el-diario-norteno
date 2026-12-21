@@ -93,6 +93,15 @@ const sangrar = (txt, n) => txt.split('\n').map((l) => (l ? ' '.repeat(n) + l : 
 // Con «respuestas»: "pendientes", una pregunta con "r": null se publica como enviada y sin respuesta
 // (nunca se inventa una respuesta). Cualquier otro hueco sigue deteniendo la generación.
 const ICONO_MICRO = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.92V21h-2v-2.08A7 7 0 0 1 5 12z"/></svg>';
+// Rótulos de sección: encabezado real con icono (SVG propio, sin emojis)
+const ICONOS_ROTULO = {
+  orden: '<path d="M4 4h16v3H4zm0 6.5h16v3H4zM4 17h10v3H4z"/>',
+  actualidad: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  reales: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5z"/>',
+  cronicas: '<path d="M4 18.5V21h2.5L17.9 9.6l-2.5-2.5zM20.7 6.8a1 1 0 0 0 0-1.4l-2.1-2.1a1 1 0 0 0-1.4 0l-1.7 1.7 3.5 3.5z"/>',
+};
+const rotulo = (icono, texto, attrs = '') =>
+  `<h2 class="rotulo"${attrs}><span class="rotulo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${ICONOS_ROTULO[icono]}</svg></span><span>${texto}</span></h2>`;
 const esEntrevista = (n) => n.formato === 'entrevista' || Boolean(n.entrevista?.length);
 function completa(n, base, p = '') {
   const cuerpo = n.cuerpo || [];
@@ -100,7 +109,8 @@ function completa(n, base, p = '') {
   if (!cuerpo.length && !entrevista.length) return '';
   for (const { p: q, r } of entrevista) {
     const sinRespuestaPermitida = r === null && n.respuestas === 'pendientes';
-    if (!q || (!r && !sinRespuestaPermitida) || /PENDIENTE/i.test(r || ''))
+    const texto = [].concat(r ?? []).join(' ');
+    if (!q || (!texto.trim() && !sinRespuestaPermitida) || /PENDIENTE/i.test(texto))
       throw new Error(`${n.id}: la entrevista tiene una pregunta sin respuesta («${(q || '?').slice(0, 50)}…»). Si se publica sin respuestas, la noticia necesita "respuestas": "pendientes" y "r": null`);
   }
   if (!esEntrevista(n)) {
@@ -121,11 +131,18 @@ ${cuerpo.map((x) => `        <p>${esc(x)}</p>`).join('\n')}
   const estado = sinResp
     ? `\n        <p class="entrevista__estado">${sinResp === entrevista.length ? `${entrevista.length} preguntas enviadas. Ninguna respuesta al cierre de esta edición.` : `${entrevista.length - sinResp} de ${entrevista.length} preguntas respondidas al cierre de esta edición.`}</p>`
     : '';
+  // Una respuesta puede ser un texto o una lista de párrafos; las acotaciones entre paréntesis, como «(Sonríe).», van aparte
+  const respuesta = (r) =>
+    [].concat(r)
+      .map((x) => (/^\(.*\)\.?$/.test(x.trim()) ? `                <p class="entrevista__acotacion">${esc(x)}</p>` : `                <p class="entrevista__respuesta">${esc(x)}</p>`))
+      .join('\n');
+  const destacado = n.destacado ? `\n        <blockquote class="entrevista__destacado"><p>«${esc(n.destacado)}»</p></blockquote>` : '';
+  const firma = n.firma ? `\n        <p class="entrevista__firma"><strong>${esc(n.firma.nombre)}</strong> ${esc(n.firma.cargo)}</p>` : '';
   const qa = entrevista
     .map(
       ({ p: q, r }, i) => `            <li class="entrevista__par">
                 <p class="entrevista__pregunta"><span class="entrevista__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="visually-hidden">Pregunta ${i + 1}: </span>${esc(q)}</p>
-                ${r ? `<p class="entrevista__respuesta">${esc(r)}</p>` : '<p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>'}
+${r ? respuesta(r) : '                <p class="entrevista__respuesta entrevista__respuesta--sin">Sin respuesta al cierre de esta edición.</p>'}
             </li>`
     )
     .join('\n');
@@ -133,10 +150,10 @@ ${cuerpo.map((x) => `        <p>${esc(x)}</p>`).join('\n')}
     `<details class="completa completa--entrevista">
     <summary>${ICONO_MICRO}<span>LEER LA ENTREVISTA</span></summary>
     <div class="completa__texto entrevista">${foto}
-${cuerpo.map((x) => `        <p class="entrevista__intro">${esc(x)}</p>`).join('\n')}${estado}
+${cuerpo.map((x) => `        <p class="entrevista__intro">${esc(x)}</p>`).join('\n')}${destacado}${estado}
         <ol class="entrevista__lista">
 ${qa}
-        </ol>
+        </ol>${firma}
     </div>
 </details>`,
     base
@@ -354,6 +371,7 @@ async function seccionPortada() {
                 </div>
 
                 <figure class="portada__foto">
+                    <img class="portada__fondo" src="${escAttr(src)}" alt="" aria-hidden="true" width="${ancho}" height="${alto}" decoding="async">
                     <img
                         src="${escAttr(src)}"
                         alt="${escAttr(n.imagen.alt)}"
@@ -511,7 +529,7 @@ ${completa(n, 24)}
         <section id="noticias-secundarias" class="orden-dia">
             <div class="container">
 
-                <h2>EN EL ORDEN DEL DÍA</h2>
+                ${rotulo('orden', 'EN EL ORDEN DEL DÍA')}
 
                 <div class="orden-dia__rejilla">
 
@@ -557,7 +575,7 @@ async function seccionActualidad() {
         <section id="actualidad" class="actualidad">
             <div class="container">
 
-                <h2>ACTUALIDAD</h2>
+                ${rotulo('actualidad', 'ACTUALIDAD')}
 
                 <div class="actualidad__lista">
 
@@ -692,7 +710,7 @@ function indiceBusqueda() {
     origen: 'Liga Norteña',
     titulo: n.titular,
     entradilla: n.entradilla,
-    texto: [...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, r])].join(' '),
+    texto: [...(n.cuerpo || []), ...(n.entrevista || []).flatMap(({ p, r }) => [p, ...[].concat(r ?? [])]), n.destacado || ''].join(' '),
     fecha: n.fecha,
     seccion: n.seccion,
     clubes: n.clubes || [],
@@ -727,7 +745,7 @@ function seccionReales() {
         <section id="futbol-real" class="reales" aria-labelledby="titulo-reales">
             <div class="container">
                 <div class="reales__cabeza">
-                    <h2 id="titulo-reales">NOTICIAS DE LA LIGA EA SPORTS</h2>
+                    ${rotulo('reales', 'NOTICIAS DE LA LIGA EA SPORTS', ' id="titulo-reales"')}
                     <p class="reales__nota">Lesiones, sanciones y convocatorias de LaLiga contadas por otros medios${actualizado}.</p>
                 </div>
                 <ul class="reales__lista" tabindex="0" aria-label="Noticias de LaLiga EA Sports. Desliza para ver más">

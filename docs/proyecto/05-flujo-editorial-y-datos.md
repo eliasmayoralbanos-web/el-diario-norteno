@@ -51,6 +51,9 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 - **`subtitulo`** (opcional): se muestra bajo el titular. En las entrevistas, la referencia a la entrevista.
 - **`respuestas`** (opcional): `"pendientes"` permite publicar preguntas enviadas con `"r": null`, que salen como «Sin respuesta al cierre de esta edición». Nunca se inventa una respuesta; `[PENDIENTE]` sigue deteniendo la generación.
 - **`imagen_entrevista`** (opcional): `{ "src", "og", "alt" }`, foto de cabecera dentro de la entrevista desplegada (3:2).
+- **`entrevista[].r`**: un texto o una lista de párrafos. Un párrafo solo entre paréntesis, como `"(Sonríe)."`, sale como acotación.
+- **`destacado`** (opcional): frase del entrevistado que sale resaltada antes de las preguntas. Se copia literal, sin comillas.
+- **`firma`** (opcional): `{ "nombre", "cargo" }`, firma al pie de la entrevista.
 - **ACTUALIDAD** lleva siempre al menos una noticia con `imagen`; si ninguna la tiene, `generar.mjs` se detiene.
 
 ### data/ediciones.json
