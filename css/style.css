@@ -1086,6 +1086,8 @@ details.completa--entrevista[open] > summary { background: var(--color-ink); bor
 /* ---------- Clasificación en directo ---------- */
 .marcador__jornada .live { margin-left: var(--space-xs); font-size: var(--text-md); }
 .marcador__provisional { color: var(--color-highlight); font-weight: 500; }
+/* Con LIVE junto a la jornada no cabe el texto al lado: baja a su propia línea */
+.marcador__cabeza:has(.live:not([hidden])) .marcador__temporada { grid-column: 1 / -1; }
 .tabla-clasificacion thead th:nth-child(4):not(:last-child),
 .tabla-clasificacion__jornada { width: 3.5rem; text-align: right; }
 .tabla-clasificacion__jornada { font-size: var(--text-lg); }
