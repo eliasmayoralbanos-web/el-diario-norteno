@@ -27,7 +27,8 @@ La escala de espaciado (`--space-*`), la tipográfica (`--text-*`), las curvas y
 ## Marca
 - Rojo `--color-accent` para la marca: logo, filetes del menú, farolillo rojo. Amarillo `--color-highlight` solo para destacar una cifra (el líder). Papel cálido, tinta casi negra.
 - Logo: `assets/img/identidad/logo-diario-norteno.svg` (completo: nombre y eslogan entre filetes) y `logo-diario-norteno-compacto.svg` (solo el nombre, para la cabecera fija en móvil y el pie). Vectorizado de la mancheta de la portada Nº1; nunca se redibuja con una fuente.
-- Escudo de la liga: el original es `escudo-liga-nortena.svg` (1600 px). En la web se usan sus copias ligeras: `-48.png` (favicon), `-180.png` (icono de inicio en el móvil) y `-208.webp` (escudo flotante).
+- Escudo de la liga: el original es `escudo-liga-nortena.svg` (1600 px). En la web se usan sus copias ligeras: `-208.webp` (escudo flotante).
+- Logo abreviado: `logo-dn.svg`, la D y la N de la mancheta en blanco sobre círculo rojo. De él salen el favicon (`favicon-dn-16`, `-32` y `-48.png`) y el icono de inicio en el móvil (`favicon-dn-180.png`).
 - Fotos: las imágenes propias generadas con IA van en color (sin el duotono del tema), con su texto alternativo.
 
 ## Género de diario frente a Hallmark (resuelto)

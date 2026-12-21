@@ -34,7 +34,7 @@ Diario deportivo satírico de la Liga Norteña (Biwenger), de Eli (Elías) y Bic
 ## Diseño
 - design.md y los tokens de css/style.css mandan. Ningún color ni fuente fuera de los tokens.
 - Tema Sport con la marca: rojo #c90016 / #a90012, amarillo #ffd900 solo para destacar, papel #f7f5ef, negro y blanco.
-- Logo oficial: assets/img/identidad/logo-diario-norteno.svg (el de la portada Nº1), en todas las cabeceras, el pie y las imágenes OG. El favicon es el escudo de la liga.
+- Logo oficial: assets/img/identidad/logo-diario-norteno.svg (el de la portada Nº1), en todas las cabeceras, el pie y las imágenes OG. El favicon es el DN (favicon-dn-*.png) y logo-dn.svg es el logo abreviado; el escudo de la liga queda como escudo flotante.
 - Menú: INICIO > CLASIFICACIÓN > ACTUALIDAD > JORNADAS > CLUBES > MUSEO (las anclas de portada en su orden real; JORNADAS, CLUBES y MUSEO son páginas propias), y la cabecera común en todas las páginas.
 - Probar siempre en 390, 768, 1280 y 1440 px.
 
