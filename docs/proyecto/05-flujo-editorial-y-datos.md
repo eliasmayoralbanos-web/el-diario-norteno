@@ -54,6 +54,8 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 - **`entrevista[].r`**: un texto o una lista de párrafos. Un párrafo solo entre paréntesis, como `"(Sonríe)."`, sale como acotación.
 - **`destacado`** (opcional): frase del entrevistado que sale resaltada antes de las preguntas. Se copia literal, sin comillas.
 - **`firma`** (opcional): `{ "nombre", "cargo" }`, firma al pie de la entrevista.
+- **`seccion`: `ultima-hora`**: la noticia de `edicion.ultima_hora`. Con `imagen` o `cuerpo`, la sección ÚLTIMA HORA muestra foto, titular, entradilla y «LEER NOTICIA COMPLETA»; sin ellos, solo titular y entradilla.
+- **`banda`** (opcional, solo en la noticia de última hora): resumen de la banda ÚLTIMA HORA que sale bajo el menú de la portada, con el titular fijo y este texto en movimiento. Sin `banda`, no hay banda.
 - **ACTUALIDAD** lleva siempre al menos una noticia con `imagen`; si ninguna la tiene, `generar.mjs` se detiene.
 
 ### data/ediciones.json
@@ -70,12 +72,15 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
   }
 ]
 ```
+- **`retiradas`** (opcional): noticias que salieron en esta edición y se sustituyeron antes de la siguiente (por ejemplo, una última hora). Van a la hemeroteca como «Edición Nº N».
 - **Regla de rotación:** la portada muestra la última edición. Cualquier noticia que no esté asignada a esa edición aparece solo en la hemeroteca.
 
 ### data/jornadas.json
 ```json
 [{ "numero": 16, "inicio": "2026-12-19T21:00:00+01:00", "fuente": "laliga.com, comprobado el 13/12/2026" }]
 ```
+- **`cerrada`** (opcional): `true` cuando todos los partidos han terminado. La jornada sale de los contadores, la cinta y el LIVE sin esperar las 72 h, y los contadores pasan a la siguiente.
+
 La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarla.
 
 ### data/partidos.json
@@ -106,6 +111,14 @@ La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarl
 - **Clasificación en directo** (opcional): `"estado": "provisional"`, `"nota": "a falta del Athletic-Betis de esta noche"` y, en cada equipo, `"jornada_puntos"` (puntos de la jornada en curso). La tabla pasa a «CLASIFICACIÓN EN DIRECTO», con LIVE y una columna con los puntos de la jornada. Al cerrar la jornada: `"estado": "final"`.
 - **`pos_anterior`** (opcional, en cada equipo): puesto en la clasificación anterior. La tabla marca con flecha verde o roja cuántos puestos sube o baja, como Biwenger. Al cargar una jornada nueva, `pos_anterior` es la `pos` de la clasificación que se sustituye.
 - La tabla lleva medallas de oro, plata y bronce en los tres primeros y el farolillo rojo en el último, y se puede ordenar por los puntos de la jornada o por los totales (`js/clasificacion.js`).
+
+### data/clubes.json
+```json
+[{ "id": "osos", "nombre": "OSOS", "presidente": "Juan", "escudo": "assets/img/escudos/escudo_juan.webp",
+   "estrella": { "jugador": "Kang-in Lee", "lema": "El Oso de Seda", "texto": "Una frase.", "puntos": 97,
+                 "imagen": "assets/img/jugadores/osos-kang-in-lee.webp", "alt": "Kang-in Lee con oso" } }]
+```
+- **`estrella`**: el jugador estrella del club. Sale en su ficha (entre los marcadores ESTRELLA) y en «ESTRELLAS DE LA TEMPORADA» del MUSEO, ordenado por puntos. La viñeta es de 1200x800, 200 KB como máximo. Si falta la viñeta o un campo, `generar.mjs` se detiene.
 
 ### data/noticias-reales.json
 ```json
