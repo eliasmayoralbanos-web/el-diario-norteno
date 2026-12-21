@@ -371,7 +371,6 @@ async function seccionPortada() {
                 </div>
 
                 <figure class="portada__foto">
-                    <img class="portada__fondo" src="${escAttr(src)}" alt="" aria-hidden="true" width="${ancho}" height="${alto}" decoding="async">
                     <img
                         src="${escAttr(src)}"
                         alt="${escAttr(n.imagen.alt)}"
@@ -421,18 +420,40 @@ function seccionClasificacion() {
   const provisional = clasificacion.estado === 'provisional';
   const conJornada = equipos.some((e) => Number.isInteger(e.jornada_puntos));
   if (provisional && !clasificacion.nota) throw new Error('data/clasificacion.json: una clasificación provisional necesita "nota" (a falta de qué partidos)');
+  // Subidas y bajadas respecto a la clasificación anterior ("pos_anterior"), como en Biwenger
+  const movimiento = (e) => {
+    if (!Number.isInteger(e.pos_anterior) || e.pos_anterior === e.pos) return '';
+    const n = Math.abs(e.pos_anterior - e.pos);
+    const sube = e.pos_anterior > e.pos;
+    const flecha = sube ? '<path d="M6 1 11 8H1z"/>' : '<path d="M6 11 1 4h10z"/>';
+    return `<span class="mov mov--${sube ? 'sube' : 'baja'}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">${flecha}</svg>${n}<span class="visually-hidden"> ${sube ? 'sube' : 'baja'} ${n} ${n === 1 ? 'puesto' : 'puestos'}</span></span>`;
+  };
+  // Medallas de los tres primeros y farolillo rojo del último
+  const MEDALLA = { 1: 'oro', 2: 'plata', 3: 'bronce' };
+  const distintivo = (e) => {
+    if (MEDALLA[e.pos]) {
+      const m = MEDALLA[e.pos];
+      return `<svg class="distintivo distintivo--${m}" viewBox="0 0 24 24" role="img" aria-label="Medalla de ${m}" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">${e.pos}</text></svg>`;
+    }
+    if (e === ultimo)
+      return '<svg class="distintivo distintivo--farolillo" viewBox="0 0 24 24" role="img" aria-label="Farolillo rojo" focusable="false"><path d="M10 2h4v2h-4z"/><path d="M8 5h8l1.5 3v8L16 19H8l-1.5-3V8z"/><path d="M9 20h6v2H9z"/><path class="distintivo__luz" d="M12 9c1.6 1.6 1.9 3 1.9 3.9a1.9 1.9 0 0 1-3.8 0c0-.9.3-2.3 1.9-3.9z"/></svg>';
+    return '';
+  };
   const filas = equipos
     .map((e) => {
       const c = club(e.club, 'Clasificación');
       const dif = e === lider ? '' : `−${lider.puntos - e.puntos}`;
-      return `                            <tr${clase(e)}>
-                                <td>${e.pos}</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/${escAttr(e.club)}.html"><img src="${c.escudo}" alt="" width="34" height="34" loading="lazy" decoding="async"><span>${esc(c.nombre)}</span></a></th>
-                                <td class="tabla-clasificacion__dif">${dif}</td>${conJornada ? `\n                                <td class="tabla-clasificacion__jornada">${Number.isInteger(e.jornada_puntos) ? e.jornada_puntos : '–'}</td>` : ''}
-                                <td>${e.puntos}</td>
+      const jp = Number.isInteger(e.jornada_puntos) ? e.jornada_puntos : '';
+      return `                            <tr${clase(e)} data-pos="${e.pos}" data-puntos="${e.puntos}" data-jornada="${jp}">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">${e.pos}</span>${movimiento(e)}</td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/${escAttr(e.club)}.html"><img src="${c.escudo}" alt="" width="34" height="34" loading="lazy" decoding="async"><span>${esc(c.nombre)}</span>${distintivo(e)}</a></th>${conJornada ? `\n                                <td class="tabla-clasificacion__jornada">${jp === '' ? '–' : jp}</td>` : ''}
+                                <td class="tabla-clasificacion__puntos">${e.puntos}</td>
+                                <td class="tabla-clasificacion__dif">${dif}</td>
                             </tr>`;
     })
     .join('\n');
+  const ordenar = (clave, texto, titulo) =>
+    `<button type="button" class="ordenar" data-ordenar="${clave}" title="Ordenar por ${titulo}"><abbr title="${titulo}">${texto}</abbr><svg class="ordenar__icono" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path class="ordenar__arriba" d="M6 1 10 6H2z"/><path class="ordenar__abajo" d="M6 15 2 10h8z"/></svg></button>`;
   // Enlaces a JORNADAS: la jornada de la tabla y la próxima, si tienen página
   const hay = (n) => jornadasDatos.some((j) => j.numero === n);
   const enlaces = [];
@@ -456,14 +477,14 @@ ${enlaces.map((a) => `                            <li>${a}</li>`).join('\n')}
                 </div>
 
                 <div class="marcador__tabla">
-                    <table class="tabla-clasificacion">
+                    <table class="tabla-clasificacion" data-ordenable data-orden="puntos" data-sentido="desc">
                         <caption class="visually-hidden">Clasificación general de la Liga Norteña ${provisional ? `durante la jornada ${clasificacion.jornada}, provisional` : `tras la jornada ${clasificacion.jornada}`}</caption>
                         <thead>
                             <tr>
-                                <th scope="col">POS.</th>
-                                <th scope="col">EQUIPO</th>
-                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>${conJornada ? `\n                                <th scope="col"><abbr title="Puntos en la jornada ${clasificacion.jornada}">J${clasificacion.jornada}</abbr></th>` : ''}
-                                <th scope="col">PUNTOS</th>
+                                <th scope="col" class="tabla-clasificacion__pos">POS.</th>
+                                <th scope="col">EQUIPO</th>${conJornada ? `\n                                <th scope="col" class="tabla-clasificacion__jornada" aria-sort="none">${ordenar('jornada', `J${clasificacion.jornada}`, `Puntos en la jornada ${clasificacion.jornada}`)}</th>` : ''}
+                                <th scope="col" class="tabla-clasificacion__puntos" aria-sort="descending">${ordenar('puntos', 'PUNTOS', 'Puntos totales')}</th>
+                                <th scope="col" class="tabla-clasificacion__dif"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
                             </tr>
                         </thead>
 
@@ -472,6 +493,8 @@ ${filas}
                         </tbody>
                     </table>
 
+                    <p class="tabla-clasificacion__ayuda">Pulsa ${conJornada ? `J${clasificacion.jornada} o ` : ''}PUNTOS para ordenar; otra vez, para invertir el orden.</p>
+
                     <div class="clasificacion-pie">
                         <p class="clasificacion-pie__lider">LÍDER: ${esc(club(lider.club, 'Clasificación').nombre)}</p>
                         <p class="clasificacion-pie__farolillo">FAROLILLO ROJO: ${esc(club(ultimo.club, 'Clasificación').nombre)}</p>
@@ -479,6 +502,7 @@ ${filas}
                 </div>
 
             </div>
+            <script defer src="js/clasificacion.js"></script>
         </section>`;
 }
 
@@ -858,9 +882,9 @@ function tablaFantasy(n) {
                     <h3 id="titulo-fantasy">RESULTADOS LIGA NORTEÑA</h3>
                     <table class="tabla-clasificacion">
                         <caption>Jornada ${n} · Biwenger</caption>
-                        <thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">PUNTOS</th></tr></thead>
+                        <thead><tr><th scope="col" class="tabla-clasificacion__pos">POS.</th><th scope="col">EQUIPO</th><th scope="col" class="tabla-clasificacion__puntos">PUNTOS</th></tr></thead>
                         <tbody>
-${datos.map(e => `                            <tr><td>${datos.findIndex(x => x.puntos === e.puntos)+1}</td><th scope="row"><a href="../clubes/${escAttr(e.club)}.html">${esc(club(e.club, 'Resultados fantasy').nombre)}</a></th><td>${e.puntos}</td></tr>`).join('\n')}
+${datos.map(e => `                            <tr><td class="tabla-clasificacion__pos">${datos.findIndex(x => x.puntos === e.puntos)+1}</td><th scope="row"><a href="../clubes/${escAttr(e.club)}.html">${esc(club(e.club, 'Resultados fantasy').nombre)}</a></th><td class="tabla-clasificacion__puntos">${e.puntos}</td></tr>`).join('\n')}
                         </tbody>
                     </table>
                     <p class="jornada__fuente">Fuente: captura de Biwenger facilitada por el usuario.</p>

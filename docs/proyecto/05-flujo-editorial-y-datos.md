@@ -104,6 +104,8 @@ La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarl
 ```
 - **`fuente`:** `manual` o `biwenger`.
 - **Clasificación en directo** (opcional): `"estado": "provisional"`, `"nota": "a falta del Athletic-Betis de esta noche"` y, en cada equipo, `"jornada_puntos"` (puntos de la jornada en curso). La tabla pasa a «CLASIFICACIÓN EN DIRECTO», con LIVE y una columna con los puntos de la jornada. Al cerrar la jornada: `"estado": "final"`.
+- **`pos_anterior`** (opcional, en cada equipo): puesto en la clasificación anterior. La tabla marca con flecha verde o roja cuántos puestos sube o baja, como Biwenger. Al cargar una jornada nueva, `pos_anterior` es la `pos` de la clasificación que se sustituye.
+- La tabla lleva medallas de oro, plata y bronce en los tres primeros y el farolillo rojo en el último, y se puede ordenar por los puntos de la jornada o por los totales (`js/clasificacion.js`).
 
 ### data/noticias-reales.json
 ```json
