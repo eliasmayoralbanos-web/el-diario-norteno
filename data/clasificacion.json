@@ -1,57 +1,19 @@
 {
-  "jornada": 16,
-  "actualizado": "2026-12-20",
+  "jornada": 17,
+  "actualizado": "2026-12-21",
   "fuente": "manual",
+  "estado": "provisional",
+  "nota": "a falta del Athletic Club-Real Betis de esta noche (21:00)",
   "equipos": [
-    {
-      "pos": 1,
-      "club": "alvaro-camus",
-      "puntos": 819
-    },
-    {
-      "pos": 2,
-      "club": "botafogo-fc",
-      "puntos": 758
-    },
-    {
-      "pos": 3,
-      "club": "real-calvitos-fc",
-      "puntos": 737
-    },
-    {
-      "pos": 4,
-      "club": "osos",
-      "puntos": 715
-    },
-    {
-      "pos": 5,
-      "club": "king-bchitto",
-      "puntos": 703
-    },
-    {
-      "pos": 6,
-      "club": "losrizosdemicabesa",
-      "puntos": 683
-    },
-    {
-      "pos": 7,
-      "club": "rajadores-del-futbol",
-      "puntos": 615
-    },
-    {
-      "pos": 8,
-      "club": "king-in-the-north",
-      "puntos": 611
-    },
-    {
-      "pos": 9,
-      "club": "sevi-blinders",
-      "puntos": 601
-    },
-    {
-      "pos": 10,
-      "club": "florentino-diversion",
-      "puntos": 473
-    }
+    { "pos": 1, "club": "alvaro-camus", "puntos": 879, "jornada_puntos": 60 },
+    { "pos": 2, "club": "botafogo-fc", "puntos": 812, "jornada_puntos": 54 },
+    { "pos": 3, "club": "real-calvitos-fc", "puntos": 778, "jornada_puntos": 41 },
+    { "pos": 4, "club": "osos", "puntos": 748, "jornada_puntos": 33 },
+    { "pos": 5, "club": "losrizosdemicabesa", "puntos": 730, "jornada_puntos": 47 },
+    { "pos": 6, "club": "king-bchitto", "puntos": 730, "jornada_puntos": 27 },
+    { "pos": 7, "club": "rajadores-del-futbol", "puntos": 674, "jornada_puntos": 59 },
+    { "pos": 8, "club": "sevi-blinders", "puntos": 648, "jornada_puntos": 47 },
+    { "pos": 9, "club": "king-in-the-north", "puntos": 634, "jornada_puntos": 23 },
+    { "pos": 10, "club": "florentino-diversion", "puntos": 500, "jornada_puntos": 27 }
   ]
 }

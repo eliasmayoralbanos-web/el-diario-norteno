@@ -280,7 +280,7 @@
             <div class="container cinta__barra">
                 <p class="cinta__jornada">JORNADA 17 <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
                 <ul class="cinta__enlaces">
-                    <li><a class="cinta__enlace" href="#clasificacion">Clasificación</a></li>
+                    <li><a class="cinta__enlace" href="#clasificacion">Clasificación en directo</a></li>
                     <li><a class="cinta__enlace" href="jornadas/jornada-17.html">Partidos jornada 17</a></li>
                     <li><a class="cinta__enlace" href="jornadas/jornada-18.html">Próxima jornada 18</a></li>
                 </ul>
@@ -459,13 +459,12 @@
             <div class="container marcador__rejilla">
 
                 <div class="marcador__cabeza">
-                    <h2 id="titulo-clasificacion">CLASIFICACIÓN DE LA LIGA</h2>
-                    <p class="marcador__jornada">JORNADA <strong>16</strong></p>
-                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada 2026/27</p>
+                    <h2 id="titulo-clasificacion">CLASIFICACIÓN EN DIRECTO</h2>
+                    <p class="marcador__jornada">JORNADA <strong>17</strong> <span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span></p>
+                    <p class="marcador__temporada">Liga Norteña, clasificación general de la temporada 2026/27. <strong class="marcador__provisional">Provisional: a falta del Athletic Club-Real Betis de esta noche (21:00)</strong></p>
                     <nav class="marcador__enlaces" aria-label="Jornadas y archivo">
                         <ul>
-                            <li><a class="marcador__enlace" href="jornadas/jornada-16.html">Partidos de la jornada 16</a></li>
-                            <li><a class="marcador__enlace" href="jornadas/jornada-17.html">Próxima: jornada 17</a></li>
+                            <li><a class="marcador__enlace" href="jornadas/jornada-17.html">Partidos de la jornada 17</a></li>
                             <li><a class="marcador__enlace" href="jornadas/index.html">Todas las jornadas</a></li>
                             <li><a class="marcador__enlace" href="MUSEO/index.html#historico">Histórico del Museo</a></li>
                         </ul>
@@ -474,12 +473,13 @@
 
                 <div class="marcador__tabla">
                     <table class="tabla-clasificacion">
-                        <caption class="visually-hidden">Clasificación general de la Liga Norteña tras la jornada 16</caption>
+                        <caption class="visually-hidden">Clasificación general de la Liga Norteña durante la jornada 17, provisional</caption>
                         <thead>
                             <tr>
                                 <th scope="col">POS.</th>
                                 <th scope="col">EQUIPO</th>
                                 <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
+                                <th scope="col"><abbr title="Puntos en la jornada 17">J17</abbr></th>
                                 <th scope="col">PUNTOS</th>
                             </tr>
                         </thead>
@@ -489,61 +489,71 @@
                                 <td>1</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span></a></th>
                                 <td class="tabla-clasificacion__dif"></td>
-                                <td>819</td>
+                                <td class="tabla-clasificacion__jornada">60</td>
+                                <td>879</td>
                             </tr>
                             <tr>
                                 <td>2</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span></a></th>
-                                <td class="tabla-clasificacion__dif">−61</td>
-                                <td>758</td>
+                                <td class="tabla-clasificacion__dif">−67</td>
+                                <td class="tabla-clasificacion__jornada">54</td>
+                                <td>812</td>
                             </tr>
                             <tr class="cierra-podio">
                                 <td>3</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span></a></th>
-                                <td class="tabla-clasificacion__dif">−82</td>
-                                <td>737</td>
+                                <td class="tabla-clasificacion__dif">−101</td>
+                                <td class="tabla-clasificacion__jornada">41</td>
+                                <td>778</td>
                             </tr>
                             <tr>
                                 <td>4</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/osos.html"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></a></th>
-                                <td class="tabla-clasificacion__dif">−104</td>
-                                <td>715</td>
+                                <td class="tabla-clasificacion__dif">−131</td>
+                                <td class="tabla-clasificacion__jornada">33</td>
+                                <td>748</td>
                             </tr>
                             <tr>
                                 <td>5</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></a></th>
-                                <td class="tabla-clasificacion__dif">−116</td>
-                                <td>703</td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></a></th>
+                                <td class="tabla-clasificacion__dif">−149</td>
+                                <td class="tabla-clasificacion__jornada">47</td>
+                                <td>730</td>
                             </tr>
                             <tr>
                                 <td>6</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></a></th>
-                                <td class="tabla-clasificacion__dif">−136</td>
-                                <td>683</td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></a></th>
+                                <td class="tabla-clasificacion__dif">−149</td>
+                                <td class="tabla-clasificacion__jornada">27</td>
+                                <td>730</td>
                             </tr>
                             <tr>
                                 <td>7</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/rajadores-del-futbol.html"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></a></th>
-                                <td class="tabla-clasificacion__dif">−204</td>
-                                <td>615</td>
+                                <td class="tabla-clasificacion__dif">−205</td>
+                                <td class="tabla-clasificacion__jornada">59</td>
+                                <td>674</td>
                             </tr>
                             <tr>
                                 <td>8</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></a></th>
-                                <td class="tabla-clasificacion__dif">−208</td>
-                                <td>611</td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></a></th>
+                                <td class="tabla-clasificacion__dif">−231</td>
+                                <td class="tabla-clasificacion__jornada">47</td>
+                                <td>648</td>
                             </tr>
                             <tr>
                                 <td>9</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></a></th>
-                                <td class="tabla-clasificacion__dif">−218</td>
-                                <td>601</td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></a></th>
+                                <td class="tabla-clasificacion__dif">−245</td>
+                                <td class="tabla-clasificacion__jornada">23</td>
+                                <td>634</td>
                             </tr>
                             <tr class="es-farolillo">
                                 <td>10</td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span></a></th>
-                                <td class="tabla-clasificacion__dif">−346</td>
-                                <td>473</td>
+                                <td class="tabla-clasificacion__dif">−379</td>
+                                <td class="tabla-clasificacion__jornada">27</td>
+                                <td>500</td>
                             </tr>
                         </tbody>
                     </table>
