@@ -109,6 +109,7 @@ details.completa[open] > summary { background: var(--color-ink); color: var(--co
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
+
 .entradilla { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 
 img { border-radius: var(--radius-card); }
@@ -240,14 +241,14 @@ img { border-radius: var(--radius-card); }
 .cuenta-atras__item + .cuenta-atras__item { padding-left: var(--gap-columns); border-left: var(--rule-hair) solid var(--color-rule); }
 .cuenta-atras__etiqueta { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; line-height: 1.3; }
 .cuenta-atras__reloj { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cuenta-atras__reloj.es-cerrado { color: var(--color-accent-deep); white-space: normal; }
+.cuenta-atras__reloj.es-cerrado { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); color: var(--color-accent-deep); white-space: normal; }
 .cuenta-atras__fecha { font-size: var(--text-sm); line-height: 1.3; }
 /* Sin JavaScript la fecha es el dato principal */
 .cuenta-atras__reloj[hidden] + .cuenta-atras__fecha { font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); }
 /* Plazos: menos de 48 h en amarillo, menos de 24 h en rojo con latido. El fondo es una sombra: no mueve la maquetación */
 .cuenta-atras__reloj { justify-self: start; border-radius: 2px; }
-.es-aviso .cuenta-atras__reloj { background: var(--color-highlight); color: var(--color-highlight-ink); box-shadow: 0 0 0 0.18em var(--color-highlight); }
-.es-urgente .cuenta-atras__reloj { position: relative; background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 0 0 0.18em var(--color-accent); }
+/* Con el reloj de tarjetas, el color del plazo va en las tarjetas (ver «Reloj de tarjetas») */
+.es-urgente .cuenta-atras__reloj { position: relative; }
 .es-urgente .cuenta-atras__etiqueta { color: var(--color-accent-deep); }
 .es-urgente .cuenta-atras__reloj::after {
   content: ""; position: absolute; inset: -0.35em; border: 2px solid var(--color-accent); border-radius: 4px;
@@ -329,17 +330,9 @@ img { border-radius: var(--radius-card); }
 .jornada__pasos a { color: var(--color-ink); text-underline-offset: 3px; }
 .jornada__pasos a[rel="next"] { justify-self: end; }
 .jornada__pasos a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.partidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-sm) var(--space-md); }
-.partido { display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.partido__cuando { color: var(--color-muted); font-size: var(--text-sm); }
-.partido__equipos { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-xs); align-items: center; font-weight: 500; line-height: 1.25; }
-.partido__visitante { text-align: right; }
-.partido__marcador { font: var(--display-weight) var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; padding: var(--space-3xs) var(--space-xs); background: var(--color-ink); color: var(--color-paper); }
-.partido__marcador--pendiente { font: 500 var(--text-xs)/1.2 var(--font-body); background: var(--color-paper-2); color: var(--color-muted); }
-.partido__enlace { font-size: var(--text-sm); }
-.partido__enlace a, .jornada__enlaces a { color: var(--color-ink); text-underline-offset: 3px; }
-.partido__enlace a:hover, .jornada__enlaces a:hover { color: var(--color-accent-deep); }
-.partido__enlace a:focus-visible, .jornada__enlaces a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.jornada__enlaces a { color: var(--color-ink); text-underline-offset: 3px; }
+.jornada__enlaces a:hover { color: var(--color-accent-deep); }
+.jornada__enlaces a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .jornada__fuera { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
 .jornada__fuera h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
 .jornada__enlaces { display: grid; gap: var(--space-xs); font-weight: 500; }
@@ -475,11 +468,9 @@ img { border-radius: var(--radius-card); }
 }
 
 .tabla-clasificacion tbody th { font-size: var(--text-lg); line-height: 1.1; overflow-wrap: break-word; }
-.tabla-clasificacion td:first-child { width: 3.5rem; font-size: var(--text-xl); color: var(--color-muted-on-ink); }
-.tabla-clasificacion td:last-child,
-.tabla-clasificacion thead th:last-child { width: 5.5rem; text-align: right; }
-.tabla-clasificacion td:last-child { font-size: var(--text-2xl); line-height: 1; }
-.tabla-clasificacion thead th:nth-child(3),
+.tabla-clasificacion__pos { width: 3.5rem; font-size: var(--text-xl); color: var(--color-muted-on-ink); }
+.tabla-clasificacion__puntos { width: 5.5rem; text-align: right; }
+td.tabla-clasificacion__puntos { font-size: var(--text-2xl); line-height: 1; }
 .tabla-clasificacion__dif { width: 4.5rem; text-align: right; }
 .tabla-clasificacion__dif { font-size: var(--text-md); color: var(--color-muted-on-ink); }
 .tabla-clasificacion abbr { text-decoration: none; }
@@ -748,7 +739,6 @@ img { border-radius: var(--radius-card); }
   .cuenta-atras__partidos { font-size: var(--text-xs); }
   .jornadas__item a { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-sm); }
   .jornadas__fechas { grid-column: 1 / -1; grid-row: 2; }
-  .partido { padding: var(--space-sm); }
   .reales { padding-block: var(--space-lg); }
   .reales__lista { grid-auto-columns: 82%; gap: var(--space-sm); }
 
@@ -758,11 +748,9 @@ img { border-radius: var(--radius-card); }
   .tabla-clasificacion tbody td,
   .tabla-clasificacion tbody th { padding: 0 var(--space-xs); }
   .tabla-clasificacion tbody th { font-size: var(--text-md); }
-  .tabla-clasificacion td:first-child { width: 2rem; font-size: var(--text-lg); }
-  .tabla-clasificacion td:last-child,
-  .tabla-clasificacion thead th:last-child { width: 3.5rem; }
-  .tabla-clasificacion td:last-child { font-size: var(--text-xl); }
-  .tabla-clasificacion thead th:nth-child(3),
+  .tabla-clasificacion__pos { width: 2.25rem; font-size: var(--text-lg); }
+  .tabla-clasificacion__puntos { width: 3.5rem; }
+  td.tabla-clasificacion__puntos { font-size: var(--text-xl); }
   .tabla-clasificacion__dif { width: 2.75rem; font-size: var(--text-xs); }
   .marcador__enlace { font-size: var(--text-xs); padding: 0 var(--space-xs); }
 
@@ -948,3 +936,379 @@ html {scroll-behavior:smooth;}
 }
 @media(max-width:40rem){.portada__titular .titular-principal{font-size:clamp(2.6rem,10.8vw,4.6rem);}}
 
+
+
+/* =====================================================================
+   Edición 2: reloj de tarjetas, LIVE, entrevista, portada a pantalla,
+   cinta de la jornada y partidos estilo app de resultados
+   ===================================================================== */
+
+.icono { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; }
+
+/* ---------- LIVE: punto con anillo, como en los directos ---------- */
+.live {
+  display: inline-flex; align-items: center; gap: 0.45em; vertical-align: middle;
+  padding: 0.2em 0.55em 0.2em 0.5em; border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-accent-ink);
+  font: var(--display-weight) var(--text-sm)/1.1 var(--font-display); white-space: nowrap;
+}
+.live[hidden] { display: none; }
+.live__punto {
+  width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor;
+  outline: 2px solid currentColor; outline-offset: 2px;
+  animation: live-latido 1.4s var(--ease-in-out) infinite;
+}
+@keyframes live-latido { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .live__punto { animation: none; } }
+
+/* ---------- Reloj de tarjetas (js/cuenta-atras.js) ---------- */
+.reloj-tarjetas { display: inline-flex; gap: var(--space-sm); align-items: flex-start; }
+.reloj-tarjetas__grupo { display: grid; justify-items: center; gap: var(--space-3xs); }
+.reloj-tarjetas__cifras { display: inline-flex; gap: 3px; }
+.reloj-tarjetas__unidad { color: var(--color-muted); font: 500 var(--text-xs)/1 var(--font-body); }
+.flip {
+  position: relative; display: inline-block; width: 1.45rem; height: 2.1rem; perspective: 18rem;
+  font: 500 1.6rem/1 var(--font-body); font-variant-numeric: tabular-nums;
+}
+.flip__mitad {
+  position: absolute; left: 0; right: 0; height: 50%; overflow: hidden;
+  background: var(--color-ink); color: var(--color-paper); backface-visibility: hidden;
+}
+.flip__mitad--arriba { top: 0; border-radius: 3px 3px 0 0; transform-origin: 50% 100%; }
+.flip__mitad--abajo { bottom: 0; border-radius: 0 0 3px 3px; transform-origin: 50% 0; border-top: 1px solid var(--color-rule-on-ink); }
+.flip__mitad > span { position: absolute; left: 0; right: 0; height: 200%; display: flex; align-items: center; justify-content: center; }
+.flip__mitad--arriba > span { top: 0; }
+.flip__mitad--abajo > span { bottom: 0; }
+.flip__hoja { z-index: 1; }
+.es-aviso .flip__mitad { background: var(--color-highlight); color: var(--color-highlight-ink); }
+.es-aviso .flip__mitad--abajo { border-top-color: var(--color-paper); }
+.es-urgente .flip__mitad { background: var(--color-accent); color: var(--color-accent-ink); }
+.es-urgente .flip__mitad--abajo { border-top-color: var(--color-accent-deep); }
+@media (max-width: 40rem) {
+  .reloj-tarjetas { gap: var(--space-xs); }
+  .reloj-tarjetas__cifras { gap: 2px; }
+  .flip { width: 1.05rem; height: 1.6rem; font-size: 1.15rem; }
+  .live { font-size: var(--text-xs); }
+}
+
+/* ---------- Entrevista: sello, subtítulo, botón y preguntas y respuestas ---------- */
+.pieza__foto { position: relative; }
+.sello-entrevista {
+  position: absolute; left: var(--space-sm); top: var(--space-sm); display: inline-flex; align-items: center; gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill);
+  background: var(--color-highlight); color: var(--color-highlight-ink); font: var(--display-weight) var(--text-sm)/1 var(--font-display);
+}
+.subtitulo { margin-top: calc(var(--space-sm) * -1); color: var(--color-accent-deep); font: var(--display-weight) var(--text-lg)/1.2 var(--font-display); text-wrap: balance; }
+details.completa--entrevista > summary { gap: var(--space-xs); background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-highlight-ink); }
+details.completa--entrevista > summary:hover,
+details.completa--entrevista[open] > summary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-highlight); }
+.entrevista { gap: var(--space-lg); }
+.entrevista__foto { margin: 0; }
+.pieza .entrevista__foto img, .entrevista__foto img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
+.entrevista__intro { font-size: var(--text-lead); line-height: 1.45; }
+.entrevista__estado { padding: var(--space-xs) var(--space-sm); border-left: var(--rule-bar) solid var(--color-accent); background: var(--color-paper-2); font-weight: 500; }
+.entrevista__lista { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.entrevista__par { display: grid; gap: var(--space-xs); }
+.entrevista__pregunta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); font: var(--display-weight) var(--text-lg)/1.25 var(--font-display); }
+.entrevista__num { min-width: 2.2ch; color: var(--color-accent); font-size: var(--text-2xl); line-height: 1; font-variant-numeric: tabular-nums; }
+.entrevista__respuesta { margin-left: calc(2.2ch + var(--space-sm)); padding-left: var(--space-sm); border-left: var(--rule-bar) solid var(--color-ink); }
+.entrevista__respuesta--sin { border-left-color: var(--color-rule); color: var(--color-muted); font-style: italic; }
+
+/* ---------- Portada: a pantalla completa en escritorio, con el sumario de la edición ---------- */
+.sumario__titulo { margin-bottom: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: var(--rule-bar) solid var(--color-rule-2); font-size: var(--text-lg); }
+.sumario__lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.sumario__item + .sumario__item { border-top: var(--rule-hair) solid var(--color-rule); }
+.sumario__enlace {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-sm); align-items: center;
+  padding-block: var(--space-sm); color: var(--color-ink); text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.sumario__item--sin-foto .sumario__enlace { grid-template-columns: minmax(0, 1fr); }
+.sumario__enlace:hover .sumario__titular { color: var(--color-accent-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sumario__enlace:active { transform: translateY(1px); }
+.sumario__enlace:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sumario__foto { width: 64px; height: 64px; object-fit: cover; object-position: 50% 25%; }
+.sumario__texto { display: grid; gap: var(--space-3xs); min-width: 0; }
+.sumario__seccion { color: var(--color-accent-deep); font-size: var(--text-xs); font-weight: 500; }
+.sumario__titular { font: var(--display-weight) var(--text-md)/1.15 var(--font-display); text-wrap: balance; }
+:target { scroll-margin-top: 72px; }
+
+@media (min-width: 60.0625rem) {
+  .portada { display: flex; align-items: center; min-height: calc(100svh - 56px); padding-block: var(--space-md); }
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.9fr);
+    grid-template-areas: "titular foto sumario" "texto foto sumario";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-xl);
+    row-gap: var(--space-md);
+    align-items: start;
+  }
+  .portada__titular .titular-principal { font-size: clamp(2.5rem, 3.3vw, 3.75rem); line-height: 1; }
+  .portada__texto .lead { font-size: var(--text-lg); }
+  .portada__foto { justify-self: center; width: auto; }
+  .portada__foto img { width: auto; height: calc(100svh - 56px - 2 * var(--space-md)); max-height: 980px; min-height: 520px; }
+  .portada__sumario { grid-area: sumario; align-self: center; }
+}
+@media (max-width: 60rem) {
+  .portada__rejilla { grid-template-areas: "titular" "foto" "texto" "sumario"; }
+  .portada__sumario { grid-area: sumario; margin-top: var(--space-md); }
+  .sumario__lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); column-gap: var(--gap-columns); }
+  .sumario__item + .sumario__item { border-top: 0; }
+  .sumario__item { border-top: var(--rule-hair) solid var(--color-rule); }
+}
+
+/* ---------- Cinta de la jornada (sitio original de la clasificación) ---------- */
+.cinta { background: var(--color-ink); color: var(--color-paper); }
+.cinta__barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); min-height: 52px; padding-block: var(--space-xs); }
+.cinta__jornada { display: inline-flex; align-items: center; gap: var(--space-xs); font: var(--display-weight) var(--text-xl)/1 var(--font-display); }
+.cinta__enlaces { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0 0 0 auto; padding: 0; list-style: none; }
+.cinta__enlace {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-on-ink); border-radius: var(--radius-pill);
+  color: var(--color-paper); font: var(--display-weight) var(--text-md)/1 var(--font-display); text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.cinta__enlace:hover { background: var(--color-paper); color: var(--color-ink); }
+.cinta__enlace:active { transform: translateY(1px); }
+.cinta__enlace:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: 2px; }
+.cinta__enlaces li:first-child .cinta__enlace { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-highlight-ink); }
+@media (max-width: 40rem) {
+  .cinta__barra { gap: var(--space-xs); }
+  .cinta__jornada { font-size: var(--text-lg); }
+  .cinta__enlaces { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cinta__enlace { justify-content: center; min-height: 40px; padding: 0 var(--space-2xs); font-size: var(--text-sm); text-align: center; line-height: 1.05; }
+}
+
+/* ---------- Clasificación en directo ---------- */
+.marcador__jornada .live { margin-left: var(--space-xs); font-size: var(--text-md); }
+.marcador__provisional { color: var(--color-highlight); font-weight: 500; }
+/* Con LIVE junto a la jornada no cabe el texto al lado: baja a su propia línea */
+.marcador__cabeza:has(.live:not([hidden])) .marcador__temporada { grid-column: 1 / -1; }
+.tabla-clasificacion__jornada { width: 3.5rem; text-align: right; }
+td.tabla-clasificacion__jornada { font-size: var(--text-lg); }
+
+/* ---------- Jornadas: partidos como en una app de resultados ---------- */
+.jornada__cabeza h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.jornada__cabeza h2 .live { font-size: var(--text-lg); }
+.partidos-jornada { display: grid; gap: var(--space-lg); max-width: 52rem; }
+.dia-partidos__fecha {
+  max-width: none; position: sticky; top: 56px; z-index: var(--z-raised);
+  padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper);
+  font-size: var(--text-lg); text-transform: uppercase;
+}
+.partidos { display: grid; gap: 0; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-top: 0; }
+.partido {
+  display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; gap: var(--space-md); align-items: center;
+  padding: var(--space-sm) var(--space-md); background: transparent; border-top: 0;
+}
+.partido + .partido { border-top: var(--rule-hair) solid var(--color-rule); }
+.partido__estado { display: grid; justify-items: start; }
+.partido__hora { font: var(--display-weight) var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.partido__chip { padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); font: 500 var(--text-xs)/1.2 var(--font-body); }
+.partido__chip--final { background: var(--color-ink); color: var(--color-paper); }
+.partido--vivo { background: var(--color-paper-2); box-shadow: inset 4px 0 0 var(--color-accent); }
+.partido__equipos { display: grid; gap: var(--space-2xs); min-width: 0; border-left: var(--rule-hair) solid var(--color-rule); padding-left: var(--space-md); }
+.partido__equipo { display: grid; grid-template-columns: minmax(0, 1fr) 2.25rem; gap: var(--space-sm); align-items: center; font-size: var(--text-md); font-weight: 500; line-height: 1.2; }
+.partido__nombre { overflow-wrap: anywhere; }
+.partido__goles { justify-self: end; font: var(--display-weight) var(--text-xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.partido__equipo--gana { font-weight: 500; color: var(--color-ink); }
+.partido__equipo--gana .partido__nombre { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-lg); line-height: 1.1; }
+.partido__equipo--pierde { color: var(--color-muted); }
+.partido__ficha {
+  display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 40px; padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill);
+  color: var(--color-ink); font: var(--display-weight) var(--text-sm)/1 var(--font-display); text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.partido__ficha:hover { background: var(--color-ink); color: var(--color-paper); }
+.partido__ficha:active { transform: translateY(1px); }
+.partido__ficha:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.jornadas__item a { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) auto auto; }
+.jornadas__item .live { justify-self: end; }
+@media (max-width: 40rem) {
+  .partido { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--space-sm); padding: var(--space-sm); }
+  .partido__equipos { padding-left: var(--space-sm); }
+  .partido__hora { font-size: var(--text-lg); }
+  .partido__equipo { grid-template-columns: minmax(0, 1fr) 1.5rem; font-size: var(--text-sm); }
+  .partido__equipo--gana .partido__nombre { font-size: var(--text-md); }
+  .partido__ficha span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .partido__ficha { width: 40px; justify-content: center; padding: 0; }
+  .dia-partidos__fecha { font-size: var(--text-md); padding-inline: var(--space-sm); }
+}
+@media (min-width: 60.0625rem) {
+  .flip { width: 1.9rem; height: 2.75rem; font-size: 2.1rem; }
+  .reloj-tarjetas { gap: var(--space-md); }
+  /* Franja compacta: los dos contadores y el enlace a los partidos en una sola fila */
+  .cuenta-atras__rejilla { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; column-gap: var(--space-xl); }
+  .cuenta-atras__item + .cuenta-atras__item { padding-left: var(--space-xl); }
+  .cuenta-atras__partidos { grid-column: auto; justify-self: end; }
+}
+
+/* ======================================================================
+   Edición 2, ajustes del 21/12 (noche): entrevista completa, portada 33/66,
+   rótulos de sección con icono, menos aire entre secciones y enlaces en rojo
+   ====================================================================== */
+
+/* Menos aire entre secciones (antes 120/144 px en escritorio) */
+:root { --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 112px; }
+@media (max-width: 60rem) { :root { --section-gap-s: 48px; --section-gap: 56px; --section-gap-l: 80px; } }
+@media (max-width: 40rem) { :root { --section-gap-s: 40px; --section-gap: 48px; --section-gap-l: 64px; } }
+.cronicas { padding-block: var(--section-gap-s); }
+
+/* Rótulos de sección: más grandes, con icono en bloque rojo y filete grueso */
+h2.rotulo,
+.reales__cabeza h2.rotulo,
+.cronicas h2.rotulo {
+  display: flex; align-items: center; gap: var(--space-sm);
+  max-width: none; margin-bottom: var(--space-lg); padding-bottom: var(--space-xs);
+  border-bottom: 6px solid var(--color-ink);
+  font-size: clamp(2.25rem, 2.2vw + 1.4rem, 3.75rem); line-height: 1;
+}
+.rotulo__icono {
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.05em; height: 1.05em; border-radius: var(--radius-card);
+  background: var(--color-accent); color: var(--color-accent-ink);
+}
+.rotulo__icono svg { width: 62%; height: 62%; fill: currentColor; }
+.reales__cabeza h2.rotulo { margin-bottom: 0; }
+
+/* Enlaces: rojo de marca, no solo subrayado */
+main :where(p, dd, figcaption) a:not([class]),
+.jornada__enlaces a,
+.completa__texto a:not([class]),
+.pie a:not([class]) { color: var(--color-accent-deep); font-weight: 600; text-decoration-color: currentColor; }
+main :where(p, dd) a:not([class]):hover, .jornada__enlaces a:hover { color: var(--color-accent); text-decoration-thickness: 2px; }
+.ver-mas a { color: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.ver-mas a:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-accent-ink); }
+details.completa:not(.completa--entrevista) > summary { border-color: var(--color-accent-deep); color: var(--color-accent-deep); }
+details.completa:not(.completa--entrevista) > summary:hover,
+details.completa:not(.completa--entrevista)[open] > summary { background: var(--color-accent-deep); color: var(--color-accent-ink); }
+/* El enlace de la noticia principal manda sobre el resto: botón relleno */
+.portada__texto details.completa > summary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-lg); min-height: 48px; }
+.portada__texto details.completa > summary:hover,
+.portada__texto details.completa[open] > summary { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+
+/* Entrevista completa: destacado, párrafos de respuesta seguidos, acotaciones y firma */
+.entrevista__destacado {
+  margin: 0; padding: var(--space-md) var(--space-lg);
+  border-left: 6px solid var(--color-accent); background: var(--color-paper-2);
+  font: var(--display-weight) var(--text-xl)/1.2 var(--font-display); text-wrap: balance;
+}
+.entrevista__destacado p { margin: 0; }
+.entrevista__par { gap: 0; }
+.entrevista__pregunta { margin-bottom: var(--space-xs); }
+.entrevista__respuesta, .entrevista__acotacion { margin-block: 0; padding-block: 0 var(--space-xs); }
+.entrevista__acotacion { margin-left: calc(2.2ch + var(--space-sm)); padding-left: var(--space-sm); border-left: var(--rule-bar) solid var(--color-ink); color: var(--color-muted); font-style: italic; }
+.entrevista__firma { display: grid; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); text-align: right; }
+.entrevista__firma strong { color: var(--color-ink); font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); }
+
+/* Portada en escritorio: 1/3 titular, entrada y resto de la edición; 2/3 la foto */
+@media (min-width: 60.0625rem) {
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "titular foto" "texto foto" "sumario foto";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-xl); row-gap: var(--space-md);
+  }
+  .portada__titular .titular-principal { font-size: clamp(2.75rem, 3.6vw, 4.25rem); }
+  .portada__texto .lead { font-size: var(--text-lg); font-weight: 500; }
+  .portada__sumario { align-self: start; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 6px solid var(--color-ink); }
+  .portada__sumario .sumario__titulo { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; font-size: var(--text-md); color: var(--color-muted); }
+  .portada__sumario .sumario__enlace { grid-template-columns: 48px minmax(0, 1fr); padding-block: var(--space-xs); }
+  .portada__sumario .sumario__item--sin-foto .sumario__enlace { grid-template-columns: minmax(0, 1fr); }
+  .portada__sumario .sumario__foto { width: 48px; height: 48px; }
+  .portada__sumario .sumario__titular { font-size: var(--text-md); }
+  .portada__foto {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; place-items: center; justify-self: stretch; align-self: stretch;
+    width: 100%; height: calc(100svh - 56px - 2 * var(--space-md)); min-height: 520px; max-height: 980px;
+    border-radius: var(--radius-card); background: radial-gradient(ellipse at 50% 40%, var(--color-ink-2), var(--color-ink) 70%);
+  }
+  .portada__foto img { position: relative; width: auto; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; box-shadow: 0 0 48px rgba(0, 0, 0, .45); }
+}
+/* El rótulo ya lleva su filete: la rejilla arranca justo debajo, sin segunda línea ni hueco */
+h2.rotulo + .orden-dia__rejilla,
+h2.rotulo + .actualidad__lista { margin-top: 0; padding-top: 0; border-top: 0; }
+.ver-mas { margin-top: var(--space-lg); }
+.actualidad { padding-bottom: var(--section-gap-s); }
+.cronicas { padding-top: var(--space-xl); }
+
+/* ======================================================================
+   Edición 2, ajustes finales del 21/12: titulares de lista en negro (la sección en rojo),
+   escudos en las noticias de LaLiga y jornadas pasadas en gris
+   ====================================================================== */
+/* Sumario y noticias de LaLiga: titular en negro, subrayado rojo al pasar; la sección o el medio dan el color */
+.sumario__titular, .reales__enlace { color: var(--color-ink); }
+.sumario__seccion { color: var(--color-accent-deep); font-weight: 600; }
+.sumario__enlace:hover .sumario__titular,
+.reales__enlace:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.reales__item:has(.reales__escudo) { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--space-sm); align-items: start; }
+.reales__item:has(.reales__escudo) .reales__meta { grid-column: 1 / -1; align-self: end; }
+.reales__escudo { width: 40px; height: auto; }
+
+.jornadas__item--pasada a { background: var(--color-paper-2); border-top-color: var(--color-rule); color: var(--color-muted); }
+.jornadas__item--pasada .jornadas__numero { font-size: var(--text-lg); }
+.jornadas__item--pasada a:hover { color: var(--color-ink); }
+.jornadas__estado { justify-self: start; }
+
+/* ======================================================================
+   Clasificación: subidas y bajadas, medallas, farolillo rojo y orden por columnas
+   ====================================================================== */
+:root {
+  --color-oro: #e0ad1f; --color-plata: #c3c9cf; --color-bronce: #c07a3a;
+  --color-sube: #3fbf62; --color-baja: #ff6b6b;
+}
+thead .tabla-clasificacion__pos { font-size: var(--text-md); color: var(--color-muted-on-ink); }
+td.tabla-clasificacion__pos { line-height: 1; }
+.tabla-clasificacion__num { display: block; }
+
+/* Flecha y puestos, como en Biwenger: verde si sube, rojo si baja */
+.mov { display: inline-flex; align-items: center; gap: 1px; margin-top: 2px; font: 600 var(--text-xs)/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.mov svg { width: 0.75em; height: 0.75em; fill: currentColor; }
+.mov--sube { color: var(--color-sube); }
+.mov--baja { color: var(--color-baja); }
+.tabla-clasificacion tr.es-lider .mov--sube { color: #1d7a36; }
+.tabla-clasificacion tr.es-farolillo .mov { color: var(--color-accent-ink); }
+
+/* Medallas y farolillo, junto al nombre */
+.distintivo { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; }
+.distintivo circle { stroke: var(--color-ink); stroke-width: 1; }
+.distintivo--oro circle { fill: var(--color-oro); }
+.distintivo--plata circle { fill: var(--color-plata); }
+.distintivo--bronce circle { fill: var(--color-bronce); }
+.distintivo__cinta { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: .6; }
+.distintivo text { fill: var(--color-ink); font: 700 8px/1 var(--font-body); }
+.distintivo--farolillo path { fill: var(--color-highlight); stroke: var(--color-ink); stroke-width: .8; }
+.distintivo--farolillo .distintivo__luz { fill: var(--color-accent); stroke: none; }
+
+/* Ordenar por J17 o por PUNTOS: botón en la cabecera, flecha activa resaltada */
+.ordenar {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-2xs);
+  min-height: 44px; margin: 0; padding: 0 var(--space-2xs); border: 0; border-radius: var(--radius-card);
+  background: none; color: inherit; font: inherit; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.ordenar:hover { background: var(--color-ink-2); color: var(--color-paper); }
+.ordenar:active { transform: translateY(1px); }
+.ordenar:focus-visible { outline: 2px solid var(--color-focus-on-ink); outline-offset: 2px; }
+.ordenar abbr { text-decoration: none; }
+.ordenar__icono { width: 0.6rem; height: 0.8rem; fill: currentColor; }
+.ordenar__arriba, .ordenar__abajo { opacity: .35; }
+th[aria-sort="descending"] .ordenar, th[aria-sort="ascending"] .ordenar { color: var(--color-highlight); }
+th[aria-sort="descending"] .ordenar__abajo, th[aria-sort="ascending"] .ordenar__arriba { opacity: 1; }
+th.tabla-clasificacion__jornada, th.tabla-clasificacion__puntos { padding-inline: 0; }
+/* La línea que cierra el podio solo tiene sentido en el orden de la general */
+.tabla-clasificacion:not([data-orden="puntos"][data-sentido="desc"]) tr.cierra-podio > * { border-bottom-color: transparent; }
+.tabla-clasificacion__ayuda { margin-top: var(--space-xs); color: var(--color-muted-on-ink); font-size: var(--text-xs); }
+
+@media (max-width: 40rem) {
+  .tabla-clasificacion__jornada { width: 2.75rem; }
+  .ordenar { padding: 0; }
+  /* En móvil el distintivo va sobre la esquina del escudo para dejar el ancho al nombre */
+  .tabla-clasificacion__equipo { position: relative; }
+  .distintivo { position: absolute; left: 15px; bottom: 2px; width: 1.125rem; height: 1.125rem; }
+  .tabla-clasificacion tbody th { font-size: var(--text-sm); padding-left: 0; }
+  .tabla-clasificacion thead th { font-size: var(--text-sm); }
+  .tabla-clasificacion__equipo { gap: var(--space-2xs); }
+}

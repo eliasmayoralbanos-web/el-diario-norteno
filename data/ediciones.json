@@ -6,12 +6,32 @@
     "portada": "2026-11-29-el-comienzo-de-algo-bonito",
     "imagen_portada": "assets/img/cabeceras/2026-11-29-portada-001-el-comienzo-de-algo-bonito.webp",
     "ultima_hora": "2026-11-29-arranca-el-diario-norteno",
-    "orden_del_dia": ["2026-11-29-kmus-impone-su-ley", "2026-11-29-eli-en-pie-de-guerra"],
+    "orden_del_dia": [
+      "2026-11-29-kmus-impone-su-ley",
+      "2026-11-29-eli-en-pie-de-guerra"
+    ],
     "actualidad": [
       "2026-11-29-el-bichito-ficha-a-pedri",
       "2026-11-29-el-pelas-vuelve-a-creer",
       "2026-11-29-sevi-blinders-no-levanta-cabeza",
       "2026-11-29-ferro-cierra-la-tabla"
+    ]
+  },
+  {
+    "numero": 2,
+    "fecha": "2026-12-21",
+    "jornada": 16,
+    "portada": "2026-12-21-pulpo-contra-oso",
+    "imagen_portada": "assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso.webp",
+    "ultima_hora": "2026-12-21-clausulazos-hasta-el-1-de-enero",
+    "orden_del_dia": [
+      "2026-12-21-king-in-the-north-clausula-a-galarreta",
+      "2026-12-21-juan-en-el-divan"
+    ],
+    "actualidad": [
+      "2026-12-21-rajadores-impasible-y-calculador",
+      "2026-12-21-flipao-asalta-la-segunda-plaza",
+      "2026-12-21-ferro-en-paradero-desconocido"
     ]
   }
 ]

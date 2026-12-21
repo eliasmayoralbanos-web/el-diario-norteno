@@ -1,4 +1,17 @@
 [
-  { "numero": 17, "inicio": "2026-12-19T14:00:00+01:00", "fuente": "laliga.com, comprobado el 13/12/2026" },
-  { "numero": 18, "inicio": "2027-01-02T14:00:00+01:00", "fuente": "laliga.com, comprobado el 13/12/2026" }
+  {
+    "numero": 17,
+    "inicio": "2026-12-19T14:00:00+01:00",
+    "fuente": "laliga.com, comprobado el 13/12/2026"
+  },
+  {
+    "numero": 18,
+    "inicio": "2027-01-02T14:00:00+01:00",
+    "fuente": "laliga.com, comprobado el 13/12/2026"
+  },
+  {
+    "numero": 19,
+    "inicio": "2027-01-08T21:00:00+01:00",
+    "fuente": "https://www.laliga.com/noticias/horarios-de-la-jornada-19-de-laliga-ea-sports-2026-27 (publicado 16/12/2026; comprobado 20/12/2026)"
+  }
 ]
