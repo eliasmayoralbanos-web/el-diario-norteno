@@ -68,8 +68,8 @@
             <a class="menu__marca" href="../index.html"><img src="../assets/img/identidad/logo-diario-norteno-compacto.svg" alt="El Diario Norteño, portada" width="3836" height="566"></a>
             <ul class="menu__lista">
                 <li><a href="../index.html">INICIO</a></li>
-                <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
                 <li><a href="../index.html#actualidad">ACTUALIDAD</a></li>
+                <li><a href="../index.html#clasificacion">CLASIFICACIÓN</a></li>
                 <li><a href="index.html" aria-current="page">JORNADAS</a></li>
                 <li class="menu__clubes"><details class="menu__desplegable"><summary>CLUBES <span class="menu__flecha" aria-hidden="true">▾</span></summary><ul class="menu__opciones"><li><a href="../clubes/king-bchitto.html">KING B’CHITTO</a></li><li><a href="../clubes/florentino-diversion.html">FLORENTINO DIVERSIÓN</a></li><li><a href="../clubes/botafogo-fc.html">BOTAFOGO FC</a></li><li><a href="../clubes/alvaro-camus.html">ALVARO CAMUS</a></li><li><a href="../clubes/king-in-the-north.html">KING IN THE NORTH</a></li><li><a href="../clubes/real-calvitos-fc.html">REAL CALVITOS F.C.</a></li><li><a href="../clubes/rajadores-del-futbol.html">RAJADORES DEL FÚTBOL</a></li><li><a href="../clubes/osos.html">OSOS</a></li><li><a href="../clubes/losrizosdemicabesa.html">LOSRIZOSDEMICABESA</a></li><li><a href="../clubes/sevi-blinders.html">SEVI BLINDERS</a></li></ul></details></li>
                 <li><a href="../MUSEO/index.html">MUSEO</a></li>
@@ -83,7 +83,7 @@
             <h2 id="cuenta-atras-titulo" class="visually-hidden">Próxima jornada</h2>
             <div class="cuenta-atras__item" data-hito="inicio">
                 <p class="cuenta-atras__etiqueta">Cierre de alineaciones, inicio de la jornada <span data-numero>17</span></p>
-                <p class="cuenta-atras__reloj" role="timer" data-reloj>Jornada en juego</p>
+                <p class="cuenta-atras__reloj" role="timer" data-reloj><span class="live" data-live data-jornada="17"><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 17 en juego</span></span><span data-reloj-texto>Jornada en juego</span></p>
                 <p class="cuenta-atras__fecha"><time datetime="2026-12-19T14:00:00+01:00" data-fecha>sábado, 19 de diciembre, 14:00</time></p>
             </div>
             <div class="cuenta-atras__item" data-hito="clausulazos">
@@ -166,7 +166,7 @@
                     <a href="jornada-17.html" rel="next">Jornada 17</a>
                 </nav>
                 <div class="jornada__cabeza">
-                    <h2 id="titulo-jornada">JORNADA 16</h2>
+                    <h2 id="titulo-jornada">JORNADA 16 <span class="live" data-live data-jornada="16" hidden><span class="live__punto" aria-hidden="true"></span>LIVE<span class="visually-hidden">: jornada 16 en juego</span></span></h2>
                     <p class="lead">Del viernes, 11 de diciembre al lunes, 14 de diciembre. Jornada terminada.</p>
                 </div>
                 <section class="jornada__fuera" aria-labelledby="titulo-fantasy">
@@ -189,58 +189,109 @@
                     </table>
                     <p class="jornada__fuente">Fuente: captura de Biwenger facilitada por el usuario.</p>
                 </section>
-                <ul class="partidos" aria-label="Partidos de la jornada 16">
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-11T21:00:00+01:00">vie 11 dic, 21:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Elche CF</span><span class="partido__marcador" aria-label="Resultado 0 a 0">0–0</span><span class="partido__visitante">Sevilla FC</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-elche-cf-sevilla-fc-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Elche CF contra Sevilla FC, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-12T14:00:00+01:00">sáb 12 dic, 14:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Levante UD</span><span class="partido__marcador" aria-label="Resultado 3 a 3">3–3</span><span class="partido__visitante">Deportivo Alavés</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-levante-ud-deportivo-alaves-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Levante UD contra Deportivo Alavés, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-12T16:15:00+01:00">sáb 12 dic, 16:15</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Villarreal CF</span><span class="partido__marcador" aria-label="Resultado 2 a 0">2–0</span><span class="partido__visitante">Rayo Vallecano</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-villarreal-cf-rayo-vallecano-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Villarreal CF contra Rayo Vallecano, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-12T18:30:00+01:00">sáb 12 dic, 18:30</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Málaga CF</span><span class="partido__marcador" aria-label="Resultado 0 a 6">0–6</span><span class="partido__visitante">FC Barcelona</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-malaga-cf-fc-barcelona-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Málaga CF contra FC Barcelona, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-12T21:00:00+01:00">sáb 12 dic, 21:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Real Betis</span><span class="partido__marcador" aria-label="Resultado 1 a 1">1–1</span><span class="partido__visitante">R. Racing Club</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Real Betis contra R. Racing Club, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-13T14:00:00+01:00">dom 13 dic, 14:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Atlético de Madrid</span><span class="partido__marcador" aria-label="Resultado 2 a 2">2–2</span><span class="partido__visitante">Valencia CF</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-valencia-cf-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Atlético de Madrid contra Valencia CF, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-13T16:15:00+01:00">dom 13 dic, 16:15</time></p>
-                        <p class="partido__equipos"><span class="partido__local">RC Deportivo</span><span class="partido__marcador" aria-label="Resultado 1 a 1">1–1</span><span class="partido__visitante">Athletic Club</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-deportivo-athletic-club-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: RC Deportivo contra Athletic Club, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-13T18:30:00+01:00">dom 13 dic, 18:30</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Real Sociedad</span><span class="partido__marcador" aria-label="Resultado 2 a 0">2–0</span><span class="partido__visitante">Getafe CF</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-sociedad-getafe-cf-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Real Sociedad contra Getafe CF, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-13T21:00:00+01:00">dom 13 dic, 21:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">Real Madrid</span><span class="partido__marcador" aria-label="Resultado 5 a 0">5–0</span><span class="partido__visitante">CA Osasuna</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-ca-osasuna-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: Real Madrid contra CA Osasuna, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                    <li class="partido partido--jugado">
-                        <p class="partido__cuando"><time datetime="2026-12-14T21:00:00+01:00">lun 14 dic, 21:00</time></p>
-                        <p class="partido__equipos"><span class="partido__local">RCD Espanyol de Barcelona</span><span class="partido__marcador" aria-label="Resultado 1 a 1">1–1</span><span class="partido__visitante">Celta</span></p>
-                        <p class="partido__enlace"><a href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-rc-celta-16" target="_blank" rel="noopener">Ficha, alineaciones y crónica<span class="visually-hidden">: RCD Espanyol de Barcelona contra Celta, en LaLiga</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
-                    </li>
-                </ul>
+                <div class="partidos-jornada" aria-label="Partidos de la jornada 16">
+                    <section class="dia-partidos" aria-label="viernes, 11 de diciembre">
+                        <h3 class="dia-partidos__fecha">viernes, 11 de diciembre</h3>
+                        <ul class="partidos">
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Elche CF 0, Sevilla FC 0">
+                                    <p class="partido__equipo"><span class="partido__nombre">Elche CF</span><span class="partido__goles">0</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">Sevilla FC</span><span class="partido__goles">0</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-elche-cf-sevilla-fc-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Elche CF contra Sevilla FC, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="dia-partidos" aria-label="sábado, 12 de diciembre">
+                        <h3 class="dia-partidos__fecha">sábado, 12 de diciembre</h3>
+                        <ul class="partidos">
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Levante UD 3, Deportivo Alavés 3">
+                                    <p class="partido__equipo"><span class="partido__nombre">Levante UD</span><span class="partido__goles">3</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">Deportivo Alavés</span><span class="partido__goles">3</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-levante-ud-deportivo-alaves-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Levante UD contra Deportivo Alavés, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Villarreal CF 2, Rayo Vallecano 0">
+                                    <p class="partido__equipo partido__equipo--gana"><span class="partido__nombre">Villarreal CF</span><span class="partido__goles">2</span></p>
+                                    <p class="partido__equipo partido__equipo--pierde"><span class="partido__nombre">Rayo Vallecano</span><span class="partido__goles">0</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-villarreal-cf-rayo-vallecano-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Villarreal CF contra Rayo Vallecano, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Málaga CF 0, FC Barcelona 6">
+                                    <p class="partido__equipo partido__equipo--pierde"><span class="partido__nombre">Málaga CF</span><span class="partido__goles">0</span></p>
+                                    <p class="partido__equipo partido__equipo--gana"><span class="partido__nombre">FC Barcelona</span><span class="partido__goles">6</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-malaga-cf-fc-barcelona-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Málaga CF contra FC Barcelona, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Real Betis 1, R. Racing Club 1">
+                                    <p class="partido__equipo"><span class="partido__nombre">Real Betis</span><span class="partido__goles">1</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">R. Racing Club</span><span class="partido__goles">1</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Real Betis contra R. Racing Club, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="dia-partidos" aria-label="domingo, 13 de diciembre">
+                        <h3 class="dia-partidos__fecha">domingo, 13 de diciembre</h3>
+                        <ul class="partidos">
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Atlético de Madrid 2, Valencia CF 2">
+                                    <p class="partido__equipo"><span class="partido__nombre">Atlético de Madrid</span><span class="partido__goles">2</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">Valencia CF</span><span class="partido__goles">2</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-valencia-cf-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Atlético de Madrid contra Valencia CF, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="RC Deportivo 1, Athletic Club 1">
+                                    <p class="partido__equipo"><span class="partido__nombre">RC Deportivo</span><span class="partido__goles">1</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">Athletic Club</span><span class="partido__goles">1</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-deportivo-athletic-club-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: RC Deportivo contra Athletic Club, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Real Sociedad 2, Getafe CF 0">
+                                    <p class="partido__equipo partido__equipo--gana"><span class="partido__nombre">Real Sociedad</span><span class="partido__goles">2</span></p>
+                                    <p class="partido__equipo partido__equipo--pierde"><span class="partido__nombre">Getafe CF</span><span class="partido__goles">0</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-sociedad-getafe-cf-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Real Sociedad contra Getafe CF, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="Real Madrid 5, CA Osasuna 0">
+                                    <p class="partido__equipo partido__equipo--gana"><span class="partido__nombre">Real Madrid</span><span class="partido__goles">5</span></p>
+                                    <p class="partido__equipo partido__equipo--pierde"><span class="partido__nombre">CA Osasuna</span><span class="partido__goles">0</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-ca-osasuna-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: Real Madrid contra CA Osasuna, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="dia-partidos" aria-label="lunes, 14 de diciembre">
+                        <h3 class="dia-partidos__fecha">lunes, 14 de diciembre</h3>
+                        <ul class="partidos">
+                            <li class="partido partido--final">
+                                <p class="partido__estado" data-estado><span class="partido__chip partido__chip--final">Final</span></p>
+                                <div class="partido__equipos" aria-label="RCD Espanyol de Barcelona 1, Celta 1">
+                                    <p class="partido__equipo"><span class="partido__nombre">RCD Espanyol de Barcelona</span><span class="partido__goles">1</span></p>
+                                    <p class="partido__equipo"><span class="partido__nombre">Celta</span><span class="partido__goles">1</span></p>
+                                </div>
+                                <a class="partido__ficha" href="https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-rc-celta-16" target="_blank" rel="noopener"><span>Crónica</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-7.29 7.3-1.42-1.42L16.59 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z"/></svg><span class="visually-hidden">: RCD Espanyol de Barcelona contra Celta, en LaLiga (se abre en otra pestaña)</span></a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+                <script defer src="../js/jornada.js"></script>
                 <section class="jornada__fuera" aria-labelledby="titulo-fuera">
                     <h3 id="titulo-fuera">PARA REPASAR</h3>
                     <ul class="jornada__enlaces">
