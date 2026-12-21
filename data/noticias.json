@@ -463,5 +463,28 @@
     "imagen": null,
     "tipo": "satira",
     "jornada": 16
+  },
+  {
+    "id": "2026-12-21-ferro-en-paradero-desconocido",
+    "fecha": "2026-12-21",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "FERRO, EN PARADERO DESCONOCIDO: UN MES SIN ENTRAR EN LA LIGA",
+    "subtitulo": "",
+    "entradilla": "FLORENTINO DIVERSIÓN sigue último y su presidente no da señales de vida desde hace un mes.",
+    "cuerpo": [
+      "El último rastro de Ferro en la Liga Norteña tiene ya un mes. Desde entonces, ni una entrada en la aplicación, ni una puja, ni un cambio en el once: FLORENTINO DIVERSIÓN compite con el piloto automático puesto.",
+      "El piloto automático firma 27 puntos en la jornada 17, a falta del Athletic Club-Real Betis, y 500 en total. Es último, a 134 puntos del noveno, KING IN THE NORTH, y a 379 del líder, ALVARO CAMUS. Tras la jornada 14, la distancia con la novena plaza era de 85 puntos.",
+      "En la redacción se barajan tres hipótesis: retiro espiritual, contraseña olvidada o una estrategia tan avanzada que el resto de la liga todavía no alcanza a entenderla. Mientras tanto, la afición de FLORENTINO DIVERSIÓN solo pide lo único que nadie puede fichar por él: que su presidente vuelva a abrir la aplicación."
+    ],
+    "clubes": [
+      "florentino-diversion"
+    ],
+    "personas": [
+      "ferro"
+    ],
+    "imagen": null,
+    "tipo": "satira",
+    "jornada": 17
   }
 ]
