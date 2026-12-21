@@ -48,8 +48,16 @@
       "ALVARO CAMUS lidera la clasificación con 656 puntos y continúa dominando jornada tras jornada. Su última exhibición llegó en la jornada 13, donde consiguió la mejor puntuación con 63 puntos. Eli y Flipao siguen al acecho, pero el líder no parece dispuesto a ceder.",
       "La regularidad se ha convertido en su principal arma y sus perseguidores empiezan a notar la presión. Cada jornada que pasa, Kmus amplía su condición de favorito y demuestra que no está dispuesto a regalar ni un solo punto. En la liga ya se preguntan quién será capaz de frenar una dinámica que empieza a adquirir tintes históricos. De momento, el trono tiene dueño y parece bastante cómodo en él."
     ],
-    "clubes": ["alvaro-camus", "real-calvitos-fc", "botafogo-fc"],
-    "personas": ["kmus", "eli", "flipao"],
+    "clubes": [
+      "alvaro-camus",
+      "real-calvitos-fc",
+      "botafogo-fc"
+    ],
+    "personas": [
+      "kmus",
+      "eli",
+      "flipao"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-kmus-lider.webp",
       "og": "assets/img/noticias/2026-11-29-kmus-lider-og.webp",
@@ -71,8 +79,16 @@
       "Eli señala a Sevi Blinders y KING B'CHITTO como responsables de una ofensiva que ha provocado su indignación. El presidente calvitista busca reconstruir su plantilla y promete no quedarse de brazos cruzados ante sus rivales.",
       "La situación ha elevado considerablemente la temperatura de las relaciones entre varios presidentes y amenaza con convertirse en uno de los grandes conflictos de la temporada. Mientras tanto, los movimientos en el mercado siguen generando desconfianza y cualquier operación puede interpretarse como una nueva provocación. Eli tiene claro que no piensa olvidar lo sucedido y la respuesta de CALVITOS FC podría marcar el rumbo de las próximas jornadas. La guerra psicológica ya ha comenzado."
     ],
-    "clubes": ["real-calvitos-fc", "sevi-blinders", "king-bchitto"],
-    "personas": ["eli", "sevi", "el-bichito"],
+    "clubes": [
+      "real-calvitos-fc",
+      "sevi-blinders",
+      "king-bchitto"
+    ],
+    "personas": [
+      "eli",
+      "sevi",
+      "el-bichito"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-eli-triste-clausulazos.webp",
       "og": "assets/img/noticias/2026-11-29-eli-triste-clausulazos-og.webp",
@@ -94,8 +110,12 @@
       "El fichaje sitúa al Bichito en el centro de todas las miradas y refuerza su candidatura a pelear por los puestos de privilegio. La competencia toma nota.",
       "KING B’CHITTO llega a la jornada 14 en cuarta posición, con 585 puntos, a 71 del líder. Con el centrocampista canario en la plantilla, el campeón de 2022/2023 busca recuperar la regularidad que le dio aquel título y recortar distancias con ALVARO CAMUS, REAL CALVITOS F.C. y BOTAFOGO FC."
     ],
-    "clubes": ["king-bchitto"],
-    "personas": ["el-bichito"],
+    "clubes": [
+      "king-bchitto"
+    ],
+    "personas": [
+      "el-bichito"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-bichito-ficha-pedri.webp",
       "og": "assets/img/noticias/2026-11-29-bichito-ficha-pedri-og.webp",
@@ -116,8 +136,12 @@
       "LOSRIZOSDEMICABESA ha recuperado numerosos puestos en las últimas jornadas y ya ocupa la sexta posición con 536 puntos. El Pelas vuelve a ganar protagonismo en la competición y amenaza con convertirse en un rival incómodo para quienes le preceden.",
       "El quinto puesto, en manos de OSOS, está a solo 24 puntos. Subcampeón en 2018/2019 y tercero en 2022/2023, LOSRIZOSDEMICABESA quiere volver a la zona noble, donde terminó cuarto en 2023/2024, su última temporada en el archivo del MUSEO."
     ],
-    "clubes": ["losrizosdemicabesa"],
-    "personas": ["el-pelas"],
+    "clubes": [
+      "losrizosdemicabesa"
+    ],
+    "personas": [
+      "el-pelas"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-pelas-horizonte.webp",
       "og": "assets/img/noticias/2026-11-29-pelas-horizonte-og.webp",
@@ -138,8 +162,13 @@
       "SEVI BLINDERS ocupa la novena posición con 475 puntos y acumula actuaciones discretas en las últimas jornadas. Su presidente, además, está señalado por los clausulazos realizados sobre jugadores de CALVITOS FC. Demasiados frentes abiertos para un equipo que necesita reaccionar cuanto antes.",
       "Los números invitan a la calma y a la preocupación a la vez: el campeón de 2020/2021 tiene 85 puntos de margen sobre el último, pero está a 181 del liderato y a 11 de KING IN THE NORTH, el octavo."
     ],
-    "clubes": ["sevi-blinders", "real-calvitos-fc"],
-    "personas": ["sevi"],
+    "clubes": [
+      "sevi-blinders",
+      "real-calvitos-fc"
+    ],
+    "personas": [
+      "sevi"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-sevi-desesperado.webp",
       "og": "assets/img/noticias/2026-11-29-sevi-desesperado-og.webp",
@@ -160,8 +189,12 @@
       "FLORENTINO DIVERSIÓN ocupa la última posición con 390 puntos, muy lejos de sus rivales directos. Ferro necesita cambiar la dinámica cuanto antes si quiere abandonar el farolillo rojo. La paciencia de la afición empieza a agotarse y la reacción ya no puede esperar.",
       "La distancia con el noveno, SEVI BLINDERS, es de 85 puntos, y con el líder, de 266. Subcampeón en 2020/2021, su mejor temporada en el archivo, FLORENTINO DIVERSIÓN necesita recuperar aquella versión antes de que la temporada se le escape."
     ],
-    "clubes": ["florentino-diversion"],
-    "personas": ["ferro"],
+    "clubes": [
+      "florentino-diversion"
+    ],
+    "personas": [
+      "ferro"
+    ],
     "imagen": {
       "src": "assets/img/noticias/2026-11-29-ferro-cuerda.webp",
       "og": "assets/img/noticias/2026-11-29-ferro-cuerda-og.webp",
@@ -169,5 +202,164 @@
     },
     "tipo": "satira",
     "jornada": 14
+  },
+  {
+    "id": "2026-12-21-pulpo-contra-oso",
+    "fecha": "2026-12-21",
+    "seccion": "portada",
+    "importancia": 1,
+    "titular": "PULPO CONTRA OSO: RAPHINHA ACABA EN LA PECERA",
+    "subtitulo": "",
+    "entradilla": "LOSRIZOSDEMICABESA paga más de 50 millones y arrebata a OSOS su gran estrella.",
+    "cuerpo": [
+      "El pulpo tiene ocho brazos y El Pelas los ha usado todos para firmar el cheque. LOSRIZOSDEMICABESA ha ejecutado la cláusula de Raphinha por más de 50 millones y ha dejado a OSOS sin su jugador estrella, el mismo que en su ficha de club figuraba como «El Oso Incansable». Incansable era. De Osos, ya no.",
+      "La operación llega en el momento más delicado para los dos despachos. Tras la jornada 16, OSOS es cuarto con 715 puntos y LOSRIZOSDEMICABESA, sexto con 683. Solo 32 puntos separan al que cobra del que paga, y El Pelas viene de firmar la mejor puntuación de la jornada, con 53.",
+      "En la guarida del oso queda una caja fuerte llena y un hueco enorme en la delantera. En la pecera, un brasileño con el 11 a la espalda que tendrá que aprender a respirar bajo el agua. El reglamento permite el clausulazo. El perdón no lo regula."
+    ],
+    "clubes": [
+      "losrizosdemicabesa",
+      "osos"
+    ],
+    "personas": [
+      "el-pelas",
+      "juanyi"
+    ],
+    "imagen": {
+      "src": "assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso.webp",
+      "og": "assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso-og.webp",
+      "alt": "Portada Nº 2 de El Diario Norteño: El Pelas sostiene la camiseta de Raphinha junto a Juan, presidente de OSOS, ante un acuario con un pulpo"
+    },
+    "tipo": "satira",
+    "jornada": 16
+  },
+  {
+    "id": "2026-12-21-clausulazos-hasta-el-1-de-enero",
+    "fecha": "2026-12-21",
+    "seccion": "ultima-hora",
+    "importancia": 1,
+    "titular": "EL PRÓXIMO CIERRE DE CLAUSULAZOS, EN PLENA RESACA DE AÑO NUEVO",
+    "subtitulo": "",
+    "entradilla": "La jornada 18 arranca el 2 de enero a las 14:00, así que los clausulazos se cierran el 1 de enero a la misma hora. Se recomienda no firmar cheques con el cava en la mano.",
+    "cuerpo": [],
+    "clubes": [],
+    "personas": [],
+    "imagen": null,
+    "tipo": "satira",
+    "jornada": 16
+  },
+  {
+    "id": "2026-12-21-king-in-the-north-clausula-a-galarreta",
+    "fecha": "2026-12-21",
+    "seccion": "orden-del-dia",
+    "importancia": 2,
+    "titular": "EFECTO DOMINÓ: KING IN THE NORTH CLAUSULA A GALARRETA",
+    "subtitulo": "",
+    "entradilla": "Coque paga 5,2 millones a RAJADORES DEL FÚTBOL y se lleva a Ruiz de Galarreta tras el terremoto Raphinha.",
+    "cuerpo": [
+      "Cayó Raphinha y empezaron a caer las fichas. Con la liga todavía mirando hacia la pecera, KING IN THE NORTH ha pagado los 5,2 millones de la cláusula de Ruiz de Galarreta y se lo ha llevado de RAJADORES DEL FÚTBOL. No es el cheque más grande del mercado, pero sí uno de los mejor dirigidos.",
+      "Porque la víctima no es un rival cualquiera: es el vecino de arriba. Tras la jornada 16, RAJADORES es séptimo con 615 puntos y KING IN THE NORTH, octavo con 611. Cuatro puntos de distancia y un centrocampista que cambia de acera. Coque no ha fichado solo a un jugador: ha fichado también el hueco que deja.",
+      "En la liga ya nadie pregunta si habrá otro clausulazo, sino a quién le toca. El invierno ha llegado al norte y viene con chequera."
+    ],
+    "clubes": [
+      "king-in-the-north",
+      "rajadores-del-futbol"
+    ],
+    "personas": [
+      "coque",
+      "ferrin"
+    ],
+    "imagen": {
+      "src": "assets/img/noticias/2026-12-21-coque-galarreta.webp",
+      "og": "assets/img/noticias/2026-12-21-coque-galarreta-og.webp",
+      "encuadre": "50% 20%",
+      "alt": "Coque, presidente de KING IN THE NORTH, con traje y gafas, muestra una camiseta blanca con el nombre de Galarreta"
+    },
+    "tipo": "satira",
+    "jornada": 16
+  },
+  {
+    "id": "2026-12-21-juan-en-el-divan",
+    "fecha": "2026-12-21",
+    "seccion": "orden-del-dia",
+    "importancia": 2,
+    "titular": "JUAN, EN EL DIVÁN: DIEZ PREGUNTAS Y NINGUNA RESPUESTA",
+    "subtitulo": "",
+    "entradilla": "El Diario Norteño envió diez preguntas al presidente de OSOS. Al cierre de esta edición, no ha contestado.",
+    "cuerpo": [
+      "Cómo recibió la noticia, si Raphinha estaba lo bastante blindado, si hay códigos no escritos entre presidentes y si devolvería el golpe a LOSRIZOSDEMICABESA. Son algunas de las diez preguntas que esperan en la mesa de Juan Hervella, presidente, director general y propietario de OSOS.",
+      "El diván está reservado y la grabadora, encendida. Si el oso sale de la hibernación, sus respuestas se publicarán íntegras."
+    ],
+    "clubes": [
+      "osos",
+      "losrizosdemicabesa"
+    ],
+    "personas": [
+      "juanyi",
+      "el-pelas"
+    ],
+    "imagen": {
+      "src": "assets/img/noticias/2026-12-21-juan-divan.webp",
+      "og": "assets/img/noticias/2026-12-21-juan-divan-og.webp",
+      "encuadre": "50% 45%",
+      "alt": "Juan, presidente de OSOS, en batín granate en un sofá de cuero, con una cabeza de oso en la pared"
+    },
+    "tipo": "satira",
+    "jornada": 16
+  },
+  {
+    "id": "2026-12-21-rajadores-impasible-y-calculador",
+    "fecha": "2026-12-21",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "RAJADORES, IMPASIBLE Y CALCULADOR",
+    "subtitulo": "",
+    "entradilla": "Ferrin pierde a Galarreta y ni se inmuta. La liga se pregunta qué prepara.",
+    "cuerpo": [
+      "A otros presidentes un clausulazo les cuesta el sueño. A Ferrin le ha supuesto un ingreso. RAJADORES DEL FÚTBOL ha visto salir a Ruiz de Galarreta rumbo a KING IN THE NORTH, ha sumado 5,2 millones a la hucha y ha seguido a lo suyo, que desde hace mucho tiempo es ahorrar.",
+      "El club lleva tiempo guardando mientras los demás gastan, y esa calma empieza a poner nerviosa a la competencia. ¿Paciencia, estrategia o simple alergia al mercado? La clasificación no ayuda a resolver el misterio: séptimo con 615 puntos y solo cuatro de ventaja sobre el equipo que acaba de llevarse a su centrocampista.",
+      "Con la liga en plena fiebre de cláusulas, solo hay algo más inquietante que un presidente que gasta: uno que no gasta y sonríe."
+    ],
+    "clubes": [
+      "rajadores-del-futbol",
+      "king-in-the-north"
+    ],
+    "personas": [
+      "ferrin",
+      "coque"
+    ],
+    "imagen": {
+      "src": "assets/img/noticias/2026-12-21-ferrin-hucha.webp",
+      "og": "assets/img/noticias/2026-12-21-ferrin-hucha-og.webp",
+      "alt": "Ferrin, presidente de RAJADORES DEL FÚTBOL, de brazos cruzados ante una hucha, fajos de billetes y una calculadora"
+    },
+    "tipo": "satira",
+    "jornada": 16
+  },
+  {
+    "id": "2026-12-21-flipao-asalta-la-segunda-plaza",
+    "fecha": "2026-12-21",
+    "seccion": "actualidad",
+    "importancia": 3,
+    "titular": "FLIPAO ASALTA LA SEGUNDA PLAZA Y ELI CAE AL TERCER ESCALÓN",
+    "subtitulo": "",
+    "entradilla": "BOTAFOGO FC adelanta a REAL CALVITOS F.C. mientras Kmus sigue mandando.",
+    "cuerpo": [
+      "La jornada 16 ha movido el podio. BOTAFOGO FC ya es segundo con 758 puntos y deja a REAL CALVITOS F.C. tercero, con 737. A Eli se le juntó todo: sumó 24 puntos, la peor puntuación de la jornada, y su club ya figura en el MUSEO con siete clausulazos recibidos, récord de la liga.",
+      "Por delante, ALVARO CAMUS mira el paisaje: 819 puntos y 61 de ventaja. Por detrás, OSOS es cuarto a solo 22 puntos del podio, aunque ahora tendrá que intentarlo sin Raphinha."
+    ],
+    "clubes": [
+      "botafogo-fc",
+      "real-calvitos-fc",
+      "alvaro-camus",
+      "osos"
+    ],
+    "personas": [
+      "flipao",
+      "eli",
+      "kmus"
+    ],
+    "imagen": null,
+    "tipo": "satira",
+    "jornada": 16
   }
 ]
