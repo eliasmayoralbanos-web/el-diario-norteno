@@ -170,7 +170,6 @@
                 </div>
 
                 <figure class="portada__foto">
-                    <img class="portada__fondo" src="assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso.webp" alt="" aria-hidden="true" width="1600" height="2399" decoding="async">
                     <img
                         src="assets/img/cabeceras/2026-12-21-portada-002-pulpo-contra-oso.webp"
                         alt="Portada Nº 2 de El Diario Norteño: El Pelas sostiene la camiseta de Raphinha junto a Juan, presidente de OSOS, ante un acuario con un pulpo"
@@ -528,91 +527,93 @@
                 </div>
 
                 <div class="marcador__tabla">
-                    <table class="tabla-clasificacion">
+                    <table class="tabla-clasificacion" data-ordenable data-orden="puntos" data-sentido="desc">
                         <caption class="visually-hidden">Clasificación general de la Liga Norteña durante la jornada 17, provisional</caption>
                         <thead>
                             <tr>
-                                <th scope="col">POS.</th>
+                                <th scope="col" class="tabla-clasificacion__pos">POS.</th>
                                 <th scope="col">EQUIPO</th>
-                                <th scope="col"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
-                                <th scope="col"><abbr title="Puntos en la jornada 17">J17</abbr></th>
-                                <th scope="col">PUNTOS</th>
+                                <th scope="col" class="tabla-clasificacion__jornada" aria-sort="none"><button type="button" class="ordenar" data-ordenar="jornada" title="Ordenar por Puntos en la jornada 17"><abbr title="Puntos en la jornada 17">J17</abbr><svg class="ordenar__icono" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path class="ordenar__arriba" d="M6 1 10 6H2z"/><path class="ordenar__abajo" d="M6 15 2 10h8z"/></svg></button></th>
+                                <th scope="col" class="tabla-clasificacion__puntos" aria-sort="descending"><button type="button" class="ordenar" data-ordenar="puntos" title="Ordenar por Puntos totales"><abbr title="Puntos totales">PUNTOS</abbr><svg class="ordenar__icono" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path class="ordenar__arriba" d="M6 1 10 6H2z"/><path class="ordenar__abajo" d="M6 15 2 10h8z"/></svg></button></th>
+                                <th scope="col" class="tabla-clasificacion__dif"><abbr title="Puntos de diferencia con el líder">DIF.</abbr></th>
                             </tr>
                         </thead>
 
                         <tbody>
-                            <tr class="es-lider">
-                                <td>1</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span></a></th>
-                                <td class="tabla-clasificacion__dif"></td>
+                            <tr class="es-lider" data-pos="1" data-puntos="879" data-jornada="60">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">1</span></td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/alvaro-camus.html"><img src="assets/img/escudos/escudo_camus.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>ALVARO CAMUS</span><svg class="distintivo distintivo--oro" viewBox="0 0 24 24" role="img" aria-label="Medalla de oro" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">1</text></svg></a></th>
                                 <td class="tabla-clasificacion__jornada">60</td>
-                                <td>879</td>
+                                <td class="tabla-clasificacion__puntos">879</td>
+                                <td class="tabla-clasificacion__dif"></td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span></a></th>
-                                <td class="tabla-clasificacion__dif">−67</td>
+                            <tr data-pos="2" data-puntos="812" data-jornada="54">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">2</span></td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/botafogo-fc.html"><img src="assets/img/escudos/escudo_botafogo.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>BOTAFOGO FC</span><svg class="distintivo distintivo--plata" viewBox="0 0 24 24" role="img" aria-label="Medalla de plata" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">2</text></svg></a></th>
                                 <td class="tabla-clasificacion__jornada">54</td>
-                                <td>812</td>
+                                <td class="tabla-clasificacion__puntos">812</td>
+                                <td class="tabla-clasificacion__dif">−67</td>
                             </tr>
-                            <tr class="cierra-podio">
-                                <td>3</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span></a></th>
-                                <td class="tabla-clasificacion__dif">−101</td>
+                            <tr class="cierra-podio" data-pos="3" data-puntos="778" data-jornada="41">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">3</span></td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/real-calvitos-fc.html"><img src="assets/img/escudos/escudo_eli.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>REAL CALVITOS F.C.</span><svg class="distintivo distintivo--bronce" viewBox="0 0 24 24" role="img" aria-label="Medalla de bronce" focusable="false"><path class="distintivo__cinta" d="M7 2h4l2 6H9zm6 0h4l-2 6h-4z"/><circle cx="12" cy="15" r="6.5"/><text x="12" y="18" text-anchor="middle">3</text></svg></a></th>
                                 <td class="tabla-clasificacion__jornada">41</td>
-                                <td>778</td>
+                                <td class="tabla-clasificacion__puntos">778</td>
+                                <td class="tabla-clasificacion__dif">−101</td>
                             </tr>
-                            <tr>
-                                <td>4</td>
+                            <tr data-pos="4" data-puntos="748" data-jornada="33">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">4</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/osos.html"><img src="assets/img/escudos/escudo_juan.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>OSOS</span></a></th>
-                                <td class="tabla-clasificacion__dif">−131</td>
                                 <td class="tabla-clasificacion__jornada">33</td>
-                                <td>748</td>
+                                <td class="tabla-clasificacion__puntos">748</td>
+                                <td class="tabla-clasificacion__dif">−131</td>
                             </tr>
-                            <tr>
-                                <td>5</td>
+                            <tr data-pos="5" data-puntos="730" data-jornada="47">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">5</span><span class="mov mov--sube"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1 11 8H1z"/></svg>1<span class="visually-hidden"> sube 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/losrizosdemicabesa.html"><img src="assets/img/escudos/escudo_pelas.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>LOSRIZOSDEMICABESA</span></a></th>
-                                <td class="tabla-clasificacion__dif">−149</td>
                                 <td class="tabla-clasificacion__jornada">47</td>
-                                <td>730</td>
+                                <td class="tabla-clasificacion__puntos">730</td>
+                                <td class="tabla-clasificacion__dif">−149</td>
                             </tr>
-                            <tr>
-                                <td>6</td>
+                            <tr data-pos="6" data-puntos="730" data-jornada="27">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">6</span><span class="mov mov--baja"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 11 1 4h10z"/></svg>1<span class="visually-hidden"> baja 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-bchitto.html"><img src="assets/img/escudos/escudo_bichito.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING B’CHITTO</span></a></th>
+                                <td class="tabla-clasificacion__jornada">27</td>
+                                <td class="tabla-clasificacion__puntos">730</td>
                                 <td class="tabla-clasificacion__dif">−149</td>
-                                <td class="tabla-clasificacion__jornada">27</td>
-                                <td>730</td>
                             </tr>
-                            <tr>
-                                <td>7</td>
+                            <tr data-pos="7" data-puntos="674" data-jornada="59">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">7</span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/rajadores-del-futbol.html"><img src="assets/img/escudos/escudo_ferrin.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>RAJADORES DEL FÚTBOL</span></a></th>
-                                <td class="tabla-clasificacion__dif">−205</td>
                                 <td class="tabla-clasificacion__jornada">59</td>
-                                <td>674</td>
+                                <td class="tabla-clasificacion__puntos">674</td>
+                                <td class="tabla-clasificacion__dif">−205</td>
                             </tr>
-                            <tr>
-                                <td>8</td>
+                            <tr data-pos="8" data-puntos="648" data-jornada="47">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">8</span><span class="mov mov--sube"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1 11 8H1z"/></svg>1<span class="visually-hidden"> sube 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/sevi-blinders.html"><img src="assets/img/escudos/escudo_sevi.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>SEVI BLINDERS</span></a></th>
-                                <td class="tabla-clasificacion__dif">−231</td>
                                 <td class="tabla-clasificacion__jornada">47</td>
-                                <td>648</td>
+                                <td class="tabla-clasificacion__puntos">648</td>
+                                <td class="tabla-clasificacion__dif">−231</td>
                             </tr>
-                            <tr>
-                                <td>9</td>
+                            <tr data-pos="9" data-puntos="634" data-jornada="23">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">9</span><span class="mov mov--baja"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 11 1 4h10z"/></svg>1<span class="visually-hidden"> baja 1 puesto</span></span></td>
                                 <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/king-in-the-north.html"><img src="assets/img/escudos/escudo_coque.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>KING IN THE NORTH</span></a></th>
-                                <td class="tabla-clasificacion__dif">−245</td>
                                 <td class="tabla-clasificacion__jornada">23</td>
-                                <td>634</td>
+                                <td class="tabla-clasificacion__puntos">634</td>
+                                <td class="tabla-clasificacion__dif">−245</td>
                             </tr>
-                            <tr class="es-farolillo">
-                                <td>10</td>
-                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span></a></th>
-                                <td class="tabla-clasificacion__dif">−379</td>
+                            <tr class="es-farolillo" data-pos="10" data-puntos="500" data-jornada="27">
+                                <td class="tabla-clasificacion__pos"><span class="tabla-clasificacion__num">10</span></td>
+                                <th scope="row"><a class="tabla-clasificacion__equipo" href="clubes/florentino-diversion.html"><img src="assets/img/escudos/escudo_borja.webp" alt="" width="34" height="34" loading="lazy" decoding="async"><span>FLORENTINO DIVERSIÓN</span><svg class="distintivo distintivo--farolillo" viewBox="0 0 24 24" role="img" aria-label="Farolillo rojo" focusable="false"><path d="M10 2h4v2h-4z"/><path d="M8 5h8l1.5 3v8L16 19H8l-1.5-3V8z"/><path d="M9 20h6v2H9z"/><path class="distintivo__luz" d="M12 9c1.6 1.6 1.9 3 1.9 3.9a1.9 1.9 0 0 1-3.8 0c0-.9.3-2.3 1.9-3.9z"/></svg></a></th>
                                 <td class="tabla-clasificacion__jornada">27</td>
-                                <td>500</td>
+                                <td class="tabla-clasificacion__puntos">500</td>
+                                <td class="tabla-clasificacion__dif">−379</td>
                             </tr>
                         </tbody>
                     </table>
+
+                    <p class="tabla-clasificacion__ayuda">Pulsa J17 o PUNTOS para ordenar; otra vez, para invertir el orden.</p>
 
                     <div class="clasificacion-pie">
                         <p class="clasificacion-pie__lider">LÍDER: ALVARO CAMUS</p>
@@ -621,6 +622,7 @@
                 </div>
 
             </div>
+            <script defer src="js/clasificacion.js"></script>
         </section>
 <!-- CLASIFICACION:fin -->
 
