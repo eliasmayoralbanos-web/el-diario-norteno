@@ -46,6 +46,7 @@ Las skills de Elías escriben aquí, y la web solo lee de aquí.
 - **`importancia`:** de 1 (máxima) a 3.
 - **`imagen.encuadre`** (opcional): punto de interés del recorte cuadrado de EN EL ORDEN DEL DÍA, como `object-position` (por ejemplo `"50% 80%"`). Sin él, se usa `50% 30%`.
 - **`tipo`:** siempre `satira` en las noticias norteñas.
+- **`entrevista`** (opcional): `[{ "p": "Pregunta", "r": "Respuesta recibida" }]`. Se muestra después de `cuerpo`.
 
 ### data/ediciones.json
 ```json
