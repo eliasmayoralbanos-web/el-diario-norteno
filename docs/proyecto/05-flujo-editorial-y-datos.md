@@ -109,9 +109,10 @@ La fecha del ejemplo es inventada. La real se comprueba siempre antes de cargarl
 ```json
 {
   "actualizado": "2026-12-13T17:00:00+01:00",
-  "items": [{ "titulo": "Titular en palabras propias", "medio": "Nombre del medio", "fecha": "2026-12-13", "tipo": "lesion", "url": "https://..." }]
+  "items": [{ "titulo": "Titular en palabras propias", "medio": "Nombre del medio", "fecha": "2026-12-13", "tipo": "lesion", "equipo": "FC Barcelona", "url": "https://..." }]
 }
 ```
+- **`equipo`** (opcional): club de LaLiga de la noticia, escrito como en `data/partidos.json`. Su escudo sale junto al titular desde `assets/img/laliga/<nombre-en-minusculas-con-guiones>.webp` (por ejemplo, `atletico-de-madrid.webp`). Si falta el archivo, `generar.mjs` se detiene.
 
 ## 3. Dónde viven las skills de Elías
 - **Copia maestra:** en el repositorio, en `.claude/skills/generar-noticia-secundaria/`, `generar-noticia-actualidad/` y `generar-portada/`. Claude Code las carga solas desde la carpeta del repositorio.

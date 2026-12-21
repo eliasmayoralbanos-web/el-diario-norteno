@@ -251,7 +251,7 @@ function cabecera(nivel, actual = null) {
             <div class="informacion-edicion">
                 <span>Edición digital</span>
                 <span>Nº ${edicion.numero}</span>
-                <span>Jornada ${edicion.jornada}</span>
+                <span>Jornada ${Math.max(edicion.jornada, clasificacion.jornada || 0)}</span>
                 <span>Temporada ${TEMPORADA}</span>
             </div>
 
@@ -721,6 +721,14 @@ function indiceBusqueda() {
 }
 
 // ---------- banner de noticias reales (data/noticias-reales.json) ----------
+// "equipo": nombre del club de LaLiga tal como figura en data/partidos.json. Su escudo, en assets/img/laliga/<slug>.webp
+const slugEquipo = (nombre) => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function escudoLaliga(equipo) {
+  if (!equipo) return '';
+  const ruta = `assets/img/laliga/${slugEquipo(equipo)}.webp`;
+  if (!fs.existsSync(path.join(RAIZ, ruta))) throw new Error(`data/noticias-reales.json: falta el escudo de «${equipo}» en ${ruta}`);
+  return `                        <img class="reales__escudo" src="${ruta}" alt="${escAttr(equipo)}" width="64" height="83" loading="lazy" decoding="async">\n`;
+}
 // Cinta que se desliza a mano (sin animación automática). Si el archivo está vacío, no aparece.
 const TIPO_REAL = { lesion: 'Lesión', sancion: 'Sanción', convocatoria: 'Convocatoria', general: 'General' };
 const fechaCorta = (iso) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: ZONA }).format(new Date(`${iso}T12:00:00Z`));
@@ -736,7 +744,7 @@ function seccionReales() {
   const filas = items
     .map(
       (r) => `                    <li class="reales__item${r.tipo ? ` reales__item--${r.tipo}` : ''}">
-                        <a class="reales__enlace" href="${escAttr(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}<span class="visually-hidden"> (${esc(r.medio)}, se abre en otra pestaña)</span></a>
+${escudoLaliga(r.equipo)}                        <a class="reales__enlace" href="${escAttr(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}<span class="visually-hidden"> (${esc(r.medio)}, se abre en otra pestaña)</span></a>
                         <p class="reales__meta">${r.tipo ? `<span class="reales__tipo">${TIPO_REAL[r.tipo]}</span>` : ''}<span>${esc(r.medio)}</span><time datetime="${r.fecha}">${esc(fechaCorta(r.fecha))}</time></p>
                     </li>`
     )
@@ -940,7 +948,8 @@ function paginaJornadasIndice() {
     .reverse()
     .map((j) => {
       const proxima = j.numero === proximaNumero;
-      return `                    <li class="jornadas__item${proxima ? ' jornadas__item--proxima' : ''}">
+      const pasada = !proxima && estadoJornada(j) === 'Jugada';
+      return `                    <li class="jornadas__item${proxima ? ' jornadas__item--proxima' : ''}${pasada ? ' jornadas__item--pasada' : ''}">
                         <a href="jornada-${j.numero}.html"><span class="jornadas__numero">JORNADA ${j.numero}</span><span class="jornadas__fechas">${esc(rangoJornada(j))}</span><span class="jornadas__estado">${proxima ? 'Próxima' : estadoJornada(j)}</span>${LIVE(j.numero, estadoJornada(j) === 'En juego')}</a>
                     </li>`;
     })
